@@ -1,0 +1,266 @@
+# Precision terminal alignment — hold steady & don't miss the hole
+
+> Payload channels are the named constants in `missions/competition_config.py`; they are
+> unassigned (0, refused by `fire()`) until the payload is wired to a SWITCH channel.
+>
+> **The board holds depth and heading at 500 Hz the whole time.** `align` streams lateral,
+> yaw and (with `fwd=`) forward demand on top, as `MANUAL_CONTROL` in STABILIZE. Depth is not
+> a vision axis: `set_depth` first, then align. The verb contract is
+> [`command-reference.md`](Command-reference).
+
+> **Status:** BUILT on `main`. Every knob is **opt-in** — an un-tuned run behaves
+> exactly like before (`range_gain_floor=1.0`, `ki_lat=0`, `ctrl_conf=0`,
+> `lock_on=False`). Turn them on per the pool runbook in §6.
+
+This is the operator guide for the close-in robustness layer added after the
+2026-06 torpedo testing. It fixes the two failure modes that cost the shot:
+
+1. **Last-moment misclassification** — just before firing, the detector makes a
+   *different* box the control target (a second hole on the board, or a spurious
+   box), the hull yaws/strafes to it, and the torpedo misses.
+2. **Can't hold a hull of ten kilograms or more still on the hole** — the AUV oscillates / overshoots
+   the small target at the 0.72 m standoff, and a steady pool current pushes it
+   off-centre.
+
+They generalise to every close-in task (torpedo, bins, gate-through). All of this
+is YOLO-bbox control on `main` — it is **not** the anchor/XFeat lock (that's a
+separate `lock`-branch tool; see [`detection-continuity.md`](Never-losing-the-lock)).
+
+---
+
+## 1. Why it happens (one paragraph each)
+
+**Misclassification.** The control loop picks the **largest-area box matching the
+class** every tick from raw `/detections` (`VisionState.bbox_error`). It has no
+memory and no score gate, so a torpedo board with **two holes** (both class
+`hole`) lets "largest wins" flip between openings, and a one-frame spurious box is
+steered toward immediately — during the `hold` window that's a nudge right before
+the shot.
+
+**Can't hold still.** The law is P-control on *normalized* pixel error, so the
+image shift per unit hull motion grows ~`1/range` (~ bbox fill). A `kp` that's
+critically damped far away is **over-gained up close** → the heavy hull
+oscillates. And the lateral axis is open-loop thrust with no downstream
+position hold, so a steady current leaves a standing offset pure-P can't null.
+
+---
+
+## 2. The knobs (what each one does)
+
+| Knob | Where you set it | Default (off) | Fixes | What it does |
+|---|---|---|---|---|
+| `lock_on=True` | **per-call** on `vision.align(...)` | `False` | misclass | Once the target is acquired, steer to the box **nearest the last-accepted centre** (within a gate), not the largest — a 2nd hole / spurious box can't steal the aim. Resets to largest-area acquisition after a real loss. |
+| `vision.ctrl_conf` | **ROS param** (deck) | `0.0` | misclass | Control-side **minimum detection score** to accept a box as the target. Distinct from the detector's global `conf`: gates only what the *control loop* steers on. |
+| `vision.range_gain_floor` | **ROS param** (deck) | `1.0` | overshoot | Scales **lat/surge** kp **down** as the bbox fills the frame (close). `1.0` = off; `~0.3` = gentle close-in. Applies to `align` and `move`'s `maintain`. |
+| `vision.ki_lat` | **ROS param** (deck) | `0.0` | current drift | **Lateral** integral gain; cancels the steady-current offset, accumulated **only during the hold**, clamped, frozen on saturation, reset on loss. **Lateral only** by design. |
+| `settle=<px>` | **per-call** on `vision.align(...)` | `None` (off) | **align ends off-target** (the "move centres better than align" report) | **Settle gate.** `align` exits once *position* is in-band for `align_stable_frames` **distinct detections** — so a hull strafing **through** centre at speed can declare ALIGNED mid-pass and coast out on inertia (and the returned px is measured *before* the arrival brake, so it reads clean while the hull ends dirty). `move`'s `maintain` looks near-perfect because it never exits on lateral — it corrects continuously and is genuinely settled when it stops. `settle>0` ports that: a tick only counts toward the exit if the worst error is in-band **AND** barely moving (`|Δerr| ≤ settle`), so `align` ends **settled** on target. Keyed on **error velocity**, not command magnitude, so a steady current (which holds a non-zero command at a perfect lock) does **not** block it — that steady-state offset is `ki_lat`'s job. **Per-call, not a deck param, and NOT for the terminal fire-lock:** the mid-hold `fire` rides the same stable-frame counter, so a `settle` below the bbox jitter (~5px) can **suppress the shot**. Use it on a **coarse** exit-and-move-on align (e.g. the board centre, before the standoff); the fire-lock wants `lock_on` + `hold` + `ki_lat` instead. |
+| `err=<px>` | **per-call** on `vision.align(...)` | `40` | tightness | Pixel deadband. A **small positive** value is the tight knob (`err=8`). **`err=0` ≠ zero tolerance** — it means "use the default / `vision.err_px` param" (rosidl `0==unset` is load-bearing for live-tuning; an explicit 0 and an omitted field are indistinguishable on the wire). The effective deadband is floored at `MIN_ALIGN_ERR_PX` (≈5px bbox jitter) so an over-tight `err` can't perpetually TIMEOUT, and is **printed at align start** + stated in the success line (`aligned (N/Mpx)`) so it's never a surprise. |
+| `vision.coast_s` | **ROS param** (deck) | `0.8` | detection flicker | **Gap-bridging coast.** When the `hole` detection drops for a fraction of a second, the lock loses the axis it was steering on and the hull drifts off-aim — the torpedo misses. With `coast_s>0`, the loop keeps steering on the tracker's **coasted (Kalman-predicted) box of the locked id** for up to `coast_s` after the real detection drops, at **decaying authority**, so the bbox never "disappears" for a brief flicker. **ON by default at 0.8 s** — the operator states it was run in water; no measurement of it is recorded in this repo, so treat the value as operator-confirmed, not as a logged result. Set `0` for the byte-identical raw-`/detections` control arm — a live detection always overrides, and the coast is conf-exempt **only for the locked id** (see [`BUGS.md`](Bug-register) D10). Pair with `lock_on=True` so the id you coast is the right hole. **Ladder:** `coast_s` (~0.8) **must** be `< vision.lost_grace_s` (1.0) and `<` the tracker `max_predict`/buffer in wall-time. |
+| `fire_pass=True` | **per-call** on `vision.align(...)` | `False` | **no points if we can't fully align** | **Guaranteed end-of-command shot.** If the strict in-band mid-hold fire never landed (couldn't hold a fresh lock in time), fire the payload anyway on a **natural exit** (TIMEOUT / hold-complete) — provided the target was seen **live within `lost_grace_s`** (never on a never-seen or coasted-only target). "Fire *something* if we saw the hole." Off = strict lock only. |
+
+**Reading the logs (don't confuse these two lines):**
+- The detector's always-on `[ offset lat=… depth=…px ] '<class>' bearing (live)` is **raw bbox offset telemetry** — it fires whenever the class is seen, verb running or not. It is *not* an alignment verdict.
+- The verb's `vision_align: aligned (N/Mpx)` is the **outcome**: residual `N` within the effective deadband `M`.
+
+**Why those axis choices** (don't "fix" them):
+- The integral is **lateral-only**. Yaw is a *rate* demand (the board's rate loop
+  already integrates → an I-term double-integrates and winds up); depth is the
+  board's own closed loop. Only open-loop lateral has a true steady-state offset.
+- The range-gain softening **excludes yaw** — near-field yaw has a separate
+  stiction *floor* that deliberately *adds* authority; and at the hole yaw is
+  left to the board's heading hold entirely (see §4).
+
+Code-tunable constants (rarely touched; edit `motion_vision/` if a target
+legitimately moves faster than the gate or the ramp window is wrong):
+`VISION_RANGE_GAIN_FILL_LO=0.25`, `VISION_RANGE_GAIN_FILL_HI=0.60`,
+`VISION_I_LAT_MAX=15.0`, `VISION_LOCK_GATE_NORM=0.30`.
+
+---
+
+## 3. How to enable it in a mission
+
+`lock_on` is a **per-call** argument (a structural choice — which phase needs the
+lock); the gain/conf/integral knobs are **deck ROS params** (tuning values you
+dial in water). Keep them separate: the mission says *what to do*, the params say
+*how hard*.
+
+```python
+# UNIFIED STANDOFF SHOT: forward-standoff + lat + hold + mid-hold fire in ONE
+# verb. fwd= adds the forward range-hold axis: align drives the hull to the
+# standoff fill and HOLDS it while centring lat -- no separate move()/align seam
+# where the hull drifts. lat only (the board holds heading, see §4), continuity
+# lock so a 2nd hole can't steal the aim, fire MID-HOLD.
+mongla.set_depth(TORPEDO_DEPTH_M)          # depth first: it is not a vision axis
+mongla.set_classes('hole', node='/mongla_detector_forward')
+res = mongla.vision.align(
+    'hole', camera='forward',
+    lat=0,                                # NO yaw -> the board holds heading
+    fwd=35, fwd_mode='height',            # drive to + HOLD the firing standoff
+    err=15, gain=12, duration=25,
+    lock_on=True,                         # continuity lock (misclass fix)
+    hold=4, fire=TORPEDO_1_CHANNEL,       # station-keep + mid-hold torpedo
+    fire_t=1.5,
+    brake=False)                          # never brake on a fire-from-lock
+```
+
+The forward term is **one-sided** (drives forward while the bbox is smaller than
+the standoff, neutral at/past it — **never reverses**, so no reverse-kick and no
+ramming the board), and the **mid-hold fire is gated on reaching the standoff too**
+(the shot won't leave while still far). **Fire from a standoff, not point-blank:**
+RoboSub awards bonus points for firing further from the board (far 0.3 m / farther
+0.46 m), and a large+stable bbox at standoff holds far steadier than point-blank —
+tune `fwd` smaller to park further back. This is what fixed the "drives forward
+then drifts back, can't close on the hole" pool failure: the old terminal
+`align('hole')` had **no forward axis**, so the noisy fill-based `move()` was the
+only thing closing distance and it reverse-kicked out on the first fill-touch.
+
+> **The fire only leaves on a LIVE, FRESH sighting of the hole.** Three independent
+> gates protect the shot, and all must hold on the same tick: (1) **alignment** —
+> every active axis in-band; (2) **distinct frames** — `align_stable_frames` counts
+> real detections, not 50 Hz loop ticks, so a single frame re-read at low FPS can't
+> arm it; (3) **a fresh new frame** — the fire tick must be one where a genuinely new,
+> non-coasted detection just landed (`is_new_frame and not coasted`). This replaced the
+> old `age_s ≤ VISION_FRESH_FULL_S` (0.10 s) window (2026-07-01, D12): at 3-4 Hz that
+> window was narrower than one frame period, so an aligned hull kept *missing* the fire.
+> Gating on a **new** frame is fresh by construction at any FPS (fixes the miss) and is
+> strictly safer — a frozen detector produces no new frame, so it can't fire on a stale
+> box even while `stable` stands held at threshold through a mid-hold freeze. So a
+> torpedo **never** fires on a tracker-coasted (Kalman-predicted) box during a `coast_s`
+> gap, nor on a frozen detector's stale cached frame. Coast exists to *hold the lock*,
+> not to *take the shot*. If the hole detection is dropping at the standoff, the shot
+> waits for a fresh box (within the hold window) rather than firing blind — or set
+> `fire_pass=True` for a guaranteed partial-points shot at command end if the strict
+> lock never lands. Real detector FPS is still the single biggest lever on fire
+> reliability ([`hailo-vision.md`](The-Hailo-8-pipeline-measured)).
+
+Tuning is live from the deck and applies on the **next** goal — no mission edit,
+no restart:
+
+```bash
+ros2 param set /mongla_manager vision.range_gain_floor 0.35   # soften close-in gain
+ros2 param set /mongla_manager vision.ctrl_conf        0.55   # reject low-score boxes
+ros2 param set /mongla_manager vision.ki_lat           0.4    # null steady current
+```
+
+`settle` is the exception — it's a **per-call** `vision.align(settle=<px>)` kwarg, not
+a deck param (it also gates the mid-hold fire, so a global value could silently
+suppress the torpedo shot). Put it on a coarse exit-and-move-on align in mission code:
+
+```python
+mongla.vision.align('torpedo', yaw=0, lat=0, settle=8, ...)  # exit settled
+```
+
+You can also branch on the rich result (see [`vision-results.md`](Vision-verb-results-mid-hold-fire-&-live-feedback)):
+
+```python
+if not res and res.saw_target and res.x_px > 30:
+    mongla.move_right(1)        # ended off to the right -> nudge, then retry/fire
+```
+
+---
+
+## 4. The phased pattern (state-machine framing)
+
+Compose the verbs into three phases — this is how the fixes work together:
+
+```
+DEPTH    set_depth(TORPEDO_DEPTH_M)                     # the board closes depth from here on
+COARSE   align('torpedo', yaw=0, lat=0, settle=8)       # square up + centre, exit settled
+APPROACH move('blood', fwd=.., mode='height', brake=False)  # COAST into range (no reverse-kick exit)
+   |
+TERMINAL align('hole', lat=0, lock_on=True,             # lat only -> the board owns heading
+                fwd=35, fwd_mode='height',              # forward-standoff in the SAME verb
+                hold=4, fire=TORPEDO_1_CHANNEL, fire_t=1.5, brake=False)
+```
+
+The APPROACH `move('blood')` is a **coarse** "get into hole-detection range" step
+(`brake=False` so it coasts in without the reverse-kick exit); the TERMINAL
+`align('hole', fwd=..)` then **closes the last bit to the standoff and holds it in
+one verb** — there is no verb seam where the hull drifts forward/back between
+"stopped approaching" and "started the hole lock."
+
+**Why omit `yaw` at the hole.** An `align` without the `yaw` axis sends a zero yaw
+stick, and in STABILIZE the board hands any yaw stick below its gate to its own
+**heading hold** on the board's AHRS at 500 Hz. That is a steadier heading than a
+vision-yaw loop at camera rate can give a hull of ten kilograms or more while it strafes. **Null the
+heading during COARSE** (`yaw=0`), so the hold captures the heading that points
+the launcher at the board, then drop `yaw` for the terminal phase.
+
+The reference mission is
+[`missions/task_torpedo.py`](https://github.com/fh1m/mongla_ws/blob/main/src/mongla_planner/mongla_planner/missions/task_torpedo.py).
+
+---
+
+## 5. What NOT to do
+
+- **Don't enable `ki_lat` before damping the loop.** An integral on an
+  under-damped (oscillating) loop makes it *worse*. Order: tune
+  `range_gain_floor` until the close-in oscillation stops, *then* raise `ki_lat`.
+- **Don't keep `yaw` in the terminal `align`** if you want heading held by the
+  board — a live yaw axis replaces the board's heading hold with the vision-yaw
+  loop and re-introduces its wobble. Pick one owner of yaw.
+- **Don't set `range_gain_floor=0`.** `0` is the "unset" sentinel (→ falls back to
+  the param/`1.0`); a true 0 would kill lat/surge authority up close anyway.
+  Use `~0.3` for gentle, `1.0` for off.
+- **Don't use `lock_on` for far-field acquisition / search.** It's for *after*
+  you've acquired the target; during search you want largest-area + the
+  mission's `fallback`. Turn it on only for the terminal lock.
+- **Don't rely on `ctrl_conf` to fix two *real* holes** — both are
+  high-confidence, so a conf floor won't separate them. That's exactly what
+  `lock_on` (nearest-to-last) is for. Conf floors fix *low-score flickers*.
+- **Don't fire on `align`-then-`fire`** for a tight target — use the mid-hold
+  `fire=`/`fire_t=` (the gap between a finished align and a separate fire drifts
+  the hull off the hole). See [`vision-results.md`](Vision-verb-results-mid-hold-fire-&-live-feedback) §4.
+
+---
+
+## 6. Pool runbook (cheapest rung first)
+
+1. **Misclassification — try the free fix first.** Raise the **detector** global
+   conf and see if the wrong box stops appearing:
+   ```bash
+   ros2 param set /mongla_detector_forward conf 0.6     # or mongla.set_conf(0.6) in a mission
+   ```
+   If that fixes it, you're done. If it *persists*, the bad box is
+   high-confidence (a genuine second hole) → enable the **control-side** floor and
+   the continuity lock:
+   ```bash
+   ros2 param set /mongla_manager vision.ctrl_conf 0.55
+   ```
+   and run the terminal align with `lock_on=True` (mission already does).
+2. **Overshoot / can't hold still — damp first.** Lower the close-in gain until
+   the hull stops oscillating on the hole:
+   ```bash
+   ros2 param set /mongla_manager vision.range_gain_floor 0.35   # try 0.5 -> 0.3
+   ```
+3. **Steady drift under current — integral last.** Only after step 2 is stable:
+   ```bash
+   ros2 param set /mongla_manager vision.ki_lat 0.4             # raise slowly
+   ```
+4. **Terminal phase check.** With a yaw-less terminal `align`, confirm the heading
+   is steady on `/mongla/state` (the board's hold, no vision-yaw wobble) and the
+   hull holds within `err` for the hold while the torpedo leaves mid-hold.
+
+All four params are read fresh on every new goal, so tune between attempts without
+restarting anything.
+
+---
+
+## 7. Other tasks
+
+- **Bins (downward cam):** same pattern after `set_depth` — `align('fire',
+  camera='downward', lat=0, fwd=0, lock_on=True, hold=…, fire=DROPPER_1_CHANNEL, brake=False)`
+  locks a dropper on the bin marker (on the downward camera `fwd` is the surge
+  offset, see [`downward-camera.md`](Downward-camera)); raise `range_gain_floor` for the close hold. (`lock_on` works on any
+  camera.) **Always `brake=False` on a fire-from-hold** (see §5).
+- **Gate-through / slalom:** `range_gain_floor` also softens `move`'s `maintain`
+  strafe, so the lateral offset hold is gentler as the target fills the frame.
+
+See also: [`vision-results.md`](Vision-verb-results-mid-hold-fire-&-live-feedback) (branch on where/how a verb
+ended), [`mission-cookbook.md`](Mongla-Mission-Cookbook) (search patterns +
+mission design), [`command-reference.md`](Command-reference) (full verb table).
+
+
+<!-- wiki:generated -->
+---
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/missions/precision-alignment.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/missions/precision-alignment.md), where the doc tests check it.*

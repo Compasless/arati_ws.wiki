@@ -1,0 +1,34 @@
+# The packages
+
+Six ROS 2 packages under [`src/`](https://github.com/fh1m/mongla_ws/blob/main/src). One page each, written so someone who has
+never seen this codebase can find where a thing lives and how to run it.
+
+![Package map](https://github.com/fh1m/mongla_ws/blob/main/docs/assets/diagrams/package-map.svg?raw=true)
+
+| Package | Lines | Tests | What it is |
+|---|---|---|---|
+| [`mongla_control`](mongla_control) | 9.9k | 888 | Every verb's implementation, and the boundary between us and the board. A library — it owns no ROS nodes. |
+| [`mongla_manager`](mongla_manager) | 7.5k | 438 | The one node that talks to the board: the link, the action server, the state topic, the operator tools. |
+| [`mongla_vision`](mongla_vision) | 27k | 1219 | Cameras, the Hailo detector, tracking and the visual lock, optical flow, optics and calibration, the mission console. |
+| [`mongla_localization`](mongla_localization) | 4.5k | 348 | Where the vehicle is: the invariant filter, replay of late measurements, course priors, pose fusion. |
+| [`mongla_planner`](mongla_planner) | 7.3k | 338 | The mission language, the CLI, the missions and the state machines. |
+| [`mongla_interfaces`](mongla_interfaces) | — | — | The messages. One action and one state topic are the entire cross-package surface. |
+
+Counts are non-test Python lines and `def test_` functions, measured 2026-11-06 (a
+parametrized test counts once here; `pytest --collect-only` counts it per case).
+
+## How to read these
+
+Start with **`mongla_manager`** if you want to know what happens when you type a command, or
+**`mongla_vision`** if you want to know what happens to a camera frame. `mongla_control` is
+where the two meet.
+
+Two documents give the context these pages assume:
+
+- [The Shift](The-Shift) — why the system is split between a board and a Pi.
+- [Capability Map](Capability-Map) — what the whole thing can do, with evidence.
+
+
+<!-- wiki:generated -->
+---
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/packages/README.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/packages/README.md), where the doc tests check it.*

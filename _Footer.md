@@ -1,0 +1,1 @@
+[Home](Home) · [The book](The-Mongla-book) · [Code](https://github.com/fh1m/mongla_ws) · [Site](https://fh1m.github.io/mongla_ws/) · [Defects](Bug-register) · [Roadmap](ROADMAP) · Pages are edited here and committed to the repository.

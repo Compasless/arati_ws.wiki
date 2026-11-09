@@ -1,0 +1,994 @@
+# `mongla.detected()` paradigm — complete reference
+
+> **Every verb below runs on the SROT board.** The board holds depth and heading itself, so
+> depth is never a vision axis — `set_depth` first, then align. The verb contract is
+> [`command-reference.md`](Command-reference).
+
+> **Purpose of this file:** Every fact, rule, gotcha, and test procedure
+> for the `mongla.detected()` conditional-loop paradigm. Read this before
+> writing any mission that uses `while not mongla.detected(...)` or branches
+> on detection state.
+>
+> Implementation: [`src/mongla_planner/mongla_planner/mongla_dsl.py`](https://github.com/fh1m/mongla_ws/blob/main/src/mongla_planner/mongla_planner/mongla_dsl.py)  
+> Related: [`mission-cookbook.md §7.6`](Mongla-Mission-Cookbook) (samples), [`client-and-dsl-api.md`](Mission-DSL-and-client-API) (API table)
+
+---
+
+## 1. What it is
+
+`mongla.detected(class, *, camera=None, stale_after=1.0) -> bool`
+
+A **recency observation query**: "was `class` seen within the last
+`stale_after` s on `camera`?" It does not send a MAVLink command. It reads the
+same `/mongla/vision/<cam>/detections` stream the control loop acts on, and
+**actively pumps the ROS node** before answering so the cache is current — not
+one left over from the last move.
+
+**Per-class last-seen window (not the single latest frame).** `detected()` and
+`wait_for()` track the last-seen monotonic stamp *per class* and return True
+while `now - last_seen <= stale_after` (default 1.0 s). This is **flicker-
+tolerant**: at low/uneven detection FPS (a slow detector runs 3-4 Hz, worse under
+motion blur) a class routinely drops out of *individual* raw `/detections`
+frames; keying off only the latest frame made `detected()` false-negate on
+those gaps and a `while not detected(): <search>` loop could never break even
+with the target plainly on the HUD. The window is the reacquire-side analogue
+of the control loop's `lost_grace_s`. (The HUD looks continuous because it
+overlays Kalman-smoothed `/tracks`, which predict through dropouts; these
+queries read raw `/detections`, so "on screen" ≠ "in the latest raw frame" —
+the window reconciles them.) `where()`/`where_offset()` deliberately stay on
+the **current frame** (bearing must be the live position, never a remembered
+spot), so `where()` can return `'unknown'` while `detected()` is still True
+inside the window.
+
+Two companions share the same machinery (added 2026-06):
+
+- `mongla.wait_for(class, *, timeout=10.0, camera=None, stale_after=1.0) -> bool`
+  — block until the class appears or `timeout` elapses. The loop-free way to
+  acquire a target while stationary.
+- `mongla.where(class, *, camera=None, stale_after=1.0, band=0.15) -> str`
+  — bearing of the largest matching detection: `'left'` | `'center'` |
+  `'right'` | `'unknown'`. `where_offset(...)` returns the raw signed
+  normalized offset `[-1,+1]` for fine steering.
+
+### `if` runs ONCE — a moving search needs a `while`
+
+The single most common mistake (and the original "2nd command never runs"
+bug report) is treating an `if` as a loop:
+
+```python
+# WRONG — an if executes once; this is NOT a circle search
+if mongla.detected('gate'):
+    mongla.move_forward(2)
+else:
+    mongla.yaw_left(90)        # runs at most once, then the script falls through
+
+# CORRECT — a moving search loops until seen
+while not mongla.detected('gate'):
+    mongla.yaw_left(30)        # keep turning until the gate comes into frame
+mongla.move_forward(2)         # runs once the loop exits
+```
+
+### The mental model
+
+```
+mission code                     |  what's happening
+---------------------------------|-------------------------------------------
+while not mongla.detected('gate')|  pump node → read current frame → False
+    mongla.yaw_left(30)          |  blocking action round-trip (hull turns)
+# → loop exits when gate visible |  next detected() pumps → sees gate → True
+mongla.vision.align('gate',      |  vision P-loop centres on gate bbox
+                    yaw=0, lat=0) |  (signed pixel offsets; 0 = centre)
+```
+
+---
+
+## 2. Internal mechanics (why it is reliable)
+
+> **History:** before 2026-06, `detected()` lazily subscribed on first call
+> and did a single `spin_once(0.05)`. With no background executor, the first
+> poll raced DDS discovery (50–500 ms) and a lone poll serviced one callback —
+> so a `while not detected()` loop would spin forever even with the target in
+> frame. The fix below (eager subscribe + active pump) removes both failure
+> modes.
+
+### 2.1 Subscription lifecycle — eager, not lazy
+
+The **default camera is subscribed in `__init__`**, and `use_camera(name)`
+subscribes the new camera immediately. So DDS discovery completes long before
+the first `detected()`/`where()`, and the first poll cannot false-negate.
+`_subscribe_detections(cam)` is idempotent and creates two subs per camera:
+`/mongla/vision/<cam>/detections` (RELIABLE depth-10, matching `VisionState`)
+and `/mongla/vision/<cam>/camera_info` (for the image width `where()` needs).
+
+### 2.2 Callback: eager record extraction
+
+`_on_detections` parses each frame into plain-Python `DetRecord` tuples
+**immediately** — `(class_lower, cx_px, cy_px, w_px, h_px, conf)` — via
+`_parse_detections`. The ROS message is never stored: rclpy reuses the C++
+buffer across callbacks, so holding it would read the next frame's data. The
+class/bbox/score fields are read through `_det_class_id` / `_det_center` /
+`_det_score`, which handle both the Humble-flat and Iron+ nested message
+layouts (mirrors `VisionState`'s helpers so queries agree with the control
+path). The callback also marks the camera "warm".
+
+### 2.3 Cache entry format
+
+```python
+self._det_cache[camera]  # dict[str, tuple[float, list[DetRecord]]]
+                         #   value: (monotonic_stamp, [(cls, cx, cy, w, h, conf), ...])
+                         #   the LATEST frame -- where()/where_offset() read this
+self._det_seen[camera]   # dict[str, float]: class -> last-seen monotonic stamp
+                         #   detected()/wait_for() read this (recency window)
+self._img_size[camera]   # (width, height) from camera_info (for where())
+```
+
+### 2.4 The active pump inside every query
+
+```python
+def _pump_detections(self, camera):
+    start = monotonic()
+    budget = WARM(0.40s) if camera warm else COLD(0.60s)   # cold covers discovery
+    while monotonic() < start + budget:
+        rclpy.spin_once(node, 0.02)
+        if cache[camera] stamped >= start:   # a frame newer than this call
+            return
+```
+
+The detector publishes a `Detection2DArray` **every frame** (even when
+empty), so a live pipeline lands a fresh frame within ~1 frame period and the
+pump returns early. A stalled or just-subscribed pipeline burns the budget and
+the query then leans on the per-class recency window (§1) rather than the
+single latest frame. WARM is 0.40 s (~1.5 frames at 3-4 Hz); raise it if real
+FPS is lower. The pump keeps the cache current; the window absorbs per-frame
+flicker so a reacquire search breaks the instant the target is back.
+
+### 2.5 Why this is safe (no executor race)
+
+Queries run **between** goals only — the mission is single-threaded, so a
+query never executes while `client.send()` is spinning on an action future.
+The pump therefore never races the action client; it owns the node for its
+bounded window and returns.
+
+---
+
+## 3. API reference
+
+```python
+mongla.detected(
+    target_class,           # str | ClassRef — class name to look for
+    *,
+    camera: str | None = None,    # camera to query; defaults to mongla.camera
+    stale_after: float = 1.0,     # detections older than this → absent
+) -> bool
+```
+
+### Parameters
+
+| Parameter | Type | Default | Meaning |
+|-----------|------|---------|---------|
+| `target_class` | `str` or `ClassRef` | required | Class name to search for: `'gate'`, `'flare'`, `mongla.models.gate.gate` |
+| `camera` | `str` or `None` | `mongla.camera` | Which camera's detection topic to subscribe |
+| `stale_after` | `float` | `1.0` | Detections older than this many seconds are treated as absent |
+
+### Return value
+
+`True` if `target_class` was present in the most recent detection frame AND
+that frame arrived within `stale_after` seconds. `False` otherwise (no
+subscription yet, cache empty, class absent, or frame too old).
+
+Matching is **case-insensitive** — `detected('gate')`, `detected('Gate')`,
+and `detected('GATE')` are equivalent, consistent with the control path
+(`VisionState._hypothesis_matches` lowercases both sides). You still have to
+use the right class *name*; only the case is forgiven.
+
+### Using ClassRef
+
+```python
+mongla.models(gate='gate_sharks')
+
+# Right: ClassRef — passes through cleanly, reads .class_name
+while not mongla.detected(mongla.models.gate.gate):
+    mongla.move_forward(0.5, gain=30)
+
+# Right: string form — identical result
+while not mongla.detected('gate'):
+    mongla.move_forward(0.5, gain=30)
+```
+
+A `ClassRef` in `detected()` is **read-only** — it extracts `.class_name`
+and does not call `set_model()` or `set_classes()`. That's intentional.
+`detected()` is an observation query, not a detector control operation.
+The same holds for `wait_for()` and `where()`.
+
+### 3.1 `wait_for` — block until seen (loop-free acquire)
+
+```python
+mongla.wait_for(target_class, *, timeout=10.0,
+                camera=None, stale_after=1.0) -> bool
+```
+
+Polls (and pumps) until `target_class` appears, returning `True` the moment
+it does, or `False` if `timeout` elapses first. Use it to acquire/re-acquire
+a target while holding station — no busy-loop, no `move` between polls:
+
+```python
+if mongla.wait_for('gate', timeout=8):
+    mongla.vision.align('gate', yaw=0, lat=0)
+else:
+    # never appeared in 8 s -> mission-authored recovery (no `mongla.recover()` verb):
+    while not mongla.detected('gate'):     # e.g. search while moving
+        mongla.move_forward(0.6, gain=35)
+```
+
+`wait_for` is for waiting **in place**; to search while *moving*, use a
+`while not detected(): <small move>` loop (§4 Rule 1).
+
+### 3.2 `where` — bearing of the target
+
+```python
+mongla.where(target_class, *, camera=None,
+             stale_after=1.0, band=0.15) -> str       # 'left'|'center'|'right'|'unknown'
+mongla.where_offset(target_class, ...) -> float|None  # signed [-1,+1], None if unknown
+```
+
+Picks the **largest-area** matching detection and reports which side of frame
+centre it sits on (`band` = centre dead-zone half-width, normalized).
+`'unknown'` = not visible, or `camera_info` not seen yet. Image-frame
+semantics: `'left'` = target on the left → yaw left to face it (same polarity
+as the vision-yaw axis). Coarse steering:
+
+```python
+{'left':  lambda: mongla.yaw_left(20),
+ 'right': lambda: mongla.yaw_right(20),
+}.get(mongla.where('gate'), lambda: mongla.move_forward(1))()
+```
+
+`where_offset` gives the continuous offset for proportional steering.
+
+### 3.3 Use inside a vision `fallback`
+
+These queries run between goals, which is exactly the context a vision
+`fallback` search executes in. So a fallback can use them freely — the search
+re-enters the verb the moment `detected()`/`wait_for()` sees the target:
+
+```python
+def sweep(mongla, should_stop):       # should_stop() is mongla.detected(target)
+    for ang in (20, -40, 40):
+        mongla.turn(mongla.head() + ang)
+        if should_stop():
+            return
+mongla.vision.align('gate', yaw=0, lat=0, fallback=sweep)
+```
+
+---
+
+## 4. Rules for correct use
+
+### Rule 1 — Short steps in search loops (0.5 s or less)
+
+```python
+# CORRECT — 0.5s steps, max overshoot ~0.15m at gain=30
+while not mongla.detected('gate'):
+    mongla.move_forward(0.5, gain=30)
+
+# WRONG — 2.0s steps, max overshoot ~0.6m at gain=30
+while not mongla.detected('gate'):
+    mongla.move_forward(2.0, gain=30)   # gate was seen 0.4s in, AUV drives 1.6s past it
+```
+
+Why: detection is checked **after** the blocking verb returns. If the target
+becomes visible 0.1 s into a 2.0 s `move_forward`, the AUV continues driving
+for the remaining 1.9 s before the check fires. At gain=30 (~0.3 m/s) that
+is 0.57 m of overshoot. Use 0.5 s or less to keep overshoot below 0.15 m.
+
+### Rule 2 — Always have a safety budget
+
+```python
+# Wrong: No safety net — runs forever if detector is offline or target never appears
+while not mongla.detected('gate'):
+    mongla.move_forward(0.5, gain=30)
+
+# Right: Bounded — give up after N steps, handle failure explicitly
+MAX_STEPS = 60   # 60 × 0.5s = 30s total search budget
+for _ in range(MAX_STEPS):
+    if mongla.detected('gate'):
+        break
+    mongla.move_forward(0.5, gain=30)
+else:
+    log('gate not found in search budget — surfacing')
+    mongla.set_depth(0.0)
+    mongla.disarm()
+    return
+```
+
+### Rule 3 — Class filter coupling (the orbit trap)
+
+`vision.*` verbs that receive a `ClassRef` call `mongla.set_classes()` before
+firing. This changes what the detector publishes. After that call, **only the
+specified class appears in the detection topic** — `detected()` for any other
+class will always return `False`.
+
+```python
+# BUG: vision.align with flare ClassRef sets classes='flare'
+#         Then detected('gate') can never be True — detector only publishes flare
+mongla.vision.align(mongla.models.gate.flare, yaw=0)  # ← sets classes='flare'
+for _ in range(18):
+    if mongla.detected('gate'):   # ← ALWAYS FALSE — detector filtered to flare only
+        break
+    mongla.yaw_right(20)
+```
+
+```python
+# CORRECT: restore both classes before the loop
+mongla.vision.align(mongla.models.gate.flare, yaw=0)  # sets classes='flare'
+mongla.set_classes('gate,flare')   # ← restore detection of both
+for _ in range(18):
+    if mongla.detected('gate', stale_after=0.3):   # ← NOW works
+        break
+    mongla.yaw_right(20)
+    mongla.pause(1.0)
+```
+
+**The general rule:** whenever you need `detected('X')` after a vision verb
+that used a `ClassRef` for a different class, call `mongla.set_classes(...)` 
+to restore the filter before the loop.
+
+### Rule 4 — `stale_after` tuning by use case
+
+| Scenario | Recommended `stale_after` | Reason |
+|----------|--------------------------|--------|
+| Gate detection while creeping forward | 0.5 – 1.0 s | Short steps; cache updates ~every 0.5 s |
+| Orbit gate-break check | 0.3 s | You're at each yaw stop for ~1 s; want fresh confirmation |
+| Target may flicker (turbid water) | 1.5 – 2.0 s | Allow drop-out during flicker |
+| Confirm target is still there after maneuver | 0.5 s | Verify fresh frame, not stale cache |
+| Search loop with 1 s pause steps | 1.0 s | Steps update cache every 1 s |
+
+### Rule 5 — A poll-loop now works, but do something useful in it
+
+Since `detected()` pumps the node itself, a bare `while not detected(): pass`
+will **exit correctly** when the target appears (the old lazy version could
+hang). But it busy-spins the CPU doing nothing. Prefer `wait_for` (to wait in
+place) or a small move (to search):
+
+```python
+# BEST for waiting in place — one call, no busy-loop
+if mongla.wait_for('gate', timeout=10):
+    ...
+
+# Right: search WHILE moving — the loop both polls and makes progress
+while not mongla.detected('gate'):
+    mongla.move_forward(0.5, gain=30)
+
+# works but wasteful — busy-polls (~8 Hz) doing nothing; use wait_for instead
+while not mongla.detected('gate'):
+    pass
+```
+
+### Rule 6 — Camera defaults to `'forward'`; switch it for the downward cam
+
+`mongla.camera` now defaults to `'forward'` (the `MonglaMission` constructor
+default), which matches the forward detector topic. Forward-camera missions
+work without setting anything. For a downward-camera task you must switch
+first, or `detected()` subscribes the wrong topic.
+
+```python
+# Right: forward cam — default is already 'forward'
+while not mongla.detected('gate'):       # /mongla/vision/forward/detections
+    mongla.move_forward(0.5, gain=30)
+
+# Right: downward cam — switch before the loop (use_camera logs the change)
+mongla.use_camera('downward')
+while not mongla.detected('bin'):         # /mongla/vision/downward/detections
+    mongla.move_forward(0.5, gain=30)
+
+# Right: or override per call without changing the sticky context
+while not mongla.detected('bin', camera='downward'):
+    mongla.move_forward(0.5, gain=30)
+```
+
+---
+
+## 5. What blocks, what doesn't
+
+Understanding this is essential for designing detected()-paradigm missions.
+
+### Blocking (each line waits for action server round-trip)
+
+These run the action round-trip (and incidentally service callbacks).
+`detected()` no longer depends on that — it pumps the node itself — but these
+are still where the *time* in a mission is spent:
+
+```python
+mongla.move_forward(s)      # on-board SROT_MOVE, s seconds
+mongla.move_back(s)
+mongla.move_left(s)
+mongla.move_right(s)
+mongla.yaw_left(deg)
+mongla.yaw_right(deg)
+mongla.set_depth(m)
+mongla.arm()
+mongla.disarm()
+mongla.pause(s)             # the board's MOVE_HOLD for s seconds
+mongla.stop()
+mongla.turn(deg)            # absolute heading, held by the board
+mongla.vision.align(...)   # centre on lat/yaw (signed px offsets); downward: lat + surge
+mongla.vision.move(...)    # drive forward to a bbox fill ratio
+```
+
+There is no distance-closed move and no host heading lock: no DVL is fitted, and the board
+holds heading itself. Distance is a timed `move_forward`, or the downward camera's
+`calc_distance` bracket.
+
+### Non-blocking (return almost immediately, do NOT update cache meaningfully)
+
+```python
+mongla.camera = 'forward'           # attribute assignment
+mongla.target = 'gate'              # attribute assignment
+mongla.models(gate='model_name')    # model registration (Python object)
+```
+
+### Near-instant with subprocess overhead (~100ms for ros2 param set)
+
+```python
+mongla.set_classes('gate,flare')    # ros2 param set subprocess
+mongla.set_model('gate_model')      # ros2 param set subprocess
+mongla.use('model', 'gate')         # two subprocess calls
+```
+
+These are non-blocking in the mission sense but do a subprocess call. Call
+them once before loops, not inside tight detection loops.
+
+---
+
+## 6. Allowed and forbidden patterns
+
+### 6.1 Allowed — safe and idiomatic
+
+**Forward search until gate:**
+```python
+while not mongla.detected('gate'):
+    mongla.move_forward(0.5, gain=30)
+```
+
+**Yaw sweep search:**
+```python
+for _ in range(36):   # 36 × 10° = full 360°
+    if mongla.detected('gate'):
+        break
+    mongla.yaw_right(10)
+    mongla.pause(0.5)
+```
+
+**Conditional branch:**
+```python
+if mongla.detected('flare', stale_after=0.5):
+    mongla.vision.align('flare', yaw=0, lat=0)
+else:
+    mongla.move_forward(2.0, gain=35)
+```
+
+**While gate visible — crude approach:**
+```python
+# Move toward gate as long as it's in view (crude, use vision.move for precision)
+while mongla.detected('gate', stale_after=0.5):
+    mongla.move_forward(0.3, gain=25)
+```
+
+**Combined pause-and-check (wait for gate to drift into view):**
+```python
+while not mongla.detected('gate'):
+    mongla.pause(0.5)   # wait in place; cache updated each pause
+```
+
+**Post-maneuver confirmation:**
+```python
+mongla.yaw_right(45)
+# Confirm gate is now visible before committing to alignment
+if mongla.detected('gate', stale_after=0.5):
+    mongla.vision.align('gate', yaw=0, lat=0)
+```
+
+**Orbit with gate-break (correct class filter):**
+```python
+# After flare alignment, restore both classes then orbit
+mongla.set_classes('gate,flare')
+for _ in range(18):
+    if mongla.detected('gate', stale_after=0.3):
+        break
+    mongla.yaw_right(20)
+    mongla.pause(1.0)
+```
+
+### 6.2 Forbidden / will silently fail
+
+**Busy poll-loop (works, but wasteful — use `wait_for`):**
+```python
+# detected() pumps, so this DOES exit when the gate appears, but it
+#   busy-spins (~8 Hz) doing nothing. Prefer wait_for('gate', timeout=...).
+while not mongla.detected('gate'):
+    pass
+```
+
+**Too-long steps:**
+```python
+# Wrong: 5.0s step → up to 1.5m overshoot at gain=30
+while not mongla.detected('gate'):
+    mongla.move_forward(5.0, gain=30)
+```
+
+**Missing class filter restore:**
+```python
+# Wrong: vision.align(flare_ref) calls set_classes('flare')
+#    The loop below can never see gate
+mongla.vision.align(mongla.models.gate.flare, yaw=0)
+for _ in range(18):
+    if mongla.detected('gate'):    # never True
+        break
+    mongla.yaw_right(20)
+```
+
+**Querying wrong camera:**
+```python
+# Wrong: camera left at 'forward' but the bin detector publishes on 'downward'
+while not mongla.detected('bin'):     # subscribes forward/detections (nothing there)
+    mongla.move_forward(0.5)          # runs until budget exhausted
+```
+
+**Unbounded loops:**
+```python
+# Wrong: If detector is offline, this runs forever
+while not mongla.detected('gate'):
+    mongla.move_forward(0.5, gain=30)
+```
+
+**Checking stale cache after a long pause:**
+```python
+# Wrong: If stale_after=1.0 but the detector is running at 25 Hz, a 2.0s
+#    pause where no callbacks fire could leave the cache stale.
+#    (This can't actually happen because pause() calls send() which
+#    spins until_future_complete — but be aware if you ever use bare time.sleep)
+import time
+time.sleep(2.0)                    # NEVER use in mission code
+mongla.detected('gate')            # cache is 2.0s stale
+```
+
+---
+
+## 7. Harmony with control commands — nothing blocks nothing
+
+The detected paradigm is **purely sequential** on the mission/planner side.
+There is no parallel thread contention because:
+
+1. `detected()` lives in `MonglaMission` (planner side, `mongla_planner`).
+2. All blocking verbs also live in `MonglaMission` (planner side).
+3. The manager (controller side, `auv_manager_node`) is in a separate process.
+4. Communication is over ROS2 actions — one goal at a time, fully serialised.
+
+```
+mission script (planner process)     manager process (control process)
+─────────────────────────────────    ──────────────────────────────────
+detected('gate') → pump → False      /mongla/vision/.../detections ← (detections topic)
+move_forward(0.5) ──────────────────→  executes motion command (Ch5 RC)
+detected('gate') → pump → True       reads the current frame itself
+vision.align(...) ──────────────────→  executes vision P-loop
+```
+
+Key property: **at any given instant, at most one action goal is in flight**.
+The manager serialises commands with a `threading.Lock`. The planner sends one
+goal, blocks, gets the result, then sends the next. A query runs only between
+goals, so its pump never races an in-flight action future.
+
+### What a query (detected/wait_for/where) does NOT do
+
+- Does NOT send any MAVLink messages.
+- Does NOT send any ROS2 action goals.
+- Does NOT change the detector's class filter (ClassRef is read-only here).
+- Does NOT change any motion state.
+- Does NOT block beyond its bounded pump window (`detected`/`where`: one
+  pump, ≤0.25 s warm / ≤0.60 s cold; `wait_for`: until seen or its `timeout`).
+  The warm budget (`_PUMP_WARM_S`) must be ≥ ~2 real frame-periods; if the
+  detector runs slower than ~8 Hz, raise it (or the query falls back to the
+  last cached frame, up to `stale_after` old).
+- Does NOT interact with the heading lock or heartbeat.
+
+It is a bounded pump + read of a local in-memory cache. The only persistent
+side effect is subscribing to a camera's topics on first use (idempotent;
+the default camera is subscribed eagerly at construction).
+
+---
+
+## 8. Testing the paradigm end-to-end
+
+### 8.1 Verify the detection topic before running any mission
+
+```bash
+# Check detection topic is alive and streaming
+ros2 topic hz /mongla/vision/forward/detections
+# Expected: 15-25 Hz; anything below 5 Hz indicates detector issues
+
+# Inspect one message — confirms class names match what you'll use in code
+ros2 topic echo /mongla/vision/forward/detections --once
+# Look for: detections[0].results[0].hypothesis.class_id = 'gate' (or 'flare')
+
+# Check the class filter is correct
+ros2 param get /mongla_detector_forward classes
+# Expected: 'gate' or 'gate,flare' for competition missions
+```
+
+### 8.2 Minimal detected()-paradigm test mission
+
+Drop this in `missions/detected_test.py` for end-to-end verification:
+
+```python
+"""detected_test.py — unit-tests the detected() cache live.
+
+Run with:
+    ros2 run mongla_planner mission detected_test
+Requires: detector_node publishing /mongla/vision/forward/detections.
+Does NOT arm — safe on the bench.
+"""
+import time
+
+def run(mongla, log):
+    mongla.camera = 'forward'
+
+    # 1. First check — eager subscribe + pump means this is already reliable
+    #    (True if the gate is in view right now, no warm-up move needed).
+    log.info('=== Test 1: first detected() (pumps the current frame) ===')
+    result = mongla.detected('gate')
+    log.info(f'detected("gate") = {result}')   # True iff gate visible now
+
+    # 2. wait_for — block (in place) until the gate appears or timeout
+    log.info('=== Test 2: wait_for (loop-free acquire) ===')
+    seen = mongla.wait_for('gate', timeout=3.0)
+    log.info(f'wait_for("gate", 3s) = {seen}')
+
+    # 2b. where — bearing of the gate ('left'|'center'|'right'|'unknown')
+    log.info(f'where("gate") = {mongla.where("gate")}')
+
+    # 3. stale_after test
+    log.info('=== Test 3: stale_after=0.01 (almost always False) ===')
+    result = mongla.detected('gate', stale_after=0.01)
+    log.info(f'detected("gate", stale_after=0.01) = {result}')  # almost always False
+
+    # 4. Camera fallback — should warn if wrong camera
+    log.info('=== Test 4: explicit camera ===')
+    result = mongla.detected('gate', camera='forward')
+    log.info(f'detected("gate", camera="forward") = {result}')
+
+    # 5. ClassRef form
+    mongla.models(gate='gate_sharks')
+    log.info('=== Test 5: ClassRef form ===')
+    result = mongla.detected(mongla.models.gate.gate)
+    log.info(f'detected(models.gate.gate) = {result}')
+
+    log.info('=== All tests complete — check logs above for expected values ===')
+```
+
+### 8.3 Observed behavior tests (with detection active)
+
+**Test: step-and-detect loop**
+1. Point camera at gate prop.
+2. Run: `ros2 run mongla_planner mission detected_test` (or a loop mission).
+3. Observer: `ros2 topic echo /mongla/vision/forward/detections --once`.
+4. Expected: `detected()` returns `True` within one 0.5s step of gate entering frame.
+
+**Test: class filter coupling**
+1. Set `mongla.set_classes('flare')` manually via ros2 param.
+2. Run `detected('gate')`.
+3. Expected: always `False` (detector only publishes flare detections).
+4. Set `mongla.set_classes('gate,flare')`.
+5. Run `detected('gate')`.
+6. Expected: `True` when gate in view.
+
+**Test: stale detection**
+1. Move gate object out of frame.
+2. Wait 2 seconds.
+3. Run `detected('gate', stale_after=1.0)`.
+4. Expected: `False` (cache is >1s old).
+5. Run `detected('gate', stale_after=3.0)`.
+6. Expected: `True` (cache is 2s old, within 3s window).
+
+**Test: detector offline**
+1. Kill `detector_node` while a detected() loop is running.
+2. Expected: `detected()` returns `False` (cache stops updating, hits stale_after).
+3. AUV should hit its budget (`MAX_STEPS`) and fall back gracefully.
+
+### 8.4 Integration test — a real mission against the real DSL
+
+The whole mission runs off the vehicle against the real `MonglaDSL` with a fake board, so a
+verb the board does not have, or a kwarg a verb does not take, fails here and not in the
+pool:
+
+```bash
+python3 -m pytest -q src/mongla_planner/test/test_every_mission_runs_against_the_real_dsl.py
+```
+
+The detection side is checked on archive footage, with the real detector, tracker and lock
+ladder ([`video-testing.md`](Video-File-Testing-Guide)):
+
+```bash
+ros2 launch mongla_vision video.launch.py fwd_video:=<clip.mp4> fwd_model:=gate_sharks
+ros2 topic hz /mongla/vision/forward/detections     # what detected() will see
+```
+
+What to watch for on the vehicle:
+- the hull creeps forward in short steps until `gate` appears in detections;
+- once it does, `vision.align()` takes over and centres it;
+- after the align, `vision.move()` drives forward to the gate fill ratio;
+- the scorecard JSON is written on exit.
+
+### 8.5 Things to check and tweak
+
+| What | How to check | Tuning lever |
+|------|-------------|--------------|
+| Detection topic flowing | `ros2 topic hz /mongla/vision/<cam>/detections` | Camera/detector pipeline must be up |
+| Class names match code | `ros2 topic echo ... --once` and grep for `class_id` | Name must match your `detected('string')`; matching is case-insensitive (`'Gate'` == `'gate'`) |
+| Cache freshness | `detected('gate', stale_after=0.1)` → should return True when gate visible | Tune `stale_after` for your use case |
+| Correct camera | `ros2 topic echo /mongla/vision/<cam>/detections` exists | Set `mongla.camera = 'forward'` before first loop |
+| Class filter not broken | `ros2 param get /mongla_detector_forward classes` | Call `set_classes('gate,flare')` before orbit loop |
+| Step size vs overshoot | Use `gain=30` + `step=0.5s` → max 0.15m overshoot | Reduce step size, reduce gain |
+| Budget covers search area | 30 steps × 0.5s × 0.3m/s = 4.5m of search | Increase MAX_STEPS if pool lane is longer |
+
+---
+
+## 9. Common errors and fixes
+
+### Error: `detected('gate')` always returns False even when gate is visible
+
+**Likely causes (check in order):**
+
+1. **Wrong camera** — `mongla.camera` defaults to `'forward'`. If your target
+   is on the downward detector (bin / path marker), the subscription is on the
+   wrong topic.
+   ```python
+   mongla.use_camera('downward')   # fix: switch before downward-cam loops
+   ```
+
+2. **Class filter set to wrong class** — a previous `vision.align(flare_ref)`
+   set `classes='flare'`. The detector no longer publishes gate detections.
+   ```python
+   mongla.set_classes('gate,flare')   # fix: restore both classes
+   ```
+
+3. **Detector not running** — no `/mongla/vision/<cam>/detections` topic.
+   ```bash
+   ros2 topic list | grep detections   # should show your camera
+   ```
+
+4. **Class name mismatch** — matching is case-insensitive (`'Gate'` resolves
+   to `'gate'`), so capitalisation is never the problem; a genuinely
+   different name (e.g. `'gate_left'` vs `'gate'`) still misses. Confirm the
+   published class_id:
+   ```bash
+   ros2 topic echo /mongla/vision/forward/detections --once | grep class_id
+   ```
+
+5. **Cache is stale** — detection happened but `stale_after` is too short.
+   ```python
+   detected('gate', stale_after=2.0)   # test with a generous window
+   ```
+
+6. **Model confidence too high** — detections below `conf` threshold are
+   dropped. Try lowering confidence at launch:
+   ```bash
+   ros2 launch ... conf:=0.35
+   ```
+
+### Error: AUV overshoots the gate / doesn't stop when gate appears
+
+**Cause:** step duration too long. Each detection check fires only after the
+current verb returns.
+
+**Fix:** reduce `move_forward` duration to 0.3–0.5 s:
+```python
+while not mongla.detected('gate'):
+    mongla.move_forward(0.3, gain=30)   # 0.09m max overshoot at gain=30
+```
+
+### Error: Loop runs for budget steps even when gate visible (stuck False)
+
+**Diagnosis:**
+```bash
+# Watch detections in real time while loop is running
+ros2 topic echo /mongla/vision/forward/detections
+```
+
+If detections arrive but `detected()` returns False, class filter is the culprit.
+Check: `ros2 param get /mongla_detector_forward classes`.
+
+### Error: `detected('gate')` in orbit loop never breaks, AUV spins forever
+
+**Cause:** same as the class filter trap above. The flare alignment verb
+set `classes='flare'`.
+
+**Fix:** restore the filter before the orbit:
+```python
+mongla.vision.align(mongla.models.gate.flare, yaw=0, lat=0)   # ← sets classes='flare'
+mongla.set_classes('gate,flare')   # ← REQUIRED before orbit
+for _ in range(18):
+    if mongla.detected('gate', stale_after=0.3):
+        break
+    mongla.yaw_right(20)
+    mongla.pause(1.0)
+```
+
+### Error: `detected()` returns True briefly then False (flickering)
+
+**Cause:** detection confidence is near the threshold; the target object is
+at the edge of the frame or partially occluded.
+
+**Fix options:**
+1. Increase `stale_after`: `detected('gate', stale_after=1.5)` — sustains
+   True through detection dropouts.
+2. Lower detector confidence: `ros2 launch ... conf:=0.35`.
+3. Hand off to a vision verb with a `fallback` search instead of relying on
+   raw `detected()`. `mongla.vision.align('gate', yaw=0, lat=0,
+   fallback=creep_forward)` rides brief dropouts (it coasts for
+   `vision.lost_grace_s` before running the fallback) and re-acquires
+   automatically.
+
+---
+
+## 10. Design patterns — canonical mission templates
+
+The board holds heading at 500 Hz, so no template locks it; distance is timed, because no
+DVL is fitted. The missions that use these shapes for real are `task_gate.py`,
+`task_torpedo.py` and `sauvc_full.py`.
+
+### Pattern A: Search-then-align (the core paradigm)
+
+```python
+def creep_forward(mongla):
+    """Fallback for vision.align/move: one short forward creep, then return."""
+    mongla.move_forward(0.5, gain=30)
+
+def run(mongla, log):
+    mongla.camera = 'forward'
+    mongla.models(gate='gate_sharks')
+    mongla.arm()
+    mongla.set_depth(-0.8)
+
+    # Search for gate — creep forward until visible
+    MAX_SEARCH_STEPS = 60
+    for _ in range(MAX_SEARCH_STEPS):
+        if mongla.detected(mongla.models.gate.gate, stale_after=0.5):
+            break
+        mongla.move_forward(0.5, gain=30)
+    else:
+        log.warn('gate not found — aborting')
+        mongla.surface()
+        mongla.disarm()
+        return
+
+    # Gate visible — centre it (yaw + lat), then drive through to the fill ratio
+    mongla.vision.align(mongla.models.gate.gate, yaw=0, lat=0,
+                        err=40, gain=30, duration=20, fallback=creep_forward)
+    mongla.vision.move(mongla.models.gate.gate, fwd=80, mode='height',
+                       gain=45, duration=20, fallback=creep_forward)
+    mongla.move_forward(2.0, gain=60)        # commit through: timed, no DVL
+
+    mongla.surface()                         # the last motion -- nothing after it moves
+    mongla.disarm()
+```
+
+### Pattern B: Reactive sweep (search with yaw)
+
+```python
+# Yaw sweep: 10° increments, detect at each stop
+for _ in range(36):                        # full 360°
+    if mongla.detected('gate', stale_after=0.5):
+        break
+    mongla.yaw_right(10)
+    mongla.pause(0.8)                      # dwell at each position
+else:
+    log.warn('gate not found in sweep')
+    return
+```
+
+### Pattern C: Orbit with detection exit
+
+```python
+# After aligning to flare (centre yaw + lat, then close in):
+mongla.vision.align(mongla.models.gate.flare, yaw=0, lat=0, fallback=creep_forward)
+mongla.vision.move(mongla.models.gate.flare, fwd=38, mode='height', fallback=creep_forward)
+
+# Restore both classes before orbit
+mongla.set_classes('gate,flare')
+
+# Orbit in 20° steps, break when gate re-appears
+for _ in range(18):                        # 18 × 20° = 360°
+    if mongla.detected('gate', stale_after=0.3):
+        break
+    mongla.yaw_right(20)
+    mongla.pause(1.0)
+
+# Re-align on gate if found
+if mongla.detected('gate', stale_after=0.5):
+    mongla.vision.align(mongla.models.gate.gate, yaw=0, lat=0, fallback=creep_forward)
+    mongla.move_forward(1.0, gain=60)        # timed commit
+```
+
+### Pattern D: Multi-target branch
+
+```python
+mongla.set_classes('gate,flare')
+mongla.pause(1.0)   # warm the cache
+
+if mongla.detected('gate', stale_after=0.5):
+    log('gate visible — aligning')
+    mongla.vision.align('gate', yaw=0, lat=0)
+elif mongla.detected('flare', stale_after=0.5):
+    log('flare visible but no gate — centre then approach')
+    mongla.vision.align('flare', yaw=0, lat=0)
+    mongla.vision.move('flare', fwd=38, mode='height')
+else:
+    log('nothing visible — advancing')
+    mongla.move_forward(2.0, gain=35)
+```
+
+### Pattern E: Branch the commit on the align result
+
+Both branches are timed (no DVL is fitted); what differs is how confident the commit is.
+
+```python
+result = mongla.vision.align(
+    mongla.models.gate.gate,
+    yaw=0, lat=0,
+    err=40, gain=30, duration=20,
+)
+
+if result.ok:
+    # Vision aligned — a short, brisk commit through the gate
+    mongla.move_forward(2.0, gain=60)
+else:
+    # Vision did not centre (gate moved or lost) — open-loop fallback
+    log.warn('gate alignment failed — open-loop passage attempt')
+    mongla.move_forward(4.0, gain=40)   # conservative open-loop
+```
+
+> `VisionResult` is truthy only on `ALIGNED`, so `if result.ok:` and
+> `if result:` are equivalent. A miss never raises — the verb logs "not
+> aligned" and the mission keeps going.
+
+---
+
+## 11. The paradigm in context of the mission architecture
+
+```
+what a task looks like              the verb that does it
+──────────────────────────          ─────────────────────────────────────────
+search until it is there        →   while not mongla.detected('gate'):
+                                        mongla.move_forward(0.5, gain=30)
+line up on it                   →   mongla.vision.align('gate', yaw=0, lat=0, ...)
+close on it                     →   mongla.vision.move('gate', fwd=80, mode='height')
+go through it                   →   mongla.move_forward(2.0, gain=60)
+```
+
+Each `detected()`-based loop is one self-contained step, which is what makes a
+mission readable as prose rather than as a graph.
+
+**Warning: The YASMIN FSM layer was retired on 2026-09-22.** It wrapped these same DSL
+verbs in explicit state nodes — 3,550 lines that had never executed, carrying a
+defect (J04) that ended every run one state after DIVE. What it promised for
+missions bigger than a linear script now lives in the DSL: `mongla.run_plan()`
+takes the steps as a declaration, decides between them from the live clock
+(full / fallback / skip), gives each its own deadline, and records every outcome. See [`mission-cookbook.md`](Mongla-Mission-Cookbook).
+
+---
+
+## 12. Cross-references
+
+- Implementation: `src/mongla_planner/mongla_planner/mongla_dsl.py` (`detected()` method, `_on_detections()` callback)
+- Two-verb vision DSL: `src/mongla_planner/mongla_planner/vision_dsl.py` (`vision.align` / `vision.move`)
+- Detection topic source: `src/mongla_vision/mongla_vision/detector_node.py` (publishes `Detection2DArray`)
+- Vision state (manager side): `src/mongla_manager/mongla_manager/vision_state.py`, with `bbox_error()` in `vision_choice.py` (used by vision verbs, NOT by `detected()`)
+- Mission samples: `src/mongla_planner/mongla_planner/missions/task_gate.py` (search → align → move), `pool_day_practice.py` (full two-verb run + fallbacks)
+- Mission cookbook: `.claude/context/missions/mission-cookbook.md` §7.6
+- Client/DSL API: `.claude/context/missions/client-and-dsl-api.md` §2.5
+- Declared plans: `mongla.run_plan()` / `mongla.step()` in `src/mongla_planner/mongla_planner/mongla_dsl.py`
+
+
+<!-- wiki:generated -->
+---
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/missions/detected-paradigm.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/missions/detected-paradigm.md), where the doc tests check it.*
