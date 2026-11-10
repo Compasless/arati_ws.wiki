@@ -28,6 +28,7 @@
 
 - [Vision Architecture (`mongla_vision`)](Vision-Architecture-mongla_vision)
 - [The Hailo-8 pipeline, measured — the CUDA-equivalent reference we never wrote](The-Hailo-8-pipeline-measured)
+- [The Hailo-8 frontier — what is left in the chip, and what we owe the people who use it next](The-Hailo-8-frontier)
 - [Underwater computer vision, from 55 GB of our own data](Underwater-computer-vision-from-55-GB-of-our-own)
 - [Cameras and calibration — what the field knows, and what we measured](Cameras-and-calibration)
 - [Monochrome vs colour — the camera decision, settled on pixels](Monochrome-vs-colour)

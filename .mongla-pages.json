@@ -69,6 +69,7 @@
  "SROT-board-integration": ".claude/context/platform/srot-integration.md",
  "Safety": ".claude/context/upstream/review-2026-09-24/srot-control-board/PR_BODY.md",
  "System-harmony": ".claude/context/platform/system-harmony.md",
+ "The-Hailo-8-frontier": ".claude/context/perception/hailo-frontier.md",
  "The-Hailo-8-pipeline-measured": ".claude/context/perception/hailo-vision.md",
  "The-Mongla-book": ".claude/context/README.md",
  "The-Pi-+-AI-HAT+-vision-box": ".claude/context/kutum/pi-hailo-vision-box.md",
