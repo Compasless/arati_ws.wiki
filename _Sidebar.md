@@ -43,6 +43,7 @@
 - [The vision→control pipeline: what is verified, and what could still bite](The-vision-control-pipeline)
 - [Video-File Testing Guide](Video-File-Testing-Guide)
 - [The vision subsystem — what to add, what to fix, what to stop](The-vision-subsystem)
+- [The machine-vision pipeline — raw video to a model on the vehicle, and every control over it during a run](The-machine-vision-pipeline)
 
 </details>
 

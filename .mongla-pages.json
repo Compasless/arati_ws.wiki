@@ -82,6 +82,7 @@
  "The-first-swim": ".claude/context/platform/first-swim.md",
  "The-gap-ledger": ".claude/context/sota/SOTA-GAPS.md",
  "The-ladder-register": ".claude/context/perception/ladder-register.md",
+ "The-machine-vision-pipeline": ".claude/context/perception/vision-pipeline.md",
  "The-operator-runbook": ".claude/context/platform/launch-combinations.md",
  "The-packages": ".claude/context/packages/README.md",
  "The-srot-board-Hengla-firmware": ".claude/context/platform/srot-architecture.md",
