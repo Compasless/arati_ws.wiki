@@ -14,7 +14,6 @@
  "Command-reference": ".claude/context/missions/command-reference.md",
  "Control-against-the-world": ".claude/context/sota/control.md",
  "Cross-repo-contract": ".claude/context/platform/cross-repo-contract.md",
- "Depth-Estimation-mongla_vision-depth": ".claude/context/perception/depth-estimation.md",
  "Downward-camera": ".claude/context/perception/downward-camera.md",
  "Ecosystem-review-2026-09-24": ".claude/context/upstream/review-2026-09-24/README.md",
  "Environment-traps": ".claude/context/kutum/pi-and-env-traps.md",
@@ -112,6 +111,7 @@
  "mongla_manager": ".claude/context/packages/mongla_manager/README.md",
  "mongla_planner": ".claude/context/packages/mongla_planner/README.md",
  "mongla_vision": ".claude/context/packages/mongla_vision/README.md",
+ "mongla_vision-audit": ".claude/context/packages/mongla_vision/audit.md",
  "reference-commands": ".claude/context/reference/commands.md",
  "tau-scale-expansion-rate": ".claude/context/perception/tau-plan.md"
 }

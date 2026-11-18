@@ -51,72 +51,71 @@ lives, whole, at the tag `last-with-pixhawk-and-sim`.
 23. [Never losing the target — the research arsenal](Never-losing-the-target)
 24. [The ladder register — everything built, and whether it actually runs](The-ladder-register)
 25. [Downward camera — the axis flip, explained once and for all](Downward-camera)
-26. [Depth Estimation (`mongla_vision/depth`)](Depth-Estimation-mongla_vision-depth)
-27. [tau = scale ÷ expansion rate — the plan](tau-scale-expansion-rate)
-28. [Two cameras on one vehicle](Two-cameras-on-one-vehicle)
-29. [The vision→control pipeline: what is verified, and what could still bite](The-vision-control-pipeline)
-30. [Video-File Testing Guide](Video-File-Testing-Guide)
-31. [The vision subsystem — what to add, what to fix, what to stop](The-vision-subsystem)
-32. [The machine-vision pipeline — raw video to a model on the vehicle, and every control over it during a run](The-machine-vision-pipeline)
+26. [tau = scale ÷ expansion rate — the plan](tau-scale-expansion-rate)
+27. [Two cameras on one vehicle](Two-cameras-on-one-vehicle)
+28. [The vision→control pipeline: what is verified, and what could still bite](The-vision-control-pipeline)
+29. [Video-File Testing Guide](Video-File-Testing-Guide)
+30. [The vision subsystem — what to add, what to fix, what to stop](The-vision-subsystem)
+31. [The machine-vision pipeline — raw video to a model on the vehicle, and every control over it during a run](The-machine-vision-pipeline)
 
 ## Part IV — Deciding
 
-33. [Command reference — every verb on `/mongla/move`](Command-reference)
-34. [Mission DSL and client API](Mission-DSL-and-client-API)
-35. [Vision verb results, mid-hold fire & live feedback](Vision-verb-results-mid-hold-fire-&-live-feedback)
-36. [Precision terminal alignment — hold steady & don't miss the hole](Precision-terminal-alignment)
-37. [`mongla.detected()` paradigm — complete reference](mongla.detected-paradigm)
-38. [Mongla Mission Cookbook](Mongla-Mission-Cookbook)
-39. [The verbs the board could give us, and has not yet](The-verbs-the-board-could-give-us-and-has-not-yet)
+32. [Command reference — every verb on `/mongla/move`](Command-reference)
+33. [Mission DSL and client API](Mission-DSL-and-client-API)
+34. [Vision verb results, mid-hold fire & live feedback](Vision-verb-results-mid-hold-fire-&-live-feedback)
+35. [Precision terminal alignment — hold steady & don't miss the hole](Precision-terminal-alignment)
+36. [`mongla.detected()` paradigm — complete reference](mongla.detected-paradigm)
+37. [Mongla Mission Cookbook](Mongla-Mission-Cookbook)
+38. [The verbs the board could give us, and has not yet](The-verbs-the-board-could-give-us-and-has-not-yet)
 
 ## Part V — Running it
 
-40. [The operator runbook — every command, verified](The-operator-runbook)
-41. [First pool day — what to verify, in order](First-pool-day)
-42. [Pool day](Pool-day)
-43. [The first swim — control only, as a script](The-first-swim)
-44. [Round 4a — the identification pool day, as a script](Round-4a-the-identification-pool-day-as-a-script)
-45. [Environment traps — dependency pitfalls that take down the vision launch](Environment-traps)
-46. [Ground-station remote access — drive the Pi without a remote desktop](Ground-station-remote-access)
-47. [Operator tooling — Foxglove, rosbag record/replay, scorecards](Operator-tooling)
-48. [Batighor, view by view — what the operator sees](Batighor-view-by-view)
-49. [ROS 2 conventions — the surface and the coding standards](ROS-2-conventions)
+39. [The operator runbook — every command, verified](The-operator-runbook)
+40. [First pool day — what to verify, in order](First-pool-day)
+41. [Pool day](Pool-day)
+42. [The first swim — control only, as a script](The-first-swim)
+43. [Round 4a — the identification pool day, as a script](Round-4a-the-identification-pool-day-as-a-script)
+44. [Environment traps — dependency pitfalls that take down the vision launch](Environment-traps)
+45. [Ground-station remote access — drive the Pi without a remote desktop](Ground-station-remote-access)
+46. [Operator tooling — Foxglove, rosbag record/replay, scorecards](Operator-tooling)
+47. [Batighor, view by view — what the operator sees](Batighor-view-by-view)
+48. [ROS 2 conventions — the surface and the coding standards](ROS-2-conventions)
 
 ## Part VI — Reference
 
-50. [Command reference — generated from the code](reference-commands)
-51. [The packages](The-packages)
-52. [How the docs stay true — the wiki, the files, and the guards](How-the-docs-stay-true)
+49. [Command reference — generated from the code](reference-commands)
+50. [The packages](The-packages)
+51. [How the docs stay true — the wiki, the files, and the guards](How-the-docs-stay-true)
 
 ## Part VII — The record
 
-53. [Measured bars — every number the stack ships, and what measured it](Measured-bars)
-54. [Bug register — every defect in mongla_ws, open and fixed](Bug-register)
-55. [Upstream asks — `mongla_ws` → `srot-control-board`](Upstream-asks)
-56. [Read coverage of the SROT / Hengla / Bondor repos](Read-coverage-of-the-SROT-Hengla-Bondor-repos)
+52. [Measured bars — every number the stack ships, and what measured it](Measured-bars)
+53. [Bug register — every defect in mongla_ws, open and fixed](Bug-register)
+54. [Upstream asks — `mongla_ws` → `srot-control-board`](Upstream-asks)
+55. [Read coverage of the SROT / Hengla / Bondor repos](Read-coverage-of-the-SROT-Hengla-Bondor-repos)
 
 ## Part VIII — Against the world
 
-57. [The verdict — Mongla against the world, in one document](The-verdict)
-58. [Against the world — how Mongla compares to the best work there is](Against-the-world)
-59. [Control, against the world](Control-against-the-world)
-60. [Vision, against the world](Vision-against-the-world)
-61. [Localization, against the world](Localization-against-the-world)
-62. [Planning, the DSL and the mission executive, against the world](Planning-the-DSL-and-the-mission-executive-against)
-63. [The gap ledger — every move, ranked](The-gap-ledger)
+56. [The verdict — Mongla against the world, in one document](The-verdict)
+57. [Against the world — how Mongla compares to the best work there is](Against-the-world)
+58. [Control, against the world](Control-against-the-world)
+59. [Vision, against the world](Vision-against-the-world)
+60. [Localization, against the world](Localization-against-the-world)
+61. [Planning, the DSL and the mission executive, against the world](Planning-the-DSL-and-the-mission-executive-against)
+62. [The gap ledger — every move, ranked](The-gap-ledger)
 
 ## Part IX — The workbench
 
-64. [The workbench — what is being measured, and what it said](The-workbench)
-65. [Bench — everything provable without water](Bench-everything-provable-without-water)
-66. [Pool — one section per session, agenda written before travel](Pool-one-section-per-session-agenda-written-before)
-67. [Research owed — the questions the sweeps could not answer](Research-owed)
+63. [The workbench — what is being measured, and what it said](The-workbench)
+64. [Bench — everything provable without water](Bench-everything-provable-without-water)
+65. [Pool — one section per session, agenda written before travel](Pool-one-section-per-session-agenda-written-before)
+66. [Research owed — the questions the sweeps could not answer](Research-owed)
 
 ## Appendix — Elsewhere
 
-68. [RoboSub Team Intelligence — Mongla Vision Roadmap](RoboSub-Team-Intelligence)
-69. [Bumblebee — RoboSub 2025 (1st Place)](Bumblebee)
-70. [Future TODO -- shrink `commands.py` registry](Future-TODO)
+67. [RoboSub Team Intelligence — Mongla Vision Roadmap](RoboSub-Team-Intelligence)
+68. [Bumblebee — RoboSub 2025 (1st Place)](Bumblebee)
+69. [Future TODO -- shrink `commands.py` registry](Future-TODO)
 
 
 <!-- wiki:generated -->

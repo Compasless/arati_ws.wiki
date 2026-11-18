@@ -37,7 +37,6 @@
 - [Never losing the target — the research arsenal](Never-losing-the-target)
 - [The ladder register — everything built, and whether it actually runs](The-ladder-register)
 - [Downward camera — the axis flip, explained once and for all](Downward-camera)
-- [Depth Estimation (`mongla_vision/depth`)](Depth-Estimation-mongla_vision-depth)
 - [tau = scale ÷ expansion rate — the plan](tau-scale-expansion-rate)
 - [Two cameras on one vehicle](Two-cameras-on-one-vehicle)
 - [The vision→control pipeline: what is verified, and what could still bite](The-vision-control-pipeline)
