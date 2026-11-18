@@ -69,6 +69,7 @@
 - [Environment traps — dependency pitfalls that take down the vision launch](Environment-traps)
 - [Ground-station remote access — drive the Pi without a remote desktop](Ground-station-remote-access)
 - [Operator tooling — Foxglove, rosbag record/replay, scorecards](Operator-tooling)
+- [Batighor, view by view — what the operator sees](Batighor-view-by-view)
 - [ROS 2 conventions — the surface and the coding standards](ROS-2-conventions)
 
 </details>
