@@ -55,6 +55,7 @@
 - [Precision terminal alignment — hold steady & don't miss the hole](Precision-terminal-alignment)
 - [`mongla.detected()` paradigm — complete reference](mongla.detected-paradigm)
 - [Mongla Mission Cookbook](Mongla-Mission-Cookbook)
+- [The course file — the venue in one place](The-course-file)
 - [The verbs the board could give us, and has not yet](The-verbs-the-board-could-give-us-and-has-not-yet)
 
 </details>
