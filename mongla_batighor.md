@@ -178,7 +178,7 @@ live camera.
 
 ![The map: the pool outline and soundings, nominal props dashed amber, Mongla hollow amber by its start](https://github.com/fh1m/mongla_ws/blob/main/docs/imgs/readme/batighor-map.webp?raw=true)
 
-![The chain: both cameras beside each stage's age, frame to detect to track to lock](https://github.com/fh1m/mongla_ws/blob/main/docs/imgs/readme/batighor-chain.webp?raw=true)
+![The chain: both cameras beside each stage's age, frame to detect to track to lock, and the frame-to-command plot](https://github.com/fh1m/mongla_ws/blob/main/docs/imgs/readme/batighor-chain.webp?raw=true)
 
 ![Localization: usable and why not, aiding, position, sigma, velocity and heading from each source](https://github.com/fh1m/mongla_ws/blob/main/docs/imgs/readme/batighor-localization.webp?raw=true)
 
