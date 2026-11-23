@@ -1,5 +1,6 @@
 {
  "Against-the-world": ".claude/context/sota/README.md",
+ "Ask-AA-past-90-degrees-ATTITUDE-roll-disagrees-in": ".claude/context/upstream/pr-aa-roll-past-ninety.md",
  "Ask-M-what-the-control-layer-needs-from-the-custom": ".claude/context/upstream/pr-m-thruster-requirements-from-control.md",
  "Ask-N-the-caps-the-literals-and-the-one-function": ".claude/context/upstream/pr-n-caps-literals-and-the-heading-hold-setpoint.md",
  "Ask-O-one-afternoon-on-a-load-cell-closes-four": ".claude/context/upstream/pr-o-thruster-step-response.md",
