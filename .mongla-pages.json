@@ -20,6 +20,7 @@
  "Environment-traps": ".claude/context/kutum/pi-and-env-traps.md",
  "Firmware-revisions": ".claude/context/platform/firmware-revisions.md",
  "First-pool-day": ".claude/context/platform/first-pool-verification.md",
+ "Four-cameras-on-Kutum": ".claude/context/perception/four-cameras.md",
  "Future-TODO": ".claude/context/future/future-registry-shrinkage.md",
  "Ground-station-remote-access": ".claude/context/kutum/remote-access.md",
  "Home": ".claude/context/wiki/Home.md",

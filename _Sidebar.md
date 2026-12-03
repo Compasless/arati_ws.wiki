@@ -40,6 +40,7 @@
 - [Downward camera — the axis flip, explained once and for all](Downward-camera)
 - [tau = scale ÷ expansion rate — the plan](tau-scale-expansion-rate)
 - [Two cameras on one vehicle](Two-cameras-on-one-vehicle)
+- [Four cameras on Kutum: the DECXIN manuals, the wiring and the load](Four-cameras-on-Kutum)
 - [The vision→control pipeline: what is verified, and what could still bite](The-vision-control-pipeline)
 - [Video-File Testing Guide](Video-File-Testing-Guide)
 - [The vision subsystem — what to add, what to fix, what to stop](The-vision-subsystem)
