@@ -78,7 +78,7 @@ took back. A test compares the code's constants with the ledger, in both directi
 |---|---|---|
 | **driving it** (pool day, the deck, a laptop and a cable) | [Pool day](Pool-day) | [Every launch switch](The-operator-runbook) · [Recording a run](Operator-tooling) |
 | **writing a mission** | [The mission cookbook](Mongla-Mission-Cookbook) | [The vision verbs](Command-reference) · [The client and the DSL](Mission-DSL-and-client-API) |
-| **changing the code** | [The six packages](The-packages) | [How the docs stay true](How-the-docs-stay-true) · [Every known defect](Bug-register) |
+| **changing the code** | [Package index](The-packages) | [How the docs stay true](How-the-docs-stay-true) · [Every known defect](Bug-register) |
 | **working on the firmware side** | [How the host drives the board](SROT-board-integration) | [The cross-repo contract](Cross-repo-contract) · [What we have asked for](Upstream-asks) |
 | **just curious** | [The Shift](The-Shift) | [What owning the whole chain buys](What-owning-the-whole-chain-lets-us-do-that-nobody) · [the site](https://fh1m.github.io/mongla_ws/), where the explainers let you turn the knobs |
 
