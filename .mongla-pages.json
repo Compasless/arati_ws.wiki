@@ -67,6 +67,7 @@
  "Research-owed": ".claude/context/workbench/RESEARCH-OWED.md",
  "RoboSub-Team-Intelligence": ".claude/context/scouting/README.md",
  "Round-4a-the-identification-pool-day-as-a-script": ".claude/context/platform/pool-day-round-4a.md",
+ "SAUVC-controls-ledger": ".claude/context/missions/sauvc-controls-ledger.md",
  "SOTA-AUV-State-Estimation-Never-Losing-Where-You": ".claude/context/sota/sources/sota-localization.md",
  "SOTA-Robust-Mission-Execution-for-Autonomous": ".claude/context/sota/sources/sota-planning.md",
  "SOTA-control-law-+-system-ID-for-a-5-thruster-pool": ".claude/context/sota/sources/sota-control-laws.md",

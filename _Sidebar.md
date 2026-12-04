@@ -58,6 +58,7 @@
 - [Mongla Mission Cookbook](Mongla-Mission-Cookbook)
 - [The course file — the venue in one place](The-course-file)
 - [The verbs the board could give us, and has not yet](The-verbs-the-board-could-give-us-and-has-not-yet)
+- [SAUVC controls ledger — each leg, its call, and what proves it](SAUVC-controls-ledger)
 
 </details>
 
