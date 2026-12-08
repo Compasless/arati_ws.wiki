@@ -74,6 +74,7 @@
  "SROT-Hengla-firmware": ".claude/context/upstream/review-2026-09-24/research/firmware_deep.md",
  "SROT-board-control-and-on-board-estimation": ".claude/context/upstream/review-2026-09-24/research/control_sota.md",
  "SROT-board-integration": ".claude/context/platform/srot-integration.md",
+ "SROT-power-subsystem": ".claude/context/platform/power-subsystem.md",
  "Safety": ".claude/context/upstream/review-2026-09-24/srot-control-board/PR_BODY.md",
  "System-harmony": ".claude/context/platform/system-harmony.md",
  "The-Hailo-8-frontier": ".claude/context/perception/hailo-frontier.md",
