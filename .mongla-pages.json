@@ -98,6 +98,7 @@
  "The-verdict": ".claude/context/sota/VERDICT.md",
  "The-vision-control-pipeline": ".claude/context/perception/pipeline-hardening.md",
  "The-vision-subsystem": ".claude/context/perception/vision-what-to-do-next.md",
+ "The-water-test-loop": ".claude/context/platform/water-test-loop.md",
  "The-workbench": ".claude/context/workbench/README.md",
  "Thruster-allocation-vs-the-CAD-hull": ".claude/context/upstream/review-2026-09-24/research/cad_review.md",
  "Two-cameras-on-one-vehicle": ".claude/context/perception/dual-camera-setup.md",
