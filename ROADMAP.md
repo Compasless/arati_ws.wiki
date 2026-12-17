@@ -1,5 +1,24 @@
 # ROADMAP — the one place for where Mongla is headed and what is left
 
+<!-- wiki-head: generated, not saved -->
+> 28 min read · 9 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. Where we are headed](#1-where-we-are-headed)
+- [2. The gate to water (nothing below it matters until these close)](#2-the-gate-to-water-nothing-below-it-matters-until-these-close)
+- [3. Firmware asks from September — where each one is now](#3-firmware-asks-from-september--where-each-one-is-now)
+- [4. Host work that is open — verified absent in `src/`](#4-host-work-that-is-open--verified-absent-in-src)
+- [5. Hardware asks (board or BOM, not code)](#5-hardware-asks-board-or-bom-not-code)
+- [6. Research — closed, so nobody re-runs it](#6-research--closed-so-nobody-re-runs-it)
+- [7. This audit (2026-09-16): wiring and arithmetic of the last tiers](#7-this-audit-2026-09-16-wiring-and-arithmetic-of-the-last-tiers)
+- [8. Documentation debt](#8-documentation-debt)
+- [9. Feature switches — test each alone, then in combinations](#9-feature-switches--test-each-alone-then-in-combinations)
+
+</details>
+
+<!-- /wiki-head -->
+
 > **Verified against the tree on 2026-09-16** (base `09cf744` plus this audit's commit), by grep
 > and by running code, not by reading earlier plans. Every "OPEN" row below was checked absent in
 > `src/`; every "BUILT" row has a caller. Board and Pi were NOT connected for this pass, so

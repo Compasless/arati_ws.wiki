@@ -1,5 +1,22 @@
 # Command reference — generated from the code
 
+<!-- wiki-head: generated, not saved -->
+> 32 min read · 7 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. Verbs — `mongla_control/commands.py`](#1-verbs--monglacontrolcommandspy)
+- [2. Executables — each package's `setup.py`](#2-executables--each-packages-setuppy)
+- [3. Launch arguments — `DeclareLaunchArgument`](#3-launch-arguments--declarelaunchargument)
+- [3b. Missions — `mongla_planner/missions/`](#3b-missions--monglaplannermissions)
+- [4. Node parameters — `declare_parameter`](#4-node-parameters--declareparameter)
+- [5. The wire — `fc/srot_protocol.py`](#5-the-wire--fcsrotprotocolpy)
+- [6. The ROS surface](#6-the-ros-surface)
+
+</details>
+
+<!-- /wiki-head -->
+
 > WARNING: **This file is generated.** Do not edit it by hand: run
 > `python3 tools/ci/gen_reference.py`. A test fails if it has drifted from the source.
 > Every row below was read out of the file named beside it, never written from memory.

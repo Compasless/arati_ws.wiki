@@ -1,5 +1,19 @@
 # Ask AA: past 90 degrees, ATTITUDE roll disagrees in sign with the board's own gravity
 
+<!-- wiki-head: generated, not saved -->
+> 2 min read · 4 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [What we measured](#what-we-measured)
+- [Where we think it is](#where-we-think-it-is)
+- [Pass / fail bench test](#pass--fail-bench-test)
+- [Why it matters](#why-it-matters)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Status:** sent 2026-11-24 as [srot-control-board issue 83](https://github.com/Compasless/srot-control-board/issues/83). Firmware behaviour revision 14.
 
 ## What we measured

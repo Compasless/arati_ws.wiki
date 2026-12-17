@@ -1,5 +1,22 @@
 # Pool day
 
+<!-- wiki-head: generated, not saved -->
+> 4 min read · 7 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Before the vehicle gets wet](#before-the-vehicle-gets-wet)
+- [Watch what the board is actually saying](#watch-what-the-board-is-actually-saying)
+- [Bringing the stack up](#bringing-the-stack-up)
+- [Arming](#arming)
+- [During a run](#during-a-run)
+- [After each run](#after-each-run)
+- [Change one thing at a time](#change-one-thing-at-a-time)
+
+</details>
+
+<!-- /wiki-head -->
+
 The order of operations for an in-water session, and the reasons behind it. Nothing here is a
 ritual: every step exists because skipping it cost a run.
 

@@ -1,5 +1,21 @@
 # The vision→control pipeline: what is verified, and what could still bite
 
+<!-- wiki-head: generated, not saved -->
+> 5 min read · 6 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [0. The state at the last sanity check](#0-the-state-at-the-last-sanity-check)
+- [1. The design rules that came out of this, in priority order](#1-the-design-rules-that-came-out-of-this-in-priority-order)
+- [2. Bottleneck permutations — status and what would catch each](#2-bottleneck-permutations--status-and-what-would-catch-each)
+- [3. What is still open, and the cheapest thing that would close it](#3-what-is-still-open-and-the-cheapest-thing-that-would-close-it)
+- [4. Explicitly rejected, with the reason](#4-explicitly-rejected-with-the-reason)
+- [5. What only water can answer](#5-what-only-water-can-answer)
+
+</details>
+
+<!-- /wiki-head -->
+
 > Every number here was measured on the vehicle — Pi 5 + AI HAT+ (Hailo-8),
 > two cameras, the srot board on `/dev/ttyUSB0` — at `8e92d59`. Where a claim
 > is reasoning rather than measurement it says so. Nothing here is inherited

@@ -1,5 +1,20 @@
 # PR C — the Pico decodes ESC voltage, current and temperature, then discards them
 
+<!-- wiki-head: generated, not saved -->
+> 3 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [The finding](#the-finding)
+- [Why it matters more than a telemetry nicety](#why-it-matters-more-than-a-telemetry-nicety)
+- [Requested change](#requested-change)
+- [The dual reflash, and why it is worth it](#the-dual-reflash-and-why-it-is-worth-it)
+- [What we will do with it](#what-we-will-do-with-it)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Repo:** `srot-control-board` (needs a **dual reflash**: ESP32 + Pico)
 **Severity:** medium — but it is the failure this board was built to catch
 **Evidence:** `src/pico/main.cpp:299-318`, `shared/thruster_link_proto.h:53-63`,

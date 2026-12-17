@@ -1,5 +1,22 @@
 # Capability Map
 
+<!-- wiki-head: generated, not saved -->
+> 13 min read · 7 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. Control: keeping the vehicle where you put it](#1-control-keeping-the-vehicle-where-you-put-it)
+- [2. Sensing: what the vehicle knows about itself](#2-sensing-what-the-vehicle-knows-about-itself)
+- [3. Vision: what the vehicle sees](#3-vision-what-the-vehicle-sees)
+- [4. Estimation: where the vehicle is](#4-estimation-where-the-vehicle-is)
+- [5. Acting: missions, alignment and payload](#5-acting-missions-alignment-and-payload)
+- [6. What owning the stack actually gave us](#6-what-owning-the-stack-actually-gave-us)
+- [7. The honest list: what is blocked, and on what](#7-the-honest-list-what-is-blocked-and-on-what)
+
+</details>
+
+<!-- /wiki-head -->
+
 ### What this vehicle can do, and how we know
 
 Every row carries **evidence** — a file in one of our repositories, or a measurement with a

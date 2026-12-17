@@ -1,5 +1,21 @@
 # The Hailo-8 frontier — what is left in the chip, and what we owe the people who use it next
 
+<!-- wiki-head: generated, not saved -->
+> 12 min read · 6 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Why a Hailo, and not the obvious thing](#why-a-hailo-and-not-the-obvious-thing)
+- [What is settled, so nobody spends a day on it](#what-is-settled-so-nobody-spends-a-day-on-it)
+- [What changed in 2026, and what it means for us](#what-changed-in-2026-and-what-it-means-for-us)
+- [The levers left, ranked, each with its scorer written first](#the-levers-left-ranked-each-with-its-scorer-written-first)
+- [What we can give back](#what-we-can-give-back)
+- [Sources](#sources)
+
+</details>
+
+<!-- /wiki-head -->
+
 > Written 2026-11-10 after 24 searches across Hailo's forum, its repositories, the Model Zoo,
 > Ultralytics, arXiv and the trade press, and a measurement of `gate_sharks.hef` on Kutum the
 > same day. It does not repeat [the measured pipeline](The-Hailo-8-pipeline-measured); it starts where that

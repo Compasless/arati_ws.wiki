@@ -1,5 +1,20 @@
 # Upstream asks — `mongla_ws` → `srot-control-board`
 
+<!-- wiki-head: generated, not saved -->
+> 14 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [2026-09-25 — a batch of six, and a correction to one we already sent](#2026-09-25--a-batch-of-six-and-a-correction-to-one-we-already-sent)
+- [Where each ask actually is](#where-each-ask-actually-is)
+- [What we owe them, and its state](#what-we-owe-them-and-its-state)
+- [The reciprocal rule](#the-reciprocal-rule)
+- [2026-11-10 — everything written is filed](#2026-11-10--everything-written-is-filed)
+
+</details>
+
+<!-- /wiki-head -->
+
 We do not develop the firmware. srot / Hengla / Bondor belong to the firmware
 and GCS teams, and their `AGENTS.md` states the rule from their side too: *"we
 never commit to mongla_ws, and they never commit here."* PRs and issues are the

@@ -1,5 +1,20 @@
 # SOTA: control law + system ID, for a 5-thruster pool AUV (no tow tank)
 
+<!-- wiki-head: generated, not saved -->
+> 17 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Part A — Control Laws](#part-a--control-laws)
+- [Part B — System ID Without a Basin](#part-b--system-id-without-a-basin)
+- [Summary Table A — control techniques](#summary-table-a--control-techniques)
+- [Summary Table B — system-ID quantities](#summary-table-b--system-id-quantities)
+- [Claims I could NOT verify in this pass](#claims-i-could-not-verify-in-this-pass)
+
+</details>
+
+<!-- /wiki-head -->
+
 Research pass, 2026-09-22. Budget ~20-30 web calls. Every claim carries a a titled markdown link to the source and a number.
 Vehicle: ESP32+RP2350 board, 500 Hz control loop, MAVLink2@115200 to Pi5, 5 thrusters (4 tunnel ⌀84mm + 1 axial), roll unactuated, 702×176×172mm hull, mass unknown. Current controllers: scalar P/P+floor/PID only.
 

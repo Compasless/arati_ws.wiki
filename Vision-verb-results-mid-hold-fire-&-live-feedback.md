@@ -1,5 +1,22 @@
 # Vision verb results, mid-hold fire & live feedback
 
+<!-- wiki-head: generated, not saved -->
+> 8 min read · 7 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. Why this exists — the hybrid paradigm](#1-why-this-exists--the-hybrid-paradigm)
+- [2. `VisionResult` — the finish-state](#2-visionresult--the-finish-state)
+- [3. Worked recovery patterns](#3-worked-recovery-patterns)
+- [4. Mid-hold fire — `fire` + `fire_t`](#4-mid-hold-fire--fire--firet)
+- [5. Live feedback — watch convergence during a run](#5-live-feedback--watch-convergence-during-a-run)
+- [6. What NOT to do](#6-what-not-to-do)
+- [7. Field reference (quick)](#7-field-reference-quick)
+
+</details>
+
+<!-- /wiki-head -->
+
 > **Read this before writing a vision mission.** It documents what
 > `mongla.vision.align(...)` and `mongla.vision.move(...)` *give back* (so you can
 > build robust hybrid vision+control missions), how to fire a payload **mid-hold**

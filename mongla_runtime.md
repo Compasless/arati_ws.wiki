@@ -1,5 +1,19 @@
 # mongla_runtime — how a Mongla process runs
 
+<!-- wiki-head: generated, not saved -->
+> 3 min read · 4 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [The map](#the-map)
+- [Module map](#module-map)
+- [Tests](#tests)
+- [Running tetherless](#running-tetherless)
+
+</details>
+
+<!-- /wiki-head -->
+
 **[`src/mongla_runtime`](https://github.com/fh1m/mongla_ws/blob/main/src/mongla_runtime)**
 
 Every node in the stack needs the same handful of things before it does any work of its

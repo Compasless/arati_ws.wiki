@@ -1,5 +1,20 @@
 # Downward camera — the axis flip, explained once and for all
 
+<!-- wiki-head: generated, not saved -->
+> 2 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Why the axes flip at all](#why-the-axes-flip-at-all)
+- [Depth is never a vision axis](#depth-is-never-a-vision-axis)
+- [The kwarg mapping (what you type)](#the-kwarg-mapping-what-you-type)
+- [Canonical calls](#canonical-calls)
+- [The surge sign — check it disarmed before any armed run](#the-surge-sign--check-it-disarmed-before-any-armed-run)
+
+</details>
+
+<!-- /wiki-head -->
+
 > The most confusing thing in the vision stack: **the same `vision.align` kwarg means a
 > different physical axis on the forward and the downward camera.** This page is the one
 > reference. Bin task: [`task_bin.py`](https://github.com/fh1m/mongla_ws/blob/main/src/mongla_planner/mongla_planner/missions/task_bin.py);

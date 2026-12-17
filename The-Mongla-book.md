@@ -1,5 +1,25 @@
 # The Mongla book
 
+<!-- wiki-head: generated, not saved -->
+> 4 min read · 10 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Part I — Why this exists](#part-i--why-this-exists)
+- [Part II — The machine](#part-ii--the-machine)
+- [Part III — Seeing](#part-iii--seeing)
+- [Part IV — Deciding](#part-iv--deciding)
+- [Part V — Running it](#part-v--running-it)
+- [Part VI — Reference](#part-vi--reference)
+- [Part VII — The record](#part-vii--the-record)
+- [Part VIII — Against the world](#part-viii--against-the-world)
+- [Part IX — The workbench](#part-ix--the-workbench)
+- [Appendix — Elsewhere](#appendix--elsewhere)
+
+</details>
+
+<!-- /wiki-head -->
+
 Every chapter of Mongla's documentation, in the order a newcomer should read it. It starts
 with why the vehicle is built the way it is, then goes through the machine, how it sees, how it
 decides and how to run it, and ends with the record of what we measured and got wrong. New

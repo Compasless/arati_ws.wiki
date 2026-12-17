@@ -1,5 +1,20 @@
 # PR request: three changes to what the board says about its own sensors
 
+<!-- wiki-head: generated, not saved -->
+> 4 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. Suppress `ATTITUDE` when the AHRS is unhealthy, instead of streaming zeros](#1-suppress-attitude-when-the-ahrs-is-unhealthy-instead-of-streaming-zeros)
+- [2. `SCALED_IMU2` is right, and we would like to state what we now depend on](#2-scaledimu2-is-right-and-we-would-like-to-state-what-we-now-depend-on)
+- [3. `TIMESYNC` (111)](#3-timesync-111)
+- [4. A battery input with nothing wired to it (addendum 2026-11-22, sent 2026-11-23 as a comment on #76)](#4-a-battery-input-with-nothing-wired-to-it-addendum-2026-11-22-sent-2026-11-23-as-a-comment-on-76)
+- [What we are not asking for](#what-we-are-not-asking-for)
+
+</details>
+
+<!-- /wiki-head -->
+
 From: `mongla_ws` (companion, MAVLink compid 191; then named duburi_ws)
 Date: 2026-09-11
 Status: opened 2026-11-10 as [issue #76](https://github.com/RakibulIslam1/srot-control-board/issues/76), after two months unsent.

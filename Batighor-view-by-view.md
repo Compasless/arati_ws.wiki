@@ -1,5 +1,28 @@
 # Batighor, view by view — what the operator sees
 
+<!-- wiki-head: generated, not saved -->
+> 12 min read · 13 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [How to run it](#how-to-run-it)
+- [Two screens: Pilot above, Vitals below](#two-screens-pilot-above-vitals-below)
+- [The cockpit (`mongla_layout`)](#the-cockpit-monglalayout)
+- [The plan beside the pool (`mission`)](#the-plan-beside-the-pool-mission)
+- [Vision (`vision`)](#vision-vision)
+- [Flow (`flow`)](#flow-flow)
+- [Localization (`localization`)](#localization-localization)
+- [Thrust (`thrust`)](#thrust-thrust)
+- [Board health and link (`board_health`, `board_link`)](#board-health-and-link-boardhealth-boardlink)
+- [The small views](#the-small-views)
+- [Inspect and Log](#inspect-and-log)
+- [Files (`files`)](#files-files)
+- [What the pictures do not show](#what-the-pictures-do-not-show)
+
+</details>
+
+<!-- /wiki-head -->
+
 Batighor is the operator center: Kutum serves Lichtblick with our panels, our theme
 and one view per aspect of the vehicle, to any browser on the deck
 (`http://kutum.local:8000/`) or to the desktop app

@@ -1,5 +1,22 @@
 # Four cameras on Kutum: the DECXIN manuals, the wiring and the load
 
+<!-- wiki-head: generated, not saved -->
+> 20 min read · 7 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. The manuals](#1-the-manuals)
+- [2. The wiring](#2-the-wiring)
+- [3. The load, estimated](#3-the-load-estimated)
+- [4. What this does not settle](#4-what-this-does-not-settle)
+- [5. The bench rows (fill in on Kutum, then this page loses its "estimated")](#5-the-bench-rows-fill-in-on-kutum-then-this-page-loses-its-estimated)
+- [6. Three cameras on Kutum, 2026-12-09](#6-three-cameras-on-kutum-2026-12-09)
+- [7. Durbin: the stereo head's own controller](#7-durbin-the-stereo-heads-own-controller)
+
+</details>
+
+<!-- /wiki-head -->
+
 **2026-12-01.** The vehicle carries four USB cameras: two DECXIN AR0234 global-shutter
 modules as the forward stereo pair, the GXVISION S1MO3 monochrome downward camera for
 navigation (flow, tiles), and a Blue Robotics Low-Light colour camera looking down beside

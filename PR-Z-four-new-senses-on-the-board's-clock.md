@@ -1,5 +1,22 @@
 # PR Z — four new senses, on the board's clock
 
+<!-- wiki-head: generated, not saved -->
+> 10 min read · 7 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Why](#why)
+- [1. Twin parallel lasers beside the downward camera](#1-twin-parallel-lasers-beside-the-downward-camera)
+- [2. An acoustic altimeter](#2-an-acoustic-altimeter)
+- [3. A forward stereo pair, on the same trigger](#3-a-forward-stereo-pair-on-the-same-trigger)
+- [4. Hydrophones](#4-hydrophones)
+- [What we are not asking for](#what-we-are-not-asking-for)
+- [Sources](#sources)
+
+</details>
+
+<!-- /wiki-head -->
+
 **To:** the hardware team (parts, mounting, wiring) and the firmware team
 (drivers, timing, the wire).
 **Status:** written 2026-11-11, read against `srot-control-board` `origin/main`

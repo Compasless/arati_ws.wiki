@@ -1,5 +1,24 @@
 # mongla_localization audit — every file, and how a mission reaches it
 
+<!-- wiki-head: generated, not saved -->
+> 14 min read · 9 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [What localization gives Mongla, in one paragraph](#what-localization-gives-mongla-in-one-paragraph)
+- [What moved, and why](#what-moved-and-why)
+- [Defects found](#defects-found)
+- [How a mission reaches it](#how-a-mission-reaches-it)
+- [The water test: `localization_check`](#the-water-test-localizationcheck)
+- [Every line, executed](#every-line-executed)
+- [Read, and judged sound](#read-and-judged-sound)
+- [Is this the right design? Research, 2026-11-20](#is-this-the-right-design-research-2026-11-20)
+- [Open, and what decides it](#open-and-what-decides-it)
+
+</details>
+
+<!-- /wiki-head -->
+
 Read on 2026-11-20. Method: a line-by-line read of each module, then every consumer in the
 other packages (the vision lock, the manager's uplink, the planner's DSL and missions,
 Batighor's views), every suite on the dev box, and a clean colcon build of the workspace.

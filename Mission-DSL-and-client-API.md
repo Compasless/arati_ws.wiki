@@ -1,5 +1,24 @@
 # Mission DSL and client API
 
+<!-- wiki-head: generated, not saved -->
+> 4 min read · 9 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [A mission](#a-mission)
+- [Moving](#moving)
+- [Seeing](#seeing)
+- [Measuring](#measuring)
+- [Navigating to something known](#navigating-to-something-known)
+- [Managing the run](#managing-the-run)
+- [Configuring vision live](#configuring-vision-live)
+- [The escape hatch](#the-escape-hatch)
+- [Underneath: `MonglaClient`](#underneath-monglaclient)
+
+</details>
+
+<!-- /wiki-head -->
+
 Three layers, one action:
 
 1. **`MonglaMission`** — the mission language. What you call inside `def run(mongla)`.

@@ -1,5 +1,22 @@
 # PR W — the board triggers the eyes
 
+<!-- wiki-head: generated, not saved -->
+> 5 min read · 7 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [The problem](#the-problem)
+- [1. A trigger output on the ESP32](#1-a-trigger-output-on-the-esp32)
+- [2. Say on the wire when each frame was triggered](#2-say-on-the-wire-when-each-frame-was-triggered)
+- [3. `SROT_SERVO_FUNC_CAMERA` has no caller](#3-srotservofunccamera-has-no-caller)
+- [4. Or on the Pico](#4-or-on-the-pico)
+- [5. To the hardware team: the sensor](#5-to-the-hardware-team-the-sensor)
+- [What mongla_ws does now](#what-monglaws-does-now)
+
+</details>
+
+<!-- /wiki-head -->
+
 **To:** the firmware team (sections 1 to 4) and the hardware team (section 5).
 **Status:** opened 2026-11-10 as
 [issue #44](https://github.com/RakibulIslam1/srot-control-board/issues/44). Read against `srot-control-board`

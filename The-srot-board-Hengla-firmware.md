@@ -1,5 +1,26 @@
 # The srot board / Hengla firmware — architecture, why it is built this way, and where we disagree
 
+<!-- wiki-head: generated, not saved -->
+> 27 min read · 11 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [0. The two names, and why both are load-bearing](#0-the-two-names-and-why-both-are-load-bearing)
+- [1. The shape of the machine](#1-the-shape-of-the-machine)
+- [2. "Absence is the signal" — the firmware's own best idea](#2-absence-is-the-signal--the-firmwares-own-best-idea)
+- [3. THE ACTUATOR IS A RELAY. This is the finding that matters most to us.](#3-the-actuator-is-a-relay-this-is-the-finding-that-matters-most-to-us)
+- [3b. WORSE THAN THE STEP: the deadband bends the DIRECTION of the thrust](#3b-worse-than-the-step-the-deadband-bends-the-direction-of-the-thrust)
+- [4. The live configuration of THIS hull, and one change nobody told us about](#4-the-live-configuration-of-this-hull-and-one-change-nobody-told-us-about)
+- [5. Heading: absolute by a one-shot offset, then free-running for ever](#5-heading-absolute-by-a-one-shot-offset-then-free-running-for-ever)
+- [5b. Heading drift, measured on a board verified still](#5b-heading-drift-measured-on-a-board-verified-still)
+- [6. The two other deadbands we are driving into](#6-the-two-other-deadbands-we-are-driving-into)
+- [7. Repo ownership — they have written the rule down, and it matches our practice](#7-repo-ownership--they-have-written-the-rule-down-and-it-matches-our-practice)
+- [8. The ESC chain — and how to decide whether our 958/958 zeros are expected](#8-the-esc-chain--and-how-to-decide-whether-our-958958-zeros-are-expected)
+
+</details>
+
+<!-- /wiki-head -->
+
 > **Status:** written during the round-40 exhaustive read of `srot-control-board`,
 > `srot-ground-station` (Bondor) and `srot-esc-flasher`. Every claim below is
 > tagged **READ** (traced in source, with `file:line`) or **MEASURED** (a number

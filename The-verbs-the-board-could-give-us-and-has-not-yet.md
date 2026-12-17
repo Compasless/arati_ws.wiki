@@ -1,5 +1,19 @@
 # The verbs the board could give us, and has not yet
 
+<!-- wiki-head: generated, not saved -->
+> 3 min read · 4 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. Shippable today — the board handler AND the host driver already exist](#1-shippable-today--the-board-handler-and-the-host-driver-already-exist)
+- [2. ACRO is the real unlock, and it is not what it looks like](#2-acro-is-the-real-unlock-and-it-is-not-what-it-looks-like)
+- [3. Needs firmware — filed, not guessed](#3-needs-firmware--filed-not-guessed)
+- [4. The rule this file exists to enforce](#4-the-rule-this-file-exists-to-enforce)
+
+</details>
+
+<!-- /wiki-head -->
+
 > Measured on `tools/bench/control_bench` against the live board's parameters
 > (`workbench/data/board_params_20260923.json`), and read in the firmware at
 > `bff7400`.

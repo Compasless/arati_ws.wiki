@@ -1,5 +1,24 @@
 # Command reference — every verb on `/mongla/move`
 
+<!-- wiki-head: generated, not saved -->
+> 7 min read · 9 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Three shapes, one goal](#three-shapes-one-goal)
+- [Where a verb runs](#where-a-verb-runs)
+- [Quick reference](#quick-reference)
+- [Power, mode and safety](#power-mode-and-safety)
+- [Moving](#moving)
+- [Vision — the two closed-loop verbs](#vision--the-two-closed-loop-verbs)
+- [Payload](#payload)
+- [Measuring a move without a DVL](#measuring-a-move-without-a-dvl)
+- [Where to look next](#where-to-look-next)
+
+</details>
+
+<!-- /wiki-head -->
+
 One action, twenty-five verbs. This page says what each one does, what it takes, and — the part
 that matters on this vehicle — **where it actually runs**.
 

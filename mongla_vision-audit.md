@@ -1,5 +1,24 @@
 # mongla_vision audit — every file, and what it gives the vehicle
 
+<!-- wiki-head: generated, not saved -->
+> 28 min read · 9 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [What vision gives Mongla, in one paragraph](#what-vision-gives-mongla-in-one-paragraph)
+- [What was deleted, and whether it was helping](#what-was-deleted-and-whether-it-was-helping)
+- [Defects this read found](#defects-this-read-found)
+- [Second pass, 2026-11-19](#second-pass-2026-11-19)
+- [Second read, 2026-11-19](#second-read-2026-11-19)
+- [Live run on Kutum, 2026-11-19](#live-run-on-kutum-2026-11-19)
+- [Cameras](#cameras)
+- [From the competition's point of view](#from-the-competitions-point-of-view)
+- [Every file](#every-file)
+
+</details>
+
+<!-- /wiki-head -->
+
 Read on 2026-11-18, on the branch that removed the depth chain and the side deck files.
 Method: a line-by-line read of each file, sweeps across all packages for each defect class
 the read found, every suite on the dev box, and the bench rig on Kutum. Each state below is

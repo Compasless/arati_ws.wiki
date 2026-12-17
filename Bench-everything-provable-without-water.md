@@ -1,5 +1,32 @@
 # Bench — everything provable without water
 
+<!-- wiki-head: generated, not saved -->
+> 15 min read · 17 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [B-1 · Depth-sign check  `[ ]`](#b-1--depth-sign-check---)
+- [B-2 · ESC deadband ladder  `[~]` command half DONE 2026-09-22, physical half blocked: one thruster](#b-2--esc-deadband-ladder---command-half-done-2026-09-22-physical-half-blocked-one-thruster)
+- [B-3 · Thrust vs RPM², on the load cell  `[~]` blocked: thrusters + load cell](#b-3--thrust-vs-rpm²-on-the-load-cell---blocked-thrusters--load-cell)
+- [B-4 · Dead-thruster signature  `[~]` blocked on **one line of firmware**, not on hardware](#b-4--dead-thruster-signature---blocked-on-one-line-of-firmware-not-on-hardware)
+- [B-5 · Hull mass properties → BG  `[~]` blocked: a scale, or materials assigned in CAD](#b-5--hull-mass-properties--bg---blocked-a-scale-or-materials-assigned-in-cad)
+- [B-6 · Allan variance, 12 h static IMU  `[ ]`](#b-6--allan-variance-12-h-static-imu---)
+- [B-7 · Retrodiction cost on the Pi  `[ ]`](#b-7--retrodiction-cost-on-the-pi---)
+- [B-8 · Caustics replay through the KLT-Hessian gate  `[ ]`](#b-8--caustics-replay-through-the-klt-hessian-gate---)
+- [B-9 · Model pipeline, timed end to end  `[ ]`](#b-9--model-pipeline-timed-end-to-end---)
+- [B-10 · Mission pre-flight checker  `[ ]`](#b-10--mission-pre-flight-checker---)
+- [B-11 · Refusal sweep across every mission  `[x]` done 2026-09-22](#b-11--refusal-sweep-across-every-mission--x-done-2026-09-22)
+- [B-12 · Link budget at 1 Mbaud  `[~]` blocked: firmware #17](#b-12--link-budget-at-1-mbaud---blocked-firmware-17)
+- [B-13 · Does the loop rate matter?  `[ ]`](#b-13--does-the-loop-rate-matter---)
+- [B-14 · The mixer matrix, from the board  `[x]` done 2026-09-22](#b-14--the-mixer-matrix-from-the-board--x-done-2026-09-22)
+- [B-15 · Hailo throughput, the three models we fly  `[x]` done 2026-09-22](#b-15--hailo-throughput-the-three-models-we-fly--x-done-2026-09-22)
+- [B-16 · Mode interlocks and group saturation, at the actuator  `[x]` done 2026-09-22](#b-16--mode-interlocks-and-group-saturation-at-the-actuator--x-done-2026-09-22)
+- [B-17 · Payload channel roles, read off the board  `[x]` done 2026-09-22 · **opened B53**](#b-17--payload-channel-roles-read-off-the-board--x-done-2026-09-22--opened-b53)
+
+</details>
+
+<!-- /wiki-head -->
+
 > Pool time is the scarce resource. **Anything provable dry must never consume it.**
 > States: `[ ]` open · `[~]` blocked (blocker named) · `[x]` done (number in the row).
 > Method and rules: [`README.md`](The-workbench).

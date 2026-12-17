@@ -1,5 +1,22 @@
 # Bumblebee — RoboSub 2025 (1st Place)
 
+<!-- wiki-head: generated, not saved -->
+> 4 min read · 7 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Their Vision Stack (confirmed from TDR)](#their-vision-stack-confirmed-from-tdr)
+- [Key Technical Details](#key-technical-details)
+- [What Mongla Does vs. What Bumblebee Does](#what-mongla-does-vs-what-bumblebee-does)
+- [Adoption Plan for Mongla](#adoption-plan-for-mongla)
+- [Implementation Notes from Bumblebee Paper](#implementation-notes-from-bumblebee-paper)
+- [Open Questions](#open-questions)
+- [References](#references)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Team**: Bumblebee Autonomous Systems, National University of Singapore (NUS)
 **Placement**: 1st place, RoboSub 2025
 **Paper**: Bumblebee_Robosub_Paper_2025.pdf (confirmed read)

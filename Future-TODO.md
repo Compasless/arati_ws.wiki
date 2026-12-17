@@ -1,5 +1,20 @@
 # Future TODO -- shrink `commands.py` registry
 
+<!-- wiki-head: generated, not saved -->
+> 3 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Why we want to shrink it](#why-we-want-to-shrink-it)
+- [Why we want to keep it loud](#why-we-want-to-keep-it-loud)
+- [Two viable shapes (pick when it's time)](#two-viable-shapes-pick-when-its-time)
+- [Pre-implementation checklist](#pre-implementation-checklist)
+- [Cross-references](#cross-references)
+
+</details>
+
+<!-- /wiki-head -->
+
 > **Status:** parked. Do NOT implement before the next pool test.
 > The current `COMMANDS = { ... }` dict is verbose but human-traceable;
 > any compaction needs to keep `rg "'cmd_name'" src/` working as the

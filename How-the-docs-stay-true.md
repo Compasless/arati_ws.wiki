@@ -1,5 +1,19 @@
 # How the docs stay true — the wiki, the files, and the guards
 
+<!-- wiki-head: generated, not saved -->
+> 3 min read · 4 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Where to read and edit](#where-to-read-and-edit)
+- [What fails when a document stops being true](#what-fails-when-a-document-stops-being-true)
+- [Numbers nobody types](#numbers-nobody-types)
+- [When you remove something](#when-you-remove-something)
+
+</details>
+
+<!-- /wiki-head -->
+
 This project's worst defect is a plausible number standing in for a missing measurement.
 Documentation can make the same mistake: a page that was right when it was written and is
 still read after the code moved. This page explains where the documents live, how you edit

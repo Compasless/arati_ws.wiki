@@ -1,5 +1,22 @@
 # What owning the whole chain lets us do that nobody else can
 
+<!-- wiki-head: generated, not saved -->
+> 5 min read · 7 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. Current sensing at the ESC → the achieved wrench, measured](#1-current-sensing-at-the-esc--the-achieved-wrench-measured)
+- [2. Delete the DShot quantum — it is a convention, not a law](#2-delete-the-dshot-quantum--it-is-a-convention-not-a-law)
+- [3. The mixer computed from geometry at boot — and why it blocks us now](#3-the-mixer-computed-from-geometry-at-boot--and-why-it-blocks-us-now)
+- [4. Co-designing the thruster with the controller](#4-co-designing-the-thruster-with-the-controller)
+- [5. One clock across the whole chain](#5-one-clock-across-the-whole-chain)
+- [6. The bench is itself a whole-chain artefact](#6-the-bench-is-itself-a-whole-chain-artefact)
+- [7. Ranked, by what today's measurements support](#7-ranked-by-what-todays-measurements-support)
+
+</details>
+
+<!-- /wiki-head -->
+
 > Hardware (SROT board) → firmware (Hengla) → **ESC firmware (Bluejay)** → thruster
 > (custom) → companion stack (`mongla_ws`). Every layer is ours to change.
 >

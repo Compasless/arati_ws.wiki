@@ -1,5 +1,21 @@
 # mongla_planner — how you tell the vehicle what to do
 
+<!-- wiki-head: generated, not saved -->
+> 6 min read · 6 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [The command line](#the-command-line)
+- [The mission language](#the-mission-language)
+- [The map](#the-map)
+- [Missions](#missions)
+- [Testing](#testing)
+- [Every module](#every-module)
+
+</details>
+
+<!-- /wiki-head -->
+
 **[`src/mongla_planner`](https://github.com/fh1m/mongla_ws/blob/main/src/mongla_planner)**
 
 Three ways in, one road out: a command line for a single verb, a Python mission language for a
@@ -106,8 +122,9 @@ The gate admits the later tasks only on an `ESTIMATED_CROSSING`; `navigate()` re
 `NavOutcome` whose tier (`ESTIMATED_CROSSING`, `COMMIT_UNVERIFIED`, `BLIND_TRANSIT`,
 `NOT_LOCKED`, or the vision verb's own miss) is what the scoreboard records (#518). None of
 them is measured whole-hull passage.
-**No mission has been flown on this platform yet**; their guards check names, depths, budgets,
-and which verbs a backend will accept.
+**On this platform, missions have flown on depth, heading and a clock only** (four untethered on
+2026-12-15, measured-bars §124); none that steers by vision has. Their guards check names,
+depths, budgets, and which verbs a backend will accept.
 
 ## Testing
 

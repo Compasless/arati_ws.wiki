@@ -1,5 +1,24 @@
 # The ladder register — everything built, and whether it actually runs
 
+<!-- wiki-head: generated, not saved -->
+> 8 min read · 9 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Scoreboard](#scoreboard)
+- [WIRED](#wired)
+- [DEFERRED, with the blocker](#deferred-with-the-blocker)
+- [What these rounds actually changed on the vehicle](#what-these-rounds-actually-changed-on-the-vehicle)
+- [Dead ends, recorded so they are not re-derived](#dead-ends-recorded-so-they-are-not-re-derived)
+- [The honest state of "never lose the target"](#the-honest-state-of-never-lose-the-target)
+- [Work left — the running list](#work-left--the-running-list)
+- [Re-ID and the association cascade: deleted, nothing needed them](#re-id-and-the-association-cascade-deleted-nothing-needed-them)
+- [The ROS-graph sweep — `/target_pose_fused` is produced and nobody reads it](#the-ros-graph-sweep--targetposefused-is-produced-and-nobody-reads-it)
+
+</details>
+
+<!-- /wiki-head -->
+
 > **One page, checkable.** Every capability built for the lock ladder across
 > the 2026-09-23/25 rounds, its evidence, and its REAL wiring state read from
 > `test_no_capability_is_built_and_unreachable.py` rather than from memory.

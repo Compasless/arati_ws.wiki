@@ -1,5 +1,21 @@
 # PR P — the geometric allocator, written
 
+<!-- wiki-head: generated, not saved -->
+> 8 min read · 6 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. FIRST: PR K's geometry is wrong, and it is the document they would build from](#1-first-pr-ks-geometry-is-wrong-and-it-is-the-document-they-would-build-from)
+- [2. What the patch adds](#2-what-the-patch-adds)
+- [3. What a ±1 matrix costs on this hull, measured](#3-what-a-1-matrix-costs-on-this-hull-measured)
+- [4. The one thing that can sink the vehicle, stated plainly](#4-the-one-thing-that-can-sink-the-vehicle-stated-plainly)
+- [5. What it does NOT do, on purpose](#5-what-it-does-not-do-on-purpose)
+- [6. The test, and why it is the point](#6-the-test-and-why-it-is-the-point)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Target:** `srot-control-board` · **Branch:** `duburi-ws/geometric-allocator`
 **Status:** merged 2026-12-03 as PR [#39](https://github.com/Compasless/srot-control-board/pull/39), behind the build flag `SROT_ENABLE_GEOMETRIC_FRAMES` (0 in release builds) and `FRAME_CLASS` (default 0, the legacy matrix). Opened 2026-11-07 with five commits. The fourth fixes a call the
 patch had left stale: its native tests passed, but the ESP32 build failed because

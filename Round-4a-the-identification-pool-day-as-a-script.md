@@ -1,5 +1,21 @@
 # Round 4a — the identification pool day, as a script
 
+<!-- wiki-head: generated, not saved -->
+> 5 min read · 6 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [0. What this day is worth, stated up front](#0-what-this-day-is-worth-stated-up-front)
+- [1. Before anything: the two armed bench checks](#1-before-anything-the-two-armed-bench-checks)
+- [2. The dry runs — three unknowns, no thrusters turning](#2-the-dry-runs--three-unknowns-no-thrusters-turning)
+- [3. The powered runs — `q/I` per axis](#3-the-powered-runs--qi-per-axis)
+- [4. If there is time — the two that would change a decision](#4-if-there-is-time--the-two-that-would-change-a-decision)
+- [5. What comes back, and where it goes](#5-what-comes-back-and-where-it-goes)
+
+</details>
+
+<!-- /wiki-head -->
+
 > A pool session is the most expensive experiment we run. This page exists so the
 > day is a **script**, not an afternoon of improvisation. Everything here has been
 > rehearsed on the bench against a known answer.

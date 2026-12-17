@@ -1,5 +1,25 @@
 # Perception, sensing and mission: round 2, beyond the existing SOTA dossiers
 
+<!-- wiki-head: generated, not saved -->
+> 16 min read · 10 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [0. Six findings that change existing conclusions](#0-six-findings-that-change-existing-conclusions)
+- [1. Cheap acoustics](#1-cheap-acoustics)
+- [2. Ranging, altimetry and velocity without a DVL](#2-ranging-altimetry-and-velocity-without-a-dvl)
+- [3. Detection and pose on Hailo-8](#3-detection-and-pose-on-hailo-8)
+- [4. Underwater training data (augmentation, not preprocessing)](#4-underwater-training-data-augmentation-not-preprocessing)
+- [5. Mission layer](#5-mission-layer)
+- [6. Localization beyond the current filter](#6-localization-beyond-the-current-filter)
+- [7. Ranked top 12](#7-ranked-top-12)
+- [8. Where we can surpass Bumblebee](#8-where-we-can-surpass-bumblebee)
+- [Sources](#sources)
+
+</details>
+
+<!-- /wiki-head -->
+
 Scope: this report only covers what is **not** already in `sota/{VERDICT,SOTA-GAPS,vision,localization,planning}.md`, `scouting/bumblebee-2025.md` or the `bumblebee-doctrine` skill. Everything here was done read-only. Bumblebee code was read from fresh `git clone --depth 1` copies of `mission_planner_release`, `filters`, `pose_estimator` and `vision_pipeline` (HEAD 2026-06-20). Hailo figures come from the raw Model Zoo `.rst` tables (DFC v2.19.0). arXiv, robonation.org and bluerobotics.com were blocked, so some claims rest on search snippets and are marked that way.
 
 Labels: **[M]** measured in this tree · **[C]** cited · **[E]** my own estimate or computation, not measured · **[BB]** read from Bumblebee code.

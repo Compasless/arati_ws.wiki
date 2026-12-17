@@ -1,5 +1,30 @@
 # Mongla Mission Cookbook
 
+<!-- wiki-head: generated, not saved -->
+> 25 min read · 15 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [0. Designing a mission in 30 seconds](#0-designing-a-mission-in-30-seconds)
+- [0.5 Desk / Bench Testing with Pretrained Model (yolov11n + person)](#05-desk--bench-testing-with-pretrained-model-yolov11n--person)
+- [1. Mental model in 60 seconds](#1-mental-model-in-60-seconds)
+- [2. Hard rules (read them, internalise them)](#2-hard-rules-read-them-internalise-them)
+- [3. The verbs](#3-the-verbs)
+- [3.3  Tracking, holding, and re-centring while moving](#33--tracking-holding-and-re-centring-while-moving)
+- [3.4  Model and class selection](#34--model-and-class-selection)
+- [4. The math, in 30 lines](#4-the-math-in-30-lines)
+- [5. Tuning knobs you'll actually touch](#5-tuning-knobs-youll-actually-touch)
+- [6. Ready-to-steal mission samples](#6-ready-to-steal-mission-samples)
+- [7. Vision queries — `detected()` / `wait_for()` / `where()`](#7-vision-queries--detected--waitfor--where)
+- [7.5  Competition mission chunks](#75--competition-mission-chunks)
+- [8. Designing your own mission, step by step](#8-designing-your-own-mission-step-by-step)
+- [9. Gotchas](#9-gotchas)
+- [10. Cross-references](#10-cross-references)
+
+</details>
+
+<!-- /wiki-head -->
+
 > Read this once, then design any mission you can imagine in 5 minutes.
 >
 > The CLI cookbook lives in the README §9 — one-liners for the deck.

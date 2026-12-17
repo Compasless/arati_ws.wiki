@@ -1,5 +1,19 @@
 # PR H — `KILL = 0` means two different things, and one of them is dangerous
 
+<!-- wiki-head: generated, not saved -->
+> 2 min read · 4 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [The finding](#the-finding)
+- [Why it matters](#why-it-matters)
+- [The ask — one line, and it is your own rule](#the-ask--one-line-and-it-is-your-own-rule)
+- [What we have already done on our side](#what-we-have-already-done-on-our-side)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Repo:** `srot-control-board` — **ESP32 only, one line, no new message, no bandwidth**
 **Severity:** high — it is a false safety statement on the line an operator reads before arming
 **Evidence:** `src/drivers/espnow_link.cpp:49`, `src/comms/mav_stream.cpp:820-846`,

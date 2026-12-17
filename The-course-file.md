@@ -1,5 +1,21 @@
 # The course file — the venue in one place
 
+<!-- wiki-head: generated, not saved -->
+> 7 min read · 6 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Where things are on the day](#where-things-are-on-the-day)
+- [What the file holds, and who reads each part](#what-the-file-holds-and-who-reads-each-part)
+- [Filling it in at the venue](#filling-it-in-at-the-venue)
+- [What stops a faulty start](#what-stops-a-faulty-start)
+- [Localization on the day, in order](#localization-on-the-day-in-order)
+- [Prop widths, and the older override file](#prop-widths-and-the-older-override-file)
+
+</details>
+
+<!-- /wiki-head -->
+
 Everything the stack must know about a pool lives in one file:
 `~/mongla/deck/courses/<venue>.yaml`. That means the floor and its slope, the tile size, the
 lane lines, the depth the hull must never pass, and where every prop is, which way it faces

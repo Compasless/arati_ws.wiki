@@ -1,5 +1,22 @@
 # The Pi↔SROT vision/control split
 
+<!-- wiki-head: generated, not saved -->
+> 10 min read · 7 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [The problem](#the-problem)
+- [The split](#the-split)
+- [The timeout ladder — must stay consistent on both sides](#the-timeout-ladder--must-stay-consistent-on-both-sides)
+- [Migration path](#migration-path)
+- [Open on our side](#open-on-our-side)
+- [Answers from the board side (`srot-control-board`, 2026-08)](#answers-from-the-board-side-srot-control-board-2026-08)
+- [Cross-repo rules](#cross-repo-rules)
+
+</details>
+
+<!-- /wiki-head -->
+
 > **Status (corrected 2026-09-03): step 2 of the migration below IS live; the
 > board's half is not.** The firmware spec is
 > [`Mongla_others/srot-control-board/VISION_API.md`](https://github.com/RakibulIslam1/srot-control-board/blob/main/VISION_API.md).

@@ -1,5 +1,22 @@
 # Mongla cross-stack review: seams, failure modes, time, latency
 
+<!-- wiki-head: generated, not saved -->
+> 16 min read · 7 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [0. The findings that matter most (new, not in the "already found" list)](#0-the-findings-that-matter-most-new-not-in-the-already-found-list)
+- [1. FMEA, whole system](#1-fmea-whole-system)
+- [2. Time](#2-time)
+- [3. End-to-end latency: photon to thrust (vision verb, forward camera)](#3-end-to-end-latency-photon-to-thrust-vision-verb-forward-camera)
+- [4. Link budget, 115200 8N1 = 11 520 B/s](#4-link-budget-115200-8n1--11-520-bs)
+- [5. Contract drift](#5-contract-drift)
+- [Unverified](#unverified)
+
+</details>
+
+<!-- /wiki-head -->
+
 Read-only, 2026-09-24. Firmware lines refer to HEAD of branch `claude/zealous-pascal-sdgidr`
 (5 commits ahead of `origin/main`). Everything is **traced in code**, not observed, unless a
 measurement is cited.

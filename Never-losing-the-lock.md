@@ -1,5 +1,25 @@
 # Never losing the lock: what was measured, and what it changed
 
+<!-- wiki-head: generated, not saved -->
+> 12 min read · 10 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [0. The gap that made this round necessary](#0-the-gap-that-made-this-round-necessary)
+- [1. THE HEADLINE: the tracker emitted nothing on real water](#1-the-headline-the-tracker-emitted-nothing-on-real-water)
+- [2. Three defects in the code whose job is to survive a gap](#2-three-defects-in-the-code-whose-job-is-to-survive-a-gap)
+- [3. The model is not the problem — the FOOTAGE is](#3-the-model-is-not-the-problem--the-footage-is)
+- [4. CLAHE: RETRACTED — it does not help, and usually harms](#4-clahe-retracted--it-does-not-help-and-usually-harms)
+- [5. Method notes that cost something to learn](#5-method-notes-that-cost-something-to-learn)
+- [6. Still open](#6-still-open)
+- [7. The confidence floor, settled on evidence](#7-the-confidence-floor-settled-on-evidence)
+- [8. All three changes together — and a retraction](#8-all-three-changes-together--and-a-retraction)
+- [9. CLAHE IS NOT UNIVERSALLY GOOD — the counter-example](#9-clahe-is-not-universally-good--the-counter-example)
+
+</details>
+
+<!-- /wiki-head -->
+
 > Every number here came from real RoboSub 2025 competition footage (20 GB,
 > 33 clips) run through the models trained on that same footage (25 archived
 > training runs), plus live verification on the Pi 5 + AI HAT+. Where a claim

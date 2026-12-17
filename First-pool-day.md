@@ -1,5 +1,29 @@
 # First pool day — what to verify, in order
 
+<!-- wiki-head: generated, not saved -->
+> 14 min read · 14 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Gate 0 — before the vehicle enters the water](#gate-0--before-the-vehicle-enters-the-water)
+- [What the first session settled (2026-12-14)](#what-the-first-session-settled-2026-12-14)
+- [Control-only water test: four missions, in order](#control-only-water-test-four-missions-in-order)
+- [Every verb on the day: how to run it, what proves it](#every-verb-on-the-day-how-to-run-it-what-proves-it)
+- [1 — The depth loop, closed in `AUTO` for the first time (G1)](#1--the-depth-loop-closed-in-auto-for-the-first-time-g1)
+- [2 — Does the detector see competition props in this water?](#2--does-the-detector-see-competition-props-in-this-water)
+- [3 — The gap distribution, in water (closes §50)](#3--the-gap-distribution-in-water-closes-50)
+- [4 — The lock ladder on real props](#4--the-lock-ladder-on-real-props)
+- [5 — The checkpoint bank on props that repeat](#5--the-checkpoint-bank-on-props-that-repeat)
+- [6 — Loop closure: the first fix that ever reaches the filter](#6--loop-closure-the-first-fix-that-ever-reaches-the-filter)
+- [7 — The flow scale cross-check (closes §44, unwires an orphan)](#7--the-flow-scale-cross-check-closes-44-unwires-an-orphan)
+- [8 — Fouled lens vs changed world (§ health)](#8--fouled-lens-vs-changed-world--health)
+- [9 — Things that only exist as numbers until someone swims them](#9--things-that-only-exist-as-numbers-until-someone-swims-them)
+- [What to bring back](#what-to-bring-back)
+
+</details>
+
+<!-- /wiki-head -->
+
 > Everything below was built or measured **on a bench, on archive footage, or
 > on a person in a room**. The first pool session (2026-12-14) answered part of
 > Gate 0 and nothing after it: see *What the first session settled*. The order is

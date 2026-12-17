@@ -1,5 +1,21 @@
 # Cross-repo contract — mongla_ws ↔ SROT ↔ Bondor
 
+<!-- wiki-head: generated, not saved -->
+> 8 min read · 6 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [The system](#the-system)
+- [Shared invariants (identical in every repo's AGENTS.md)](#shared-invariants-identical-in-every-repos-agentsmd)
+- [Rules specific to this repo](#rules-specific-to-this-repo)
+- [Ownership, settled 2026-08-07 after the water test](#ownership-settled-2026-08-07-after-the-water-test)
+- [When your change crosses a repo boundary](#when-your-change-crosses-a-repo-boundary)
+- [Standing safety gate](#standing-safety-gate)
+
+</details>
+
+<!-- /wiki-head -->
+
 This is `mongla_ws`'s copy of the shared agent instructions. Each sibling repo carries the same
 **Shared invariants** section verbatim in its `AGENTS.md`.
 

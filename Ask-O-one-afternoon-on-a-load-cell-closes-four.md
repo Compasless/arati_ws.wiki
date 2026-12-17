@@ -1,5 +1,21 @@
 # Ask O — one afternoon on a load cell closes four open asks
 
+<!-- wiki-head: generated, not saved -->
+> 6 min read · 6 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. Why this is the highest-value hour on the whole thruster programme](#1-why-this-is-the-highest-value-hour-on-the-whole-thruster-programme)
+- [2. The same rig answers four separate asks at once](#2-the-same-rig-answers-four-separate-asks-at-once)
+- [3. The rig](#3-the-rig)
+- [4. The steps to run](#4-the-steps-to-run)
+- [5. What we do with it — the analysis is written down, not negotiable](#5-what-we-do-with-it--the-analysis-is-written-down-not-negotiable)
+- [6. What we expect to see, so a surprise is recognisable](#6-what-we-expect-to-see-so-a-surprise-is-recognisable)
+
+</details>
+
+<!-- /wiki-head -->
+
 **To:** the hardware / thruster team (Rakibul Islam).
 **Shape:** a bench protocol, not a code change. Nothing here asks anybody to modify firmware.
 **Cost:** one rig, one afternoon, one CSV.

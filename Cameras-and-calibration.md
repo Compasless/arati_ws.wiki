@@ -1,5 +1,26 @@
 # Cameras and calibration — what the field knows, and what we measured
 
+<!-- wiki-head: generated, not saved -->
+> 13 min read · 11 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. THE HEADLINE DEFECT: our tilt metric read ZERO at 55°](#1-the-headline-defect-our-tilt-metric-read-zero-at-55)
+- [2. TILT STOPS AT 45°, and "as steep as you can" is wrong](#2-tilt-stops-at-45-and-as-steep-as-you-can-is-wrong)
+- [3. REPROJECTION RMS IS NOT A QUALITY METRIC. Max ERE is.](#3-reprojection-rms-is-not-a-quality-metric-max-ere-is)
+- [4. NEXT-BEST-POSE, implemented and verified to beat random](#4-next-best-pose-implemented-and-verified-to-beat-random)
+- [5. BLUR IS A CAPTURE GATE, and OpenCV ships the metric](#5-blur-is-a-capture-gate-and-opencv-ships-the-metric)
+- [6. THE OLD FORWARD CAMERA: what we measured on the Fantech Luminous C30](#6-the-old-forward-camera-what-we-measured-on-the-fantech-luminous-c30)
+- [7. Settled negatives — measured or cited, do not re-derive](#7-settled-negatives--measured-or-cited-do-not-re-derive)
+- [8. THE LIBRARY: every calibration is kept, and re-appliable](#8-the-library-every-calibration-is-kept-and-re-appliable)
+- [9. CALIBRATING IN WATER — a validation, not the method](#9-calibrating-in-water--a-validation-not-the-method)
+- [10. THE WHOLE PAGE WAS INERT, AND EVERY TEST WAS GREEN](#10-the-whole-page-was-inert-and-every-test-was-green)
+- [11. Not yet done, and worth doing](#11-not-yet-done-and-worth-doing)
+
+</details>
+
+<!-- /wiki-head -->
+
 > Round 39. Everything here is either **cited with its number** or **measured
 > on our own hardware**. Where a source disagrees with a measurement of ours,
 > the measurement wins and the disagreement is stated.

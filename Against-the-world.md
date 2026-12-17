@@ -1,5 +1,20 @@
 # Against the world — how Mongla compares to the best work there is
 
+<!-- wiki-head: generated, not saved -->
+> 3 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [The bar](#the-bar)
+- [The rules this pass runs by](#the-rules-this-pass-runs-by)
+- [The shape of a dossier](#the-shape-of-a-dossier)
+- [The ranking rubric](#the-ranking-rubric)
+- [What this is not](#what-this-is-not)
+
+</details>
+
+<!-- /wiki-head -->
+
 Six documents: a verdict, four dossiers and a ledger. They answer one question, subsystem by
 subsystem:
 

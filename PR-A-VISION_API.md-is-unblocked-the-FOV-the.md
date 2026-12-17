@@ -1,5 +1,21 @@
 # PR A — `VISION_API.md` is unblocked: the FOV, the bearing model, and an id clash
 
+<!-- wiki-head: generated, not saved -->
+> 6 min read · 6 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. The FOV, measured](#1-the-fov-measured)
+- [2. Your linear bearing model is wrong at the centre of the frame](#2-your-linear-bearing-model-is-wrong-at-the-centre-of-the-frame)
+- [3. `31001` IS ALLOCATED TWICE, IN THIS REPO, BY US](#3-31001-is-allocated-twice-in-this-repo-by-us)
+- [4. Two fields the spec is missing, and the bug they cause](#4-two-fields-the-spec-is-missing-and-the-bug-they-cause)
+- [5. What is already built on our side](#5-what-is-already-built-on-our-side)
+- [6. Answering your open questions (`VISION_API.md` §9)](#6-answering-your-open-questions-visionapimd-9)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Repo:** `srot-control-board` · **Blocks:** the `LANDING_TARGET` ingest
 **Status of the blocker you named:** *"Still blocked on us, not you: Camera
 FOV."* (`JETSON_FEEDBACK.md`) — **cleared**, below.

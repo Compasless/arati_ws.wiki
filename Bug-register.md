@@ -1,5 +1,19 @@
 # Bug register — every defect in mongla_ws, open and fixed
 
+<!-- wiki-head: generated, not saved -->
+> 82 min read · 4 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Follow-up: mixed flare telemetry and advancing latch estimates](#follow-up-mixed-flare-telemetry-and-advancing-latch-estimates)
+- [How to read this](#how-to-read-this)
+- [1. CRITICAL](#1-critical)
+- [2. HIGH](#2-high)
+
+</details>
+
+<!-- /wiki-head -->
+
 > **This file is the SINGLE tracker for code defects in `mongla_ws`.**
 > It replaces the bug content previously spread across `known-issues.md`,
 > `ROADMAP.md`, `ROADMAP.md`, `water-owed.md` and

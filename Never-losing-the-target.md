@@ -1,5 +1,28 @@
 # Never losing the target — the research arsenal
 
+<!-- wiki-head: generated, not saved -->
+> 21 min read · 13 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. What the state of the art actually says](#1-what-the-state-of-the-art-actually-says)
+- [2. What we have that they do not](#2-what-we-have-that-they-do-not)
+- [3. What the champions have that we do not](#3-what-the-champions-have-that-we-do-not)
+- [4. The vision-only answer to sonar's job](#4-the-vision-only-answer-to-sonars-job)
+- [5. Built from this, and where each stands](#5-built-from-this-and-where-each-stands)
+- [6. What none of this fixes](#6-what-none-of-this-fixes)
+- [7. Zero-shot and open-vocabulary: wrong for flying, right for labelling](#7-zero-shot-and-open-vocabulary-wrong-for-flying-right-for-labelling)
+- [8. Corrections to our own backlog, found by reading our own measurements](#8-corrections-to-our-own-backlog-found-by-reading-our-own-measurements)
+- [9. THE GOLDEN GOAL NEEDS ANTICIPATION, NOT BETTER RECOVERY](#9-the-golden-goal-needs-anticipation-not-better-recovery)
+- [10. The shape of the whole thing](#10-the-shape-of-the-whole-thing)
+- [11. THE LAST PIECE: THE VEHICLE IS THE LARGEST CAUSE OF LOSING THE TARGET](#11-the-last-piece-the-vehicle-is-the-largest-cause-of-losing-the-target)
+- [§57 — The research that mattered turned out to be about EVALUATION, not tracking](#57--the-research-that-mattered-turned-out-to-be-about-evaluation-not-tracking)
+- [§58 — Getting more out of XFeat, after the fine-tune said no](#58--getting-more-out-of-xfeat-after-the-fine-tune-said-no)
+
+</details>
+
+<!-- /wiki-head -->
+
 > Read before touching the lock ladder, the tracker, the bank, or anything that
 > decides whether the vehicle still has its target. Every claim here is from a
 > source that was **read**, not cited, and each carries what it costs.

@@ -1,5 +1,20 @@
 # PR D — `REQUEST_MESSAGE` ACKs everything and sends seven things
 
+<!-- wiki-head: generated, not saved -->
+> 3 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [The defect](#the-defect)
+- [Why we are raising it rather than working around it](#why-we-are-raising-it-rather-than-working-around-it)
+- [Requested change](#requested-change)
+- [Two absences found by the same probe](#two-absences-found-by-the-same-probe)
+- [What already works, so you know what we are building on](#what-already-works-so-you-know-what-we-are-building-on)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Repo:** `srot-control-board` · **Severity:** medium (protocol correctness), with
 two absences behind it that are architectural
 **Evidence:** live probe against `Hengla v0.2.0`, behaviour rev 14, on

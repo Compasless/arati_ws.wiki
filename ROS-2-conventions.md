@@ -1,5 +1,27 @@
 # ROS 2 conventions — the surface and the coding standards
 
+<!-- wiki-head: generated, not saved -->
+> 5 min read · 12 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. The live surface](#1-the-live-surface)
+- [2. The verbs](#2-the-verbs)
+- [3. Package layout](#3-package-layout)
+- [4. ROS2 node template](#4-ros2-node-template)
+- [5. `package.xml` template (Python ROS2 package)](#5-packagexml-template-python-ros2-package)
+- [6. `setup.py` template](#6-setuppy-template)
+- [7. Naming conventions](#7-naming-conventions)
+- [8. QoS — one table, both ends](#8-qos--one-table-both-ends)
+- [9. Logging style](#9-logging-style)
+- [10. Build commands](#10-build-commands)
+- [11. What NOT to do](#11-what-not-to-do)
+- [Frames (2026-09-30)](#frames-2026-09-30)
+
+</details>
+
+<!-- /wiki-head -->
+
 ROS 2 surface and coding standards for `mongla_ws`. The surface is deliberately tiny: **one
 action, one state topic, and a short list of manager parameters**. If you are tempted to add a
 topic or a service, reread this file and [CLAUDE.md §3](https://github.com/fh1m/mongla_ws/blob/main/CLAUDE.md#3-architecture)

@@ -1,5 +1,23 @@
 # Ask N — the caps, the literals, and the one function we cannot reach
 
+<!-- wiki-head: generated, not saved -->
+> 10 min read · 8 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. The measurement everything below refers to](#1-the-measurement-everything-below-refers-to)
+- [2. THE HEADLINE ASK: let the host set the heading-hold target in STABILIZE](#2-the-headline-ask-let-the-host-set-the-heading-hold-target-in-stabilize)
+- [3. Literals that we believe should be parameters](#3-literals-that-we-believe-should-be-parameters)
+- [4. `JS_GAIN` is a silent 2× on every axis, and we cannot see it](#4-jsgain-is-a-silent-2-on-every-axis-and-we-cannot-see-it)
+- [5. The caps, honestly sorted](#5-the-caps-honestly-sorted)
+- [6. What we will do on our side regardless](#6-what-we-will-do-on-our-side-regardless)
+- [7. Related asks](#7-related-asks)
+- [8. `DEPTH_LOST_ASCENT = 0.35` — is the conservatism deliberate?](#8-depthlostascent--035--is-the-conservatism-deliberate)
+
+</details>
+
+<!-- /wiki-head -->
+
 **To:** the firmware team (Rakibul Islam), on `srot-control-board`.
 **Shape:** one headline PR (§2) that is small and high value, then an audit (§3–§5).
 

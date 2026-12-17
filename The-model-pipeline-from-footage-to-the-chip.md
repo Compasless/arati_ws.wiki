@@ -1,5 +1,20 @@
 # The model pipeline, from footage to the chip
 
+<!-- wiki-head: generated, not saved -->
+> 7 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [What is settled, and what is not](#what-is-settled-and-what-is-not)
+- [The steps](#the-steps)
+- [Data from other teams](#data-from-other-teams)
+- [Levers, in the order to try them](#levers-in-the-order-to-try-them)
+- [Results](#results)
+
+</details>
+
+<!-- /wiki-head -->
+
 How a detector is made, checked and put on the vehicle, step by step, with the tool for each
 step and the gate it has to pass. The detectors in `models/` are development harnesses; the real
 ones are trained close to the event and swapped on water days. So this pipeline is a workflow

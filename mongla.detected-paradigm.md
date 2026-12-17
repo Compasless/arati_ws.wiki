@@ -1,5 +1,27 @@
 # `mongla.detected()` paradigm — complete reference
 
+<!-- wiki-head: generated, not saved -->
+> 14 min read · 12 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. What it is](#1-what-it-is)
+- [2. Internal mechanics (why it is reliable)](#2-internal-mechanics-why-it-is-reliable)
+- [3. API reference](#3-api-reference)
+- [4. Rules for correct use](#4-rules-for-correct-use)
+- [5. What blocks, what doesn't](#5-what-blocks-what-doesnt)
+- [6. Allowed and forbidden patterns](#6-allowed-and-forbidden-patterns)
+- [7. Harmony with control commands — nothing blocks nothing](#7-harmony-with-control-commands--nothing-blocks-nothing)
+- [8. Testing the paradigm end-to-end](#8-testing-the-paradigm-end-to-end)
+- [9. Common errors and fixes](#9-common-errors-and-fixes)
+- [10. Design patterns — canonical mission templates](#10-design-patterns--canonical-mission-templates)
+- [11. The paradigm in context of the mission architecture](#11-the-paradigm-in-context-of-the-mission-architecture)
+- [12. Cross-references](#12-cross-references)
+
+</details>
+
+<!-- /wiki-head -->
+
 > **Every verb below runs on the SROT board.** The board holds depth and heading itself, so
 > depth is never a vision axis — `set_depth` first, then align. The verb contract is
 > [`command-reference.md`](Command-reference).

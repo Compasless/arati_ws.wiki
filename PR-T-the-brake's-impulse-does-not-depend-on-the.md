@@ -1,5 +1,19 @@
 # PR T — the brake's impulse does not depend on the leg's duration, so short legs reverse
 
+<!-- wiki-head: generated, not saved -->
+> 3 min read · 4 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. The asymmetry is visible inside the one file](#1-the-asymmetry-is-visible-inside-the-one-file)
+- [2. The impulse, with `MOVE_ACCEL 2.5`, `MOVE_BRAKE_GAIN 0.55`, `MOVE_BRAKE_K 0.60`](#2-the-impulse-with-moveaccel-25-movebrakegain-055-movebrakek-060)
+- [3. It is also the wrong SHAPE](#3-it-is-also-the-wrong-shape)
+- [4. The fix](#4-the-fix)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Target:** `srot-control-board` · **File as an ISSUE**
 **Status:** filed 2026-11-07 as issue [#37](https://github.com/RakibulIslam1/srot-control-board/issues/37).
 

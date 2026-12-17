@@ -1,5 +1,19 @@
 # Vehicle spec — what is actually fitted
 
+<!-- wiki-head: generated, not saved -->
+> 4 min read · 4 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [The vehicle today](#the-vehicle-today)
+- [Not fitted](#not-fitted)
+- [The body: seven thrusters](#the-body-seven-thrusters)
+- [Where a number belongs](#where-a-number-belongs)
+
+</details>
+
+<!-- /wiki-head -->
+
 Canonical hardware reference. If this disagrees with the code, the code wins and this page is
 the bug. Architecture and reasoning: [The Shift](The-Shift).
 

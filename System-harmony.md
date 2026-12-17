@@ -1,5 +1,23 @@
 # System harmony — the four rules, the timing budget, and the settled negatives
 
+<!-- wiki-head: generated, not saved -->
+> 7 min read · 8 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. TIME IS THE SUBSTRATE — and we shipped this bug three times](#1-time-is-the-substrate--and-we-shipped-this-bug-three-times)
+- [2. THE CONTROL PATH STAYS OUT OF THE EXECUTOR](#2-the-control-path-stays-out-of-the-executor)
+- [3. HEALTH IS AN OUTPUT, AND **UNKNOWN IS NOT OK**](#3-health-is-an-output-and-unknown-is-not-ok)
+- [4. THE TIMING BUDGET, photon → thruster](#4-the-timing-budget-photon--thruster)
+- [5. SETTLED NEGATIVES — measured, not argued](#5-settled-negatives--measured-not-argued)
+- [6. THREE OBSERVABILITY LIMITS, so they are not rediscovered](#6-three-observability-limits-so-they-are-not-rediscovered)
+- [7. THE METHOD RULES THAT EARNED THEIR KEEP](#7-the-method-rules-that-earned-their-keep)
+- [Related](#related)
+
+</details>
+
+<!-- /wiki-head -->
+
 > Round 37 item 7, written 2026-09-07. **Every number here is measured on
 > this hardware and cited to its round.** Where a number is assumed rather
 > than measured, it says so.

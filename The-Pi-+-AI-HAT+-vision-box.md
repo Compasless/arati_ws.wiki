@@ -1,5 +1,25 @@
 # The Pi + AI HAT+ vision box — the measurement that chose the companion
 
+<!-- wiki-head: generated, not saved -->
+> 6 min read · 10 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Why this box exists](#why-this-box-exists)
+- [The headline number](#the-headline-number)
+- [The old stack vs srot, measured (2026-09-02)](#the-old-stack-vs-srot-measured-2026-09-02)
+- [The real unlock was software](#the-real-unlock-was-software)
+- [What was installed, and the two traps that were live](#what-was-installed-and-the-two-traps-that-were-live)
+- [Layout](#layout)
+- [Camera settings, and why](#camera-settings-and-why)
+- [Dual camera](#dual-camera)
+- [Before this is flight hardware](#before-this-is-flight-hardware)
+- [Next](#next)
+
+</details>
+
+<!-- /wiki-head -->
+
 > **What this is: the measurement record that made the Pi the companion** (2026-09-02).
 > Ubuntu 24.04 / ROS 2 Jazzy, `colcon build` green, camera → Hailo-8 →
 > `vision_msgs/Detection2DArray` at **72.4 Hz on the live ROS graph** that day. It compared

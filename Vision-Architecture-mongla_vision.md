@@ -1,5 +1,24 @@
 # Vision Architecture (`mongla_vision`)
 
+<!-- wiki-head: generated, not saved -->
+> 11 min read · 9 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [File map](#file-map)
+- [Topic contract](#topic-contract)
+- [Dataflow (with tracker_node)](#dataflow-with-trackernode)
+- [GPU contract](#gpu-contract)
+- [Visualization layers](#visualization-layers)
+- [Model and class selection](#model-and-class-selection)
+- [Adding a new camera source](#adding-a-new-camera-source)
+- [Adding a new detector backend](#adding-a-new-detector-backend)
+- [Vision verbs -- where the closed loop lives](#vision-verbs----where-the-closed-loop-lives)
+
+</details>
+
+<!-- /wiki-head -->
+
 > The vehicle is the SROT board (firmware Hengla) + a Raspberry Pi 5 with a Hailo-8. The board
 > holds depth and heading at 500 Hz; the vision verbs stream lateral, yaw and forward demand on
 > top as `MANUAL_CONTROL`. The verb contract is

@@ -1,5 +1,29 @@
 # The SROT board, read end to end — and what it means for `mongla_ws`
 
+<!-- wiki-head: generated, not saved -->
+> 14 min read · 14 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. The signal chain, end to end](#1-the-signal-chain-end-to-end)
+- [2. `GAIN` cannot be set for the session that sets it](#2-gain-cannot-be-set-for-the-session-that-sets-it)
+- [3. What the board will and will not answer — measured, not read](#3-what-the-board-will-and-will-not-answer--measured-not-read)
+- [4. The leak bit IS readable, and the leak failsafe is OFF](#4-the-leak-bit-is-readable-and-the-leak-failsafe-is-off)
+- [5. Live configuration, read off the board](#5-live-configuration-read-off-the-board)
+- [6. Two corrections to our own record](#6-two-corrections-to-our-own-record)
+- [7. Capability we own and do not use](#7-capability-we-own-and-do-not-use)
+- [8. Numbers a mission depends on](#8-numbers-a-mission-depends-on)
+- [9. A move can report COMPLETE while it is still running](#9-a-move-can-report-complete-while-it-is-still-running)
+- [10. Absence, by message — the table to code against](#10-absence-by-message--the-table-to-code-against)
+- [11. Two more capabilities we own and were not using](#11-two-more-capabilities-we-own-and-were-not-using)
+- [12. The boot burst](#12-the-boot-burst)
+- [13. Corrections to what this document said before the sweep](#13-corrections-to-what-this-document-said-before-the-sweep)
+- [14. What a Bluejay flash is a precondition for](#14-what-a-bluejay-flash-is-a-precondition-for)
+
+</details>
+
+<!-- /wiki-head -->
+
 Written 2026-09-03 against `srot-control-board` @ `f1d3ba9`, **Hengla v0.2.0,
 behaviour rev 14**, with every claim below either read in their source or
 measured on the live board. Where the two disagreed, the board won.

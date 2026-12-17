@@ -1,5 +1,20 @@
 # Planning, the DSL and the mission executive, against the world
 
+<!-- wiki-head: generated, not saved -->
+> 8 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. What we do today](#1-what-we-do-today)
+- [2. What the best work does](#2-what-the-best-work-does)
+- [3. The gap](#3-the-gap)
+- [4. Candidate moves](#4-candidate-moves)
+- [5. Rejected, with the reason](#5-rejected-with-the-reason)
+
+</details>
+
+<!-- /wiki-head -->
+
 > Dive 4 of four. Method and rubric: [`README.md`](Against-the-world). Our side is read out of the tree
 > at `file:line`. Their side carries a URL and a number.
 

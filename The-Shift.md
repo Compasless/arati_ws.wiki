@@ -1,5 +1,21 @@
 # The Shift
 
+<!-- wiki-head: generated, not saved -->
+> 7 min read · 6 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [First principles: what an underwater robot actually needs](#first-principles-what-an-underwater-robot-actually-needs)
+- [The two halves](#the-two-halves)
+- [The four repositories](#the-four-repositories)
+- [Why owning the stack is the actual story](#why-owning-the-stack-is-the-actual-story)
+- [What this buys, concretely](#what-this-buys-concretely)
+- [Where to go next](#where-to-go-next)
+
+</details>
+
+<!-- /wiki-head -->
+
 ### Reflexes on the board, thinking on the Pi — and why the line between them is the whole design
 
 *This page assumes no background in robotics. If you already know what a flight controller

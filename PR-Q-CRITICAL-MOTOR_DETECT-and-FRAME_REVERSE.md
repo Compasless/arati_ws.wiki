@@ -1,5 +1,21 @@
 # PR Q — CRITICAL: MOTOR_DETECT and `FRAME_REVERSE` cannot both be right, and detect wins
 
+<!-- wiki-head: generated, not saved -->
+> 4 min read · 6 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. The two features](#1-the-two-features)
+- [2. Why they cannot both hold](#2-why-they-cannot-both-hold)
+- [3. Why we think this has already happened once](#3-why-we-think-this-has-already-happened-once)
+- [4. The same gap makes Motor Test lie](#4-the-same-gap-makes-motor-test-lie)
+- [5. What we suggest (their call)](#5-what-we-suggest-their-call)
+- [6. What this is not](#6-what-this-is-not)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Target:** `srot-control-board` · **File as an ISSUE** (the fix is theirs to choose)
 **Status:** filed 2026-11-07 as issue [#34](https://github.com/RakibulIslam1/srot-control-board/issues/34).
 

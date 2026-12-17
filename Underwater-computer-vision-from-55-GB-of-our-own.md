@@ -1,5 +1,25 @@
 # Underwater computer vision, from 55 GB of our own data
 
+<!-- wiki-head: generated, not saved -->
+> 16 min read · 10 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. The thing that is actually different underwater](#1-the-thing-that-is-actually-different-underwater)
+- [2. What our archive actually contains — and does not](#2-what-our-archive-actually-contains--and-does-not)
+- [3. The three findings that generalise beyond RoboSub](#3-the-three-findings-that-generalise-beyond-robosub)
+- [4. The engineering principle this forces](#4-the-engineering-principle-this-forces)
+- [5. What we should do that we have not](#5-what-we-should-do-that-we-have-not)
+- [6. Disproved, and kept](#6-disproved-and-kept)
+- [7. A tool bug that produced a finding-shaped number](#7-a-tool-bug-that-produced-a-finding-shaped-number)
+- [8. Validation cannot rank our models — measured, three ways](#8-validation-cannot-rank-our-models--measured-three-ways)
+- [9. Mirpur: a third water type, and two retractions it forced](#9-mirpur-a-third-water-type-and-two-retractions-it-forced)
+- [10. The confidence floor, measured against false positives at last](#10-the-confidence-floor-measured-against-false-positives-at-last)
+
+</details>
+
+<!-- /wiki-head -->
+
 > Every number here is measured on the BRACU Duburi 2025 archive — 21 labelled
 > datasets (10,188 images), 25 training runs, 33 competition videos — plus live
 > runs on the Pi 5 + AI HAT+. Where something is reasoning rather than

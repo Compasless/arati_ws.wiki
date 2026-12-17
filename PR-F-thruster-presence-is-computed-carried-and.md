@@ -1,5 +1,20 @@
 # PR F — thruster presence is computed, carried, and then dropped one line from the wire
 
+<!-- wiki-head: generated, not saved -->
+> 3 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [The finding](#the-finding)
+- [Why this is the one that matters](#why-this-is-the-one-that-matters)
+- [Requested change](#requested-change)
+- [What we do with it the day it lands](#what-we-do-with-it-the-day-it-lands)
+- [One thing we are NOT asking for](#one-thing-we-are-not-asking-for)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Repo:** `srot-control-board` — **ESP32 only, no Pico reflash, no new message,
 no extra bandwidth.**
 **Severity:** high — it is the difference between a thruster health gate that

@@ -1,5 +1,20 @@
 # Two cameras on one vehicle
 
+<!-- wiki-head: generated, not saved -->
+> 2 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. Which camera is which](#1-which-camera-is-which)
+- [2. Bandwidth](#2-bandwidth)
+- [3. Freshness beats frame rate](#3-freshness-beats-frame-rate)
+- [Calibration belongs to the camera, not the role](#calibration-belongs-to-the-camera-not-the-role)
+- [Running both](#running-both)
+
+</details>
+
+<!-- /wiki-head -->
+
 Forward and downward, both plain USB cameras, both on the Pi. Three things make this harder
 than plugging in two webcams, and each has bitten us.
 

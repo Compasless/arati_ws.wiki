@@ -1,5 +1,27 @@
 # SOTA: AUV State Estimation — Never Losing Where You Are, and Recovering When You Do
 
+<!-- wiki-head: generated, not saved -->
+> 12 min read · 12 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. Invariant EKF vs fixed-lag smoothing](#1-invariant-ekf-vs-fixed-lag-smoothing)
+- [2. Factor graphs in practice](#2-factor-graphs-in-practice)
+- [3. Process noise](#3-process-noise)
+- [6/7/8. Acoustics, observability with sparse sensors, single-beacon localization](#678-acoustics-observability-with-sparse-sensors-single-beacon-localization)
+- [4. Consistency monitoring (NEES/NIS in practice)](#4-consistency-monitoring-neesnis-in-practice)
+- [5. Covariance bounds, inflation, and filter resets](#5-covariance-bounds-inflation-and-filter-resets)
+- [6b. Relocalization after a blackout — kidnapped-robot recovery](#6b-relocalization-after-a-blackout--kidnapped-robot-recovery)
+- [9. What top RoboSub/SAUVC teams run](#9-what-top-robosubsauvc-teams-run)
+- [Summary table](#summary-table)
+- [How a system says "I am lost"](#how-a-system-says-i-am-lost)
+- [Claims I could NOT verify](#claims-i-could-not-verify)
+- [Session tooling note](#session-tooling-note)
+
+</details>
+
+<!-- /wiki-head -->
+
 > Central question: how does a vehicle avoid ever losing where it is, and how does it recover
 > when it does? Evidence only, every claim a titled markdown link to the source + a number. Researched 2026-09-22.
 > **NOTE**: WebSearch budget for this session was exhausted (200/200) before this task could

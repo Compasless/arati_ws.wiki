@@ -1,5 +1,20 @@
 # PR U — two mission stores, both fully working, and nothing reads either
 
+<!-- wiki-head: generated, not saved -->
+> 4 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. `comms/mission` — the MAVLink `MISSION_*` protocol](#1-commsmission--the-mavlink-mission-protocol)
+- [2. `drivers/lora_mission` — the SX127x waypoint receiver](#2-driversloramission--the-sx127x-waypoint-receiver)
+- [3. Why neither can simply be wired](#3-why-neither-can-simply-be-wired)
+- [4. What we suggest, and we would take any of the three](#4-what-we-suggest-and-we-would-take-any-of-the-three)
+- [5. The general ask, which is worth more than either of the above](#5-the-general-ask-which-is-worth-more-than-either-of-the-above)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Target:** `srot-control-board` · **File as an ISSUE**
 **Status:** filed 2026-11-07 as issue [#38](https://github.com/RakibulIslam1/srot-control-board/issues/38).
 

@@ -1,5 +1,22 @@
 # mongla_control — the verbs, and the line between us and the hardware
 
+<!-- wiki-head: generated, not saved -->
+> 7 min read · 7 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [The board boundary](#the-board-boundary)
+- [The verbs](#the-verbs)
+- [The two vision verbs](#the-two-vision-verbs)
+- [The map](#the-map)
+- [Why `allocation.py` exists](#why-allocationpy-exists)
+- [Testing](#testing)
+- [Every module](#every-module)
+
+</details>
+
+<!-- /wiki-head -->
+
 **no ROS nodes · [`src/mongla_control`](https://github.com/fh1m/mongla_ws/blob/main/src/mongla_control)**
 
 This package answers two questions:

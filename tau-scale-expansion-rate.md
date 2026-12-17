@@ -1,5 +1,23 @@
 # tau = scale ÷ expansion rate — the plan
 
+<!-- wiki-head: generated, not saved -->
+> 5 min read · 8 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Why this one and not the others](#why-this-one-and-not-the-others)
+- [What it is](#what-it-is)
+- [We compute the scale in FOUR places and use none of them for this](#we-compute-the-scale-in-four-places-and-use-none-of-them-for-this)
+- [The measurement that stops it shipping](#the-measurement-that-stops-it-shipping)
+- [The scorer is already written, and it changed the problem statement](#the-scorer-is-already-written-and-it-changed-the-problem-statement)
+- [The run that closes it](#the-run-that-closes-it)
+- [What ships after it](#what-ships-after-it)
+- [What NOT to do](#what-not-to-do)
+
+</details>
+
+<!-- /wiki-head -->
+
 > **Status:** measured, NOT wired. Section 62 of `measured-bars.md` has the
 > numbers. This file is the route from there to a shipped rung.
 

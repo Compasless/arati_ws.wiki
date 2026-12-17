@@ -1,5 +1,23 @@
 # Ask M — what the control layer needs from the custom thruster
 
+<!-- wiki-head: generated, not saved -->
+> 17 min read · 8 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. The measurement that prompted this](#1-the-measurement-that-prompted-this)
+- [2. What we ask for, ranked](#2-what-we-ask-for-ranked)
+- [3. What this does not ask for](#3-what-this-does-not-ask-for)
+- [4. How we will verify each of these](#4-how-we-will-verify-each-of-these)
+- [5. Related](#5-related)
+- [6. Addendum, 2026-09-23 — the unit is chosen, and it changes the asks](#6-addendum-2026-09-23--the-unit-is-chosen-and-it-changes-the-asks)
+- [6.6 A correction to §2.1, measured — the floor's cost is the STEP, not the jitter](#66-a-correction-to-21-measured--the-floors-cost-is-the-step-not-the-jitter)
+- [7. Designing the custom thruster for RESPONSE TIME — and it is mostly geometry](#7-designing-the-custom-thruster-for-response-time--and-it-is-mostly-geometry)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Status:** a requirements ask to the **hardware / thruster design team**, not a firmware PR.
 Nothing here asks anybody to change code.
 

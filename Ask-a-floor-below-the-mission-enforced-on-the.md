@@ -1,5 +1,22 @@
 # Ask: a floor below the mission, enforced on the board
 
+<!-- wiki-head: generated, not saved -->
+> 4 min read · 7 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. `FS_DEPTH_MAX`: past this depth, SURFACE](#1-fsdepthmax-past-this-depth-surface)
+- [2. `FS_AIDED_MS`: no AUTO on a position the estimator has disowned](#2-fsaidedms-no-auto-on-a-position-the-estimator-has-disowned)
+- [3. A yaw-rate envelope: sustained rotation nobody asked for ends the move](#3-a-yaw-rate-envelope-sustained-rotation-nobody-asked-for-ends-the-move)
+- [4. Optional: `FS_AUTO_MAX_MS`](#4-optional-fsautomaxms)
+- [Where this belongs](#where-this-belongs)
+- [How to verify, disarmed on the bench](#how-to-verify-disarmed-on-the-bench)
+- [What we do on our side when it lands](#what-we-do-on-our-side-when-it-lands)
+
+</details>
+
+<!-- /wiki-head -->
+
 From: `mongla_ws` (companion, MAVLink compid 191)
 Date: 2026-11-10
 Status: opened 2026-11-10 as [issue #77](https://github.com/RakibulIslam1/srot-control-board/issues/77).

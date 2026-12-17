@@ -1,5 +1,21 @@
 # Ecosystem review 2026-09-24: the handoff to the SROT repos
 
+<!-- wiki-head: generated, not saved -->
+> 6 min read · 6 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. `srot-control-board`: one PR (5 fix commits)](#1-srot-control-board-one-pr-5-fix-commits)
+- [2. `srot-control-board`: issues](#2-srot-control-board-issues)
+- [3. `srot-ground-station`: issues](#3-srot-ground-station-issues)
+- [4. `srot-esc-flasher`: issues](#4-srot-esc-flasher-issues)
+- [What is NOT here, and where it is](#what-is-not-here-and-where-it-is)
+- [Filed as](#filed-as)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Tracking issue:** fh1m/mongla_ws#53, which links every PR, issue and draft from this review. **Host fixes:** fh1m/mongla_ws#43.
 
 **Who this is for:** the Claude Code session, or the person, that has write access to `RakibulIslam1/srot-control-board`, `srot-ground-station` and `srot-esc-flasher`.

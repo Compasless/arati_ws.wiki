@@ -1,5 +1,28 @@
 # The vision subsystem — what to add, what to fix, what to stop
 
+<!-- wiki-head: generated, not saved -->
+> 14 min read · 13 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [The one-paragraph answer](#the-one-paragraph-answer)
+- [1. What we are WASTING — ranked, all measured](#1-what-we-are-wasting--ranked-all-measured)
+- [2. What we can ADD — the short list that survived](#2-what-we-can-add--the-short-list-that-survived)
+- [3. What to STOP considering — refuted, with reasons](#3-what-to-stop-considering--refuted-with-reasons)
+- [4. The reframing that matters most: velocity](#4-the-reframing-that-matters-most-velocity)
+- [4b. And question (1) is already answered — NO](#4b-and-question-1-is-already-answered--no)
+- [5. The order to do it in](#5-the-order-to-do-it-in)
+- [6. The real open gap: caustics on an UNTEXTURED floor](#6-the-real-open-gap-caustics-on-an-untextured-floor)
+- [6b. The cheapest real move nobody has made: confidence calibration](#6b-the-cheapest-real-move-nobody-has-made-confidence-calibration)
+- [6c. Masks for the floor plane — the one geometry item worth building](#6c-masks-for-the-floor-plane--the-one-geometry-item-worth-building)
+- [7. An outside confirmation of a rule we already had](#7-an-outside-confirmation-of-a-rule-we-already-had)
+- [8. Four beliefs that did not survive the sweep](#8-four-beliefs-that-did-not-survive-the-sweep)
+- [9. The method lesson from the sweep itself](#9-the-method-lesson-from-the-sweep-itself)
+
+</details>
+
+<!-- /wiki-head -->
+
 > Written 2026-09-23 from three SOTA dossiers (2313 lines, in
 > [`sota/sources/vision-*.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/sota/sources/)) **plus** measurements taken the
 > same day on the vehicle with the Hailo live and the global-shutter camera

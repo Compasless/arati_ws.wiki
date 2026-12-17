@@ -1,5 +1,27 @@
 # PR I — `MOT_SPIN_MIN` makes the actuator a relay, and mixed-axis commands bend the thrust DIRECTION
 
+<!-- wiki-head: generated, not saved -->
+> 12 min read · 12 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. What we found](#1-what-we-found)
+- [2. The consequence we care about, stated plainly](#2-the-consequence-we-care-about-stated-plainly)
+- [3. The part that is worse, and is the actual reason we are writing](#3-the-part-that-is-worse-and-is-the-actual-reason-we-are-writing)
+- [4. What we are NOT proposing](#4-what-we-are-not-proposing)
+- [5. What we propose: make the floor HYSTERETIC](#5-what-we-propose-make-the-floor-hysteretic)
+- [6. What we are doing on our side regardless](#6-what-we-are-doing-on-our-side-regardless)
+- [7. A SKETCH, not a patch](#7-a-sketch-not-a-patch)
+- [Addendum, 2026-09-22 — the table above is no longer derived. It is measured.](#addendum-2026-09-22--the-table-above-is-no-longer-derived-it-is-measured)
+- [1. The magnitude argument is smaller than we said](#1-the-magnitude-argument-is-smaller-than-we-said)
+- [2. But §3 does, and here it is again in demand space](#2-but-3-does-and-here-it-is-again-in-demand-space)
+- [3. And this is specific to `vectored_6dof` — which sharpens the ask](#3-and-this-is-specific-to-vectored6dof--which-sharpens-the-ask)
+- [4. Hysteresis still fixes it — and now for the better reason](#4-hysteresis-still-fixes-it--and-now-for-the-better-reason)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Target:** `srot-control-board` · **Rank: above #4, alongside #10 (and sequenced behind it).**
 
 This is not a bug report. `MOT_SPIN_MIN` is doing exactly what you designed it to

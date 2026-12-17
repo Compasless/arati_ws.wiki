@@ -1,5 +1,20 @@
 # PR E — put the visual servo loop on the side of the cable that can run it
 
+<!-- wiki-head: generated, not saved -->
+> 4 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [The measurement that motivates it](#the-measurement-that-motivates-it)
+- [What we propose moves to the board, in order of value](#what-we-propose-moves-to-the-board-in-order-of-value)
+- [What must NOT move, so the boundary is stated rather than negotiated later](#what-must-not-move-so-the-boundary-is-stated-rather-than-negotiated-later)
+- [What we are handing over with it](#what-we-are-handing-over-with-it)
+- [The honest counter-argument](#the-honest-counter-argument)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Repo:** `srot-control-board` · **Depends on:** PR A (`LANDING_TARGET` ingest)
 **Status here:** the companion-side half is BUILT, MEASURED and RUNNING, and it
 is the thing this proposes to replace. That is deliberate — you get a contract

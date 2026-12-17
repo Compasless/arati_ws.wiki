@@ -1,5 +1,24 @@
 # The operator runbook — every command, verified
 
+<!-- wiki-head: generated, not saved -->
+> 8 min read · 9 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [0. Every terminal](#0-every-terminal)
+- [1. Before anything arms](#1-before-anything-arms)
+- [2. Bring the vehicle up](#2-bring-the-vehicle-up)
+- [3. One verb at a time — the `mongla` CLI](#3-one-verb-at-a-time--the-mongla-cli)
+- [4. Missions](#4-missions)
+- [5. Record and replay](#5-record-and-replay)
+- [6. Vision without the board](#6-vision-without-the-board)
+- [7. A new model](#7-a-new-model)
+- [8. Stopping](#8-stopping)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Tested two ways.** Every switch alone and every pair of switches (1200
 pairs) is rendered the way `ros2 launch` would run it, conditions and includes
 and all, with no process started: `test_every_switch_combination_renders.py`.

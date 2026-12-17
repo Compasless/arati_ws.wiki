@@ -1,5 +1,20 @@
 # mongla_interfaces — the whole cross-package surface
 
+<!-- wiki-head: generated, not saved -->
+> 2 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [`Move.action` — one action, thirty-one verbs](#moveaction--one-action-thirty-one-verbs)
+- [`MonglaState.msg` — what the vehicle is doing](#monglastatemsg--what-the-vehicle-is-doing)
+- [`MonglaSafety.msg`: leak, kill and the barometer, on `/mongla/safety`](#monglasafetymsg-leak-kill-and-the-barometer-on-monglasafety)
+- [`MoveReport.msg`: the board's running move, on `/mongla/move_report`](#movereportmsg-the-boards-running-move-on-monglamovereport)
+- [The rest](#the-rest)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Messages, and one service for the operators · [`src/mongla_interfaces`](https://github.com/fh1m/mongla_ws/blob/main/src/mongla_interfaces)**
 
 One action and one state topic. That is the entire contract between the mission layer and the

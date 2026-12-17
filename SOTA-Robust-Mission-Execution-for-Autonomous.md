@@ -1,5 +1,27 @@
 # SOTA: Robust Mission Execution for Autonomous Vehicles
 
+<!-- wiki-head: generated, not saved -->
+> 16 min read · 12 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. Behaviour trees](#1-behaviour-trees)
+- [2. Field mission executives (PLEXIL, T-REX, RMPL/Enterprise, PlanSys2)](#2-field-mission-executives-plexil-t-rex-rmplenterprise-plansys2)
+- [3. Deliberative planning actually deployed on AUVs](#3-deliberative-planning-actually-deployed-on-auvs)
+- [4. Decision-theoretic task selection](#4-decision-theoretic-task-selection)
+- [5. Verification before flight — see entries above (BehaVerify/SBT, Ingrand's Fiacre/Tina/](#5-verification-before-flight--see-entries-above-behaverifysbt-ingrands-fiacretina)
+- [6. Fault tolerance as architecture](#6-fault-tolerance-as-architecture)
+- [7. Mission specification languages beyond BTs/PDDL — LTL/STL](#7-mission-specification-languages-beyond-btspddl--ltlstl)
+- [8. What top RoboSub/SAUVC teams use for mission execution](#8-what-top-robosubsauvc-teams-use-for-mission-execution)
+- [9. Time/budget-aware execution](#9-timebudget-aware-execution)
+- [Comparison table](#comparison-table)
+- [What can be verified before water](#what-can-be-verified-before-water)
+- [Claims I could NOT verify](#claims-i-could-not-verify)
+
+</details>
+
+<!-- /wiki-head -->
+
 Research pass 2026-09-22. Evidence-only; no implementation plan. Every claim carries a
 a titled markdown link to the source and a number or a concrete capability statement. Context for the reader: our
 system is a **Python method API (not a language)** — a mission is `run(mongla, log)` calling

@@ -1,5 +1,20 @@
 # Read coverage of the SROT / Hengla / Bondor repos
 
+<!-- wiki-head: generated, not saved -->
+> 4 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [`srot-control-board` — complete](#srot-control-board--complete)
+- [`srot-ground-station` (Bondor) — complete](#srot-ground-station-bondor--complete)
+- [`srot-esc-flasher` — complete](#srot-esc-flasher--complete)
+- [Why this file exists](#why-this-file-exists)
+- [The vehicle can now check its own work](#the-vehicle-can-now-check-its-own-work)
+
+</details>
+
+<!-- /wiki-head -->
+
 What we have actually read, file by file, so "we know their stack" is an
 auditable claim rather than an impression. Written 2026-09-03 against
 `srot-control-board` `f1d3ba9`, `srot-ground-station` `1adc14c`,

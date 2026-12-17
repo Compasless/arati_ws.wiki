@@ -1,5 +1,21 @@
 # Operator tooling — Foxglove, rosbag record/replay, scorecards
 
+<!-- wiki-head: generated, not saved -->
+> 9 min read · 6 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [0. The per-run debug workflow (start here) — tested on-device 2026-07-10](#0-the-per-run-debug-workflow-start-here--tested-on-device-2026-07-10)
+- [1. Batighor and Foxglove — live telemetry (`batighor:=true`)](#1-batighor-and-foxglove--live-telemetry-batighortrue)
+- [2. rosbag record / replay — `tools/pool/pool_record.sh`](#2-rosbag-record--replay--toolspoolpoolrecordsh)
+- [3. Mission scorecards — dedicated folder + traceability](#3-mission-scorecards--dedicated-folder--traceability)
+- [4. Ground station (dev box) — the viewer + offline replay](#4-ground-station-dev-box--the-viewer--offline-replay)
+- [What we deliberately did NOT add](#what-we-deliberately-did-not-add)
+
+</details>
+
+<!-- /wiki-head -->
+
 > **What this is:** pool-day debugging + practice quality-of-life. **Everything here is
 > off the live mission path** — no node in `auv_manager_node` / `motion_vision/` /
 > detector / camera / tracker / missions is touched. Foxglove and rosbag are opt-in;

@@ -1,5 +1,23 @@
 # mongla_batighor — the lighthouse
 
+<!-- wiki-head: generated, not saved -->
+> 33 min read · 8 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [How it is built](#how-it-is-built)
+- [Who drives: one pilot, everyone watches](#who-drives-one-pilot-everyone-watches)
+- [Where things go on the screen](#where-things-go-on-the-screen)
+- [The console](#the-console)
+- [Video, by link](#video-by-link)
+- [A recorded session, replayed](#a-recorded-session-replayed)
+- [Decided, and what comes next](#decided-and-what-comes-next)
+- [Every module](#every-module)
+
+</details>
+
+<!-- /wiki-head -->
+
 **[`src/mongla_batighor`](https://github.com/fh1m/mongla_ws/blob/main/src/mongla_batighor)**
 
 Batighor (বাতিঘর) is a lighthouse: it watches the water and guides the vessel home. This
@@ -142,7 +160,7 @@ pilot lost the helm 3 s later and the helm stopped their verb.
 
 `batighor`, the desktop app's default, is every view in one window: a status strip across the
 top and one tab per view below it (`views.CONSOLE`, `build('batighor')`). Only the open tab's
-panels mount, so fourteen tabs cost what one does (one per aspect, none repeating another:
+panels mount, so fifteen tabs cost what one does (one per aspect, none repeating another:
 `test_views.py`; the views left out stay layouts of their own in the layout menu). Each tab has its own glyph (`theme/batighor.css`).
 
 The strip is the `Status` instrument (`statusOf`): vehicle, mode, depth, heading, battery,

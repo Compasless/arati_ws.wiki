@@ -1,5 +1,19 @@
 # PR R — `thrust_trim` learns against a prediction that ignores the shaping it applies
 
+<!-- wiki-head: generated, not saved -->
+> 4 min read · 4 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. The two numbers that must describe the same thing, and do not](#1-the-two-numbers-that-must-describe-the-same-thing-and-do-not)
+- [2. What that costs, with `MOT_THST_EXPO = 0.65` and `MOT_SPIN_MIN = 0.15`](#2-what-that-costs-with-motthstexpo--065-and-motspinmin--015)
+- [3. Two smaller things in the same call](#3-two-smaller-things-in-the-same-call)
+- [4. The fix, and why it is one line of plumbing rather than new maths](#4-the-fix-and-why-it-is-one-line-of-plumbing-rather-than-new-maths)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Target:** `srot-control-board` · **File as an ISSUE**
 **Status:** filed 2026-11-07 as issue [#35](https://github.com/RakibulIslam1/srot-control-board/issues/35).
 

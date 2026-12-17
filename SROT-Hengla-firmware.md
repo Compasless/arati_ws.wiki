@@ -1,5 +1,20 @@
 # SROT / Hengla firmware: round-2 deep review
 
+<!-- wiki-head: generated, not saved -->
+> 14 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [HIGH](#high)
+- [MEDIUM](#medium)
+- [LOW](#low)
+- [Failsafe matrix (as coded)](#failsafe-matrix-as-coded)
+- [Owning the stack: upgrade proposals](#owning-the-stack-upgrade-proposals)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Scope:** `srot-control-board` @ `22f0ccb` (2026-09-24), `srot-esc-flasher` (docs only). I only read these repos; nothing was edited, committed or pushed.
 **References I cloned and cite:** `bastian2001/pico-bidir-dshot` @ `b46f543`, `bird-sanctuary/bluejay` @ `0368d11`, `betaflight` @ `31fb41d`, `ArduPilot` (ArduSub, AC_AutoTune, AP_Logger), `earlephilhower/arduino-pico` (SerialUSB.cpp). I did not do the PX4 comparison.
 **Nothing here was tested on hardware or in water.** A finding marked *unverified* is a result of reading the code and has not been measured.

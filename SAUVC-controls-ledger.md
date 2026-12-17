@@ -1,5 +1,23 @@
 # SAUVC controls ledger — each leg, its call, and what proves it
 
+<!-- wiki-head: generated, not saved -->
+> 4 min read · 8 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Launch and controlled submerge](#launch-and-controlled-submerge)
+- [Video legs: straight outbound and inbound](#video-legs-straight-outbound-and-inbound)
+- [Video clockwise reversal](#video-clockwise-reversal)
+- [Qualification gate transit, both directions](#qualification-gate-transit-both-directions)
+- [Finals navigation (the gate)](#finals-navigation-the-gate)
+- [Blue drum release](#blue-drum-release)
+- [Safe surface](#safe-surface)
+- [What this ledger does not authorise](#what-this-ledger-does-not-authorise)
+
+</details>
+
+<!-- /wiki-head -->
+
 > **State of everything below: BUILT, NEVER FLOWN.** The Mongla
 > hull has been in water once, driven by hand from Bondor in STABILIZE on ropes
 > (`docs/evidence/water.json`); none of the calls below ran there. Every "fixture" entry is

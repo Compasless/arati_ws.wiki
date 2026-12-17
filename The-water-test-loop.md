@@ -1,5 +1,20 @@
 # The water-test loop — how a pool day becomes bars, defaults and the next plan
 
+<!-- wiki-head: generated, not saved -->
+> 6 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [The loop](#the-loop)
+- [What the loop has produced so far](#what-the-loop-has-produced-so-far)
+- [What the vehicle is, measured](#what-the-vehicle-is-measured)
+- [Autotune, after these lessons](#autotune-after-these-lessons)
+- [The next water test, in order](#the-next-water-test-in-order)
+
+</details>
+
+<!-- /wiki-head -->
+
 Water time is the scarcest thing this project has. A pool day that ends with a feeling ("it
 was smoother") is spent; one that ends with numbers that change a default, a bar or the next
 plan is invested. This page is the loop that turns the second kind into the habit. It was

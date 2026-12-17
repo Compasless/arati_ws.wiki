@@ -1,5 +1,24 @@
 # The first swim — control only, as a script
 
+<!-- wiki-head: generated, not saved -->
+> 5 min read · 9 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Why this run is simple, and what it depends on](#why-this-run-is-simple-and-what-it-depends-on)
+- [Who does what, in order](#who-does-what-in-order)
+- [1. Deploy and check the machine](#1-deploy-and-check-the-machine)
+- [2. The board, on the bench, with props off](#2-the-board-on-the-bench-with-props-off)
+- [3. The kill switch, on the bench](#3-the-kill-switch-on-the-bench)
+- [4. Start it so it survives the tether](#4-start-it-so-it-survives-the-tether)
+- [5. During the run](#5-during-the-run)
+- [6. The end](#6-the-end)
+- [7. Write the numbers down](#7-write-the-numbers-down)
+
+</details>
+
+<!-- /wiki-head -->
+
 The first time the vehicle swims a route, it does it with the board, Kutum and the
 thrusters and nothing else: dive, swim straight, turn clockwise half a turn, swim
 back, then keep the thrusters running slowly until a diver turns the kill switch.

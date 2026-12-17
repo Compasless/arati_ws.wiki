@@ -1,5 +1,22 @@
 # Precision terminal alignment — hold steady & don't miss the hole
 
+<!-- wiki-head: generated, not saved -->
+> 11 min read · 7 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. Why it happens (one paragraph each)](#1-why-it-happens-one-paragraph-each)
+- [2. The knobs (what each one does)](#2-the-knobs-what-each-one-does)
+- [3. How to enable it in a mission](#3-how-to-enable-it-in-a-mission)
+- [4. The phased pattern (state-machine framing)](#4-the-phased-pattern-state-machine-framing)
+- [5. What NOT to do](#5-what-not-to-do)
+- [6. Pool runbook (cheapest rung first)](#6-pool-runbook-cheapest-rung-first)
+- [7. Other tasks](#7-other-tasks)
+
+</details>
+
+<!-- /wiki-head -->
+
 > Payload channels are the named constants in `missions/competition_config.py`; they are
 > unassigned (0, refused by `fire()`) until the payload is wired to a SWITCH channel.
 >

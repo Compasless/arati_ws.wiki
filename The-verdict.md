@@ -1,5 +1,20 @@
 # The verdict — Mongla against the world, in one document
 
+<!-- wiki-head: generated, not saved -->
+> 8 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [The short answer](#the-short-answer)
+- [Subsystem by subsystem](#subsystem-by-subsystem)
+- [The five things that would matter most](#the-five-things-that-would-matter-most)
+- [What the field does not know either](#what-the-field-does-not-know-either)
+- [How to read the rest](#how-to-read-the-rest)
+
+</details>
+
+<!-- /wiki-head -->
+
 > The four dossiers answer *"what does the field do?"* subsystem by subsystem. This answers the
 > question that was actually asked: **where do we stand, and what would make us the best?**
 > Every number here is carried from a dossier, and every dossier carries its source.

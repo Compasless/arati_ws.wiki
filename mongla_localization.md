@@ -1,5 +1,25 @@
 # mongla_localization — where am I, and am I moving?
 
+<!-- wiki-head: generated, not saved -->
+> 11 min read · 10 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [First principles: why an IMU alone is not enough](#first-principles-why-an-imu-alone-is-not-enough)
+- [Two design choices worth explaining](#two-design-choices-worth-explaining)
+- [What the filter is allowed to believe](#what-the-filter-is-allowed-to-believe)
+- [How the rest of Mongla navigates on it](#how-the-rest-of-mongla-navigates-on-it)
+- [What we researched, and what it changed](#what-we-researched-and-what-it-changed)
+- [The map](#the-map)
+- [Venue priors, without hard-coding a pool](#venue-priors-without-hard-coding-a-pool)
+- [Running it](#running-it)
+- [Testing](#testing)
+- [Every module](#every-module)
+
+</details>
+
+<!-- /wiki-head -->
+
 **[`src/mongla_localization`](https://github.com/fh1m/mongla_ws/blob/main/src/mongla_localization)**
 
 Underwater there is no GPS: radio does not travel through water. The usual answer is a

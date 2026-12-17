@@ -1,5 +1,21 @@
 # mongla_vision — eyes, and everything that keeps them honest
 
+<!-- wiki-head: generated, not saved -->
+> 15 min read · 6 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [The path a frame takes](#the-path-a-frame-takes)
+- [Nodes](#nodes)
+- [Tools](#tools)
+- [What is deliberately *not* here](#what-is-deliberately-not-here)
+- [Testing](#testing)
+- [Every module](#every-module)
+
+</details>
+
+<!-- /wiki-head -->
+
 **[`src/mongla_vision`](https://github.com/fh1m/mongla_ws/blob/main/src/mongla_vision)**
 
 The largest package, because seeing underwater is the hard part. Water bends light, absorbs

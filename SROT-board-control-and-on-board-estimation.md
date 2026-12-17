@@ -1,5 +1,25 @@
 # SROT board control and on-board estimation, compared with state of the art (round 2)
 
+<!-- wiki-head: generated, not saved -->
+> 17 min read · 10 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [0. Six defects found in the firmware during this read (new; not in any earlier dossier)](#0-six-defects-found-in-the-firmware-during-this-read-new-not-in-any-earlier-dossier)
+- [1. Attitude estimation on the board](#1-attitude-estimation-on-the-board)
+- [2. Depth and vertical-velocity estimation](#2-depth-and-vertical-velocity-estimation)
+- [3. Controller structure](#3-controller-structure)
+- [4. Thrust allocation on the MCU](#4-thrust-allocation-on-the-mcu)
+- [5. Thruster modelling and the ESC](#5-thruster-modelling-and-the-esc)
+- [6. System identification without a basin](#6-system-identification-without-a-basin)
+- [7. Hydrodynamic feedforward](#7-hydrodynamic-feedforward)
+- [Ranked roadmap (top 10)](#ranked-roadmap-top-10)
+- [Sources](#sources)
+
+</details>
+
+<!-- /wiki-head -->
+
 > Builds on `sota/control.md`, `VERDICT.md`, `SOTA-GAPS.md`, and `sources/{control-laws-and-rate,sota-control-laws,rpm-thruster-control,system-id-no-basin}.md`. INDI, QP cost, Durham's theorem, REVERSE_EFFICIENCY, loop rate, the load cell, free decay and Saunders & Nahon are **not** repeated here.
 > Firmware read at `srot-control-board@22f0ccb`. References were cloned and cited by line: PX4 `e370d98`, ArduPilot `ee0c343`, Bluejay `0368d11`, AM32 `8574381`.
 > Legend: read in code or source · from a search snippet or my own arithmetic, not measured · ? hypothesis.

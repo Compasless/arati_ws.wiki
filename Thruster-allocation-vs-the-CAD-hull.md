@@ -1,5 +1,21 @@
 # Thruster allocation vs the CAD hull: review (2026-09-24)
 
+<!-- wiki-head: generated, not saved -->
+> 9 min read · 6 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. What the GLB contains](#1-what-the-glb-contains)
+- [2. B for the CAD hull](#2-b-for-the-cad-hull)
+- [3. The firmware mixer on this hull (builds on PR #25)](#3-the-firmware-mixer-on-this-hull-builds-on-pr-25)
+- [4. Tunnel physics that matter for the custom thruster](#4-tunnel-physics-that-matter-for-the-custom-thruster)
+- [5. Recommended allocator](#5-recommended-allocator)
+- [6. What could not be determined](#6-what-could-not-be-determined)
+
+</details>
+
+<!-- /wiki-head -->
+
 Read-only review. Nothing in any repo was changed. Hull = the **5-unit CAD hull** unless a line says otherwise. Every number below is **BUILT (geometry)**. None of it is measured in water.
 
 ## 1. What the GLB contains

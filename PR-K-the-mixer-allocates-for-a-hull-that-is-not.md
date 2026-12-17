@@ -1,5 +1,21 @@
 # PR K — the mixer allocates for a hull that is not the one being built
 
+<!-- wiki-head: generated, not saved -->
+> 4 min read · 6 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. What the mixer says](#1-what-the-mixer-says)
+- [2. What the hull is](#2-what-the-hull-is)
+- [3. The consequence, as a rank](#3-the-consequence-as-a-rank)
+- [4. What we are asking for](#4-what-we-are-asking-for)
+- [5. What we will bring](#5-what-we-will-bring)
+- [6. What this does NOT say](#6-what-this-does-not-say)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Target:** `srot-control-board` · **Rank: this outranks everything else we have filed.**
 Not because it is urgent this week, but because every other control ask assumes the mixer
 describes the vehicle, and on the hull now in fabrication it does not.

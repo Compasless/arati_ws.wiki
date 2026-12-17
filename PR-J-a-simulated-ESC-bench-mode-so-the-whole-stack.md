@@ -1,5 +1,20 @@
 # PR J — a simulated-ESC bench mode, so the whole stack can be exercised without thrusters
 
+<!-- wiki-head: generated, not saved -->
+> 4 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. What we are asking for](#1-what-we-are-asking-for)
+- [2. Why it is nearly free — the model is already in your file](#2-why-it-is-nearly-free--the-model-is-already-in-your-file)
+- [3. What it unblocks on our side, concretely](#3-what-it-unblocks-on-our-side-concretely)
+- [4. The part we care about more than the feature](#4-the-part-we-care-about-more-than-the-feature)
+- [5. What we will do with it](#5-what-we-will-do-with-it)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Target:** `srot-control-board` (Pico, `src/pico/main.cpp`) · **Rank: below PR F and PR C.**
 This buys *bench throughput*, not a capability in the water. It should never outrank
 putting a real measurement on the wire.

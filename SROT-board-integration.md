@@ -1,5 +1,26 @@
 # SROT board integration — how the host drives Hengla
 
+<!-- wiki-head: generated, not saved -->
+> 54 min read · 11 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Bench history, 2026-08 — what the board taught us](#bench-history-2026-08--what-the-board-taught-us)
+- [The offload boundary](#the-offload-boundary)
+- [The driver (`mongla_control/fc/`)](#the-driver-monglacontrolfc)
+- [The verb table (`fc/srot_moves.py:_build_params` + `srot_fc.MOVE_VERBS`)](#the-verb-table-fcsrotmovespybuildparams--srotfcmoveverbs)
+- [How the board differs from what a host loop expects](#how-the-board-differs-from-what-a-host-loop-expects)
+- [Bench bring-up runbook (each step gates the next)](#bench-bring-up-runbook-each-step-gates-the-next)
+- [Status](#status)
+- [Battery compensation: the same demand is the same thrust](#battery-compensation-the-same-demand-is-the-same-thrust)
+- [Whole-chain bench, 2026-12-09: the first armed run of this stack](#whole-chain-bench-2026-12-09-the-first-armed-run-of-this-stack)
+- [First water, 2026-12-14: driven by hand, on ropes](#first-water-2026-12-14-driven-by-hand-on-ropes)
+- [Second water, 2026-12-15: Mongla's own missions, untethered](#second-water-2026-12-15-monglas-own-missions-untethered)
+
+</details>
+
+<!-- /wiki-head -->
+
 > **Warning: PRE-DIVE: read [`BUGS.md`](Bug-register) FIRST.** The axis
 > configuration is currently **UNKNOWN** — `CAL_MDIR` is not `[+1]×8` as §8.2 assumed, and it
 > multiplies with `MOT_n_DIRECTION`. §8.2's "config is correct" conclusion is superseded.

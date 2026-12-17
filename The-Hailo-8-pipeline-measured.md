@@ -1,3 +1,42 @@
+<!-- wiki-head: generated, not saved -->
+> 33 min read · 29 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [0. What the hardware actually is](#0-what-the-hardware-actually-is)
+- [1. Every HEF we ship, parsed](#1-every-hef-we-ship-parsed)
+- [2. Where a frame's time actually goes](#2-where-a-frames-time-actually-goes)
+- [3. THE FINDING: context count sets the ceiling — and the family sets the context count](#3-the-finding-context-count-sets-the-ceiling--and-the-family-sets-the-context-count)
+- [4. The blocking API's cost is constant, and only visible on a fast graph](#4-the-blocking-apis-cost-is-constant-and-only-visible-on-a-fast-graph)
+- [5. Async inference — the number nobody had published](#5-async-inference--the-number-nobody-had-published)
+- [6. Throughput is not latency, and control pays latency](#6-throughput-is-not-latency-and-control-pays-latency)
+- [7. What this means for us, in order](#7-what-this-means-for-us-in-order)
+- [8. The trap this repeats](#8-the-trap-this-repeats)
+- [9. The operating point, measured — and what the measurement does NOT show](#9-the-operating-point-measured--and-what-the-measurement-does-not-show)
+- [10. THE BLOCKING API HOLDS THE GIL FOR ITS ENTIRE INFERENCE](#10-the-blocking-api-holds-the-gil-for-its-entire-inference)
+- [11. `configure()` COSTS CHIP SRAM; `activate()` DOES NOT](#11-configure-costs-chip-sram-activate-does-not)
+- [12. THE TWO APIs RETURN DIFFERENT WIRE FORMATS](#12-the-two-apis-return-different-wire-formats)
+- [13. PCIe IS NOT A LEVER ON THIS BOARD — SETTLED](#13-pcie-is-not-a-lever-on-this-board--settled)
+- [14. WHERE WE ACTUALLY ARE, AND WHAT IS LEFT](#14-where-we-actually-are-and-what-is-left)
+- [The accelerator disappearing after an apt upgrade (2026-09-05)](#the-accelerator-disappearing-after-an-apt-upgrade-2026-09-05)
+- [The chip dropping off the PCIe bus (2026-09-06)](#the-chip-dropping-off-the-pcie-bus-2026-09-06)
+- [Why this exists](#why-this-exists)
+- [The headline](#the-headline)
+- [Measured](#measured)
+- [Three findings that change how to read the vendor numbers](#three-findings-that-change-how-to-read-the-vendor-numbers)
+- [Consequences for the pipeline — read before integrating](#consequences-for-the-pipeline--read-before-integrating)
+- [Building the Python bindings (the wheel is NOT public)](#building-the-python-bindings-the-wheel-is-not-public)
+- [M2 / M5 — our own model, compiled and measured (2026-09-02)](#m2--m5--our-own-model-compiled-and-measured-2026-09-02)
+- [Performance: 41.5 -> 82.3 Hz, with no loss of field of view](#performance-415---823-hz-with-no-loss-of-field-of-view)
+- [Verdict](#verdict)
+- [Reproducing](#reproducing)
+- [Not addressed here](#not-addressed-here)
+- [Segmentation: the decode never leaves the quantised domain](#segmentation-the-decode-never-leaves-the-quantised-domain)
+
+</details>
+
+<!-- /wiki-head -->
+
 <!-- PROVENANCE WARNING, ADDED 2026-09-28. Retiring `gate_rescue_repair`
      renamed the model across 85 files by TEXTUAL SUBSTITUTION, and this file
      took ~20 of those hits. Every benchmark below -- the 10.19/9.54 ms decode

@@ -1,5 +1,22 @@
 # Video-File Testing Guide
 
+<!-- wiki-head: generated, not saved -->
+> 4 min read · 7 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Quick start](#quick-start)
+- [Dual-camera video (`video.launch.py`) — gate clip + bin clip at once](#dual-camera-video-videolaunchpy--gate-clip--bin-clip-at-once)
+- [Playback controls (keyboard in the HUD window)](#playback-controls-keyboard-in-the-hud-window)
+- [ROS2 topics/services for programmatic control](#ros2-topicsservices-for-programmatic-control)
+- [Workflow: testing a mission on recorded video](#workflow-testing-a-mission-on-recorded-video)
+- [Tips](#tips)
+- [How it works](#how-it-works)
+
+</details>
+
+<!-- /wiki-head -->
+
 Run the full vision pipeline on pre-recorded `.mp4` / `.avi` / `.mkv` files
 instead of live hardware. Lets you iterate on model weights, class filters,
 tracker tuning, and mission logic without pool time.

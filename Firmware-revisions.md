@@ -1,5 +1,19 @@
 # Firmware revisions — what each Hengla behaviour revision changed for this host
 
+<!-- wiki-head: generated, not saved -->
+> 3 min read · 4 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [The revisions](#the-revisions)
+- [Local audit repair: revision 15](#local-audit-repair-revision-15)
+- [Revision 16 (firmware 37a2da1, 2026-12-08)](#revision-16-firmware-37a2da1-2026-12-08)
+- [Revisions 17 to 20 (firmware 4ec820c, 2026-12-09 and 10)](#revisions-17-to-20-firmware-4ec820c-2026-12-09-and-10)
+
+</details>
+
+<!-- /wiki-head -->
+
 The board reports `SROT_FW_BEHAVIOUR_REV` and bumps it whenever it changes
 behaviour this host has written a workaround for. The host reads it at connect
 and inside `arm()` (`SrotFC.check_behaviour_rev()`), and refuses a board below

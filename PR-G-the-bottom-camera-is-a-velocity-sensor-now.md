@@ -1,5 +1,20 @@
 # PR G — the bottom camera is a velocity sensor now. The board has nowhere to put it.
 
+<!-- wiki-head: generated, not saved -->
+> 3 min read · 5 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [What changed on our side](#what-changed-on-our-side)
+- [The ask](#the-ask)
+- [Why it belongs on your side eventually, not ours](#why-it-belongs-on-your-side-eventually-not-ours)
+- [No rush](#no-rush)
+- [A reference handler, in your own style](#a-reference-handler-in-your-own-style)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Repo:** `srot-control-board` — ESP32 only
 **Severity:** medium — it is the missing input for anything that holds a
 POSITION rather than an attitude

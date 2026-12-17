@@ -1,5 +1,23 @@
 # mongla_manager — the node that owns the vehicle
 
+<!-- wiki-head: generated, not saved -->
+> 10 min read · 8 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [What happens when you send a command](#what-happens-when-you-send-a-command)
+- [What it publishes](#what-it-publishes)
+- [Recorder shutdown ownership](#recorder-shutdown-ownership)
+- [Entry points](#entry-points)
+- [The map](#the-map)
+- [Running it](#running-it)
+- [Testing](#testing)
+- [Every module](#every-module)
+
+</details>
+
+<!-- /wiki-head -->
+
 **[`src/mongla_manager`](https://github.com/fh1m/mongla_ws/blob/main/src/mongla_manager)**
 
 Exactly one process in the running system holds the link to the flight-control board. This is

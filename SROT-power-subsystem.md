@@ -1,5 +1,21 @@
 # SROT power subsystem — Hall switch and battery telemetry
 
+<!-- wiki-head: generated, not saved -->
+> 4 min read · 6 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [Where it joins Mongla](#where-it-joins-mongla)
+- [Installed wiring and behavior](#installed-wiring-and-behavior)
+- [Existing protocol, existing ROS surfaces](#existing-protocol-existing-ros-surfaces)
+- [Freshness and invalid voltage](#freshness-and-invalid-voltage)
+- [Commissioning with Hengla](#commissioning-with-hengla)
+- [Evidence and limits](#evidence-and-limits)
+
+</details>
+
+<!-- /wiki-head -->
+
 The firmware team maintains
 [Compasless/srot_power_subsystem](https://github.com/Compasless/srot_power_subsystem):
 the ESP32-C3 power-distribution board that switches thruster power locally and

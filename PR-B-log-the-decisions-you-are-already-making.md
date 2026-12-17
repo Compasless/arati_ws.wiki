@@ -1,5 +1,21 @@
 # PR B — log the decisions you are already making
 
+<!-- wiki-head: generated, not saved -->
+> 4 min read · 6 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [0. Context: your own doc understates what you have](#0-context-your-own-doc-understates-what-you-have)
+- [1. `ControlState.out_*` has zero writers — six lines](#1-controlstateout-has-zero-writers--six-lines)
+- [2. Enrich the `Record` you already write — **+54 bytes, 0.116 % of the card**](#2-enrich-the-record-you-already-write--54-bytes-0116--of-the-card)
+- [3. Optional: the same twelve scalars live, if you want them](#3-optional-the-same-twelve-scalars-live-if-you-want-them)
+- [4. What we do with it](#4-what-we-do-with-it)
+- [5. Filed separately](#5-filed-separately)
+
+</details>
+
+<!-- /wiki-head -->
+
 **Repo:** `srot-control-board` · **Severity:** low code risk, high diagnostic value
 **Costed, not wished:** every ask below has a byte count against a measured budget.
 

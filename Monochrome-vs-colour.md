@@ -1,5 +1,21 @@
 # Monochrome vs colour — the camera decision, settled on pixels
 
+<!-- wiki-head: generated, not saved -->
+> 5 min read · 6 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [1. The Sonix downward camera is monochrome — measured, not assumed](#1-the-sonix-downward-camera-is-monochrome--measured-not-assumed)
+- [2. And seven of eleven SAUVC classes are named by colour](#2-and-seven-of-eleven-sauvc-classes-are-named-by-colour)
+- [3. But mono is the RIGHT sensor for the downward camera — keep it](#3-but-mono-is-the-right-sensor-for-the-downward-camera--keep-it)
+- [4. FIRST, AND FREE: test the forward camera before buying anything](#4-first-and-free-test-the-forward-camera-before-buying-anything)
+- [5. The candidate: OV9782 colour global-shutter binocular (HBVCAM-2436 V11)](#5-the-candidate-ov9782-colour-global-shutter-binocular-hbvcam-2436-v11)
+- [6. The recommendation](#6-the-recommendation)
+
+</details>
+
+<!-- /wiki-head -->
+
 **2026-09-23.** The question: *"these are monochrome cameras and SAUVC targets are
 coloured balls — can we detect different coloured balls correctly?"*
 

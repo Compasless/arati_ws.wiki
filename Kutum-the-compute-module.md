@@ -1,5 +1,23 @@
 # Kutum — the compute module
 
+<!-- wiki-head: generated, not saved -->
+> 7 min read · 8 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [The name](#the-name)
+- [Why it has a folder now](#why-it-has-a-folder-now)
+- [Five verbs](#five-verbs)
+- [The machine, as measured](#the-machine-as-measured)
+- [The home folder](#the-home-folder)
+- [When Kutum burns](#when-kutum-burns)
+- [What Kutum is not](#what-kutum-is-not)
+- [See also](#see-also)
+
+</details>
+
+<!-- /wiki-head -->
+
 > **What this is:** the vehicle's computer, written down. A Raspberry Pi 5 with a Hailo-8
 > AI HAT+, running Ubuntu 24.04 and ROS 2 Jazzy, and everything that makes that machine
 > *this* machine — kept in the repo under [`kutum/`](https://github.com/fh1m/mongla_ws/blob/main/kutum/README.md), so it can

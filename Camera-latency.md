@@ -1,5 +1,33 @@
 # Camera latency: the queue, and why the standard fix does not work
 
+<!-- wiki-head: generated, not saved -->
+> 12 min read · 18 sections
+
+<details><summary><b>On this page</b></summary>
+
+- [0. The question nobody was asking](#0-the-question-nobody-was-asking)
+- [1. THE FINDING: a full V4L2 queue holds the OLDEST frames](#1-the-finding-a-full-v4l2-queue-holds-the-oldest-frames)
+- [2. Four policies, measured](#2-four-policies-measured)
+- [3. Settled negatives — things that look like levers and are not](#3-settled-negatives--things-that-look-like-levers-and-are-not)
+- [4. Where the time actually goes now](#4-where-the-time-actually-goes-now)
+- [5. Two bugs this found that were not about latency](#5-two-bugs-this-found-that-were-not-about-latency)
+- [6. Method note, because two guesses were wrong](#6-method-note-because-two-guesses-were-wrong)
+- [10. The result](#10-the-result)
+- [11. THE FPS CAP WAS MINE AND IT WAS WRONG](#11-the-fps-cap-was-mine-and-it-was-wrong)
+- [12. CAPTURE RATE AND PUBLISH RATE ARE DIFFERENT KNOBS](#12-capture-rate-and-publish-rate-are-different-knobs)
+- [13. LOCK-FREE, AND WHAT THAT IS AND IS NOT WORTH](#13-lock-free-and-what-that-is-and-is-not-worth)
+- [14. ZERO-COPY IS NOT WORTH IT HERE, AND THE NUMBER SAYS SO](#14-zero-copy-is-not-worth-it-here-and-the-number-says-so)
+- [15. THE FINDING THAT DID NOT SURVIVE ITS OWN TEST](#15-the-finding-that-did-not-survive-its-own-test)
+- [16. Two bugs found while verifying, neither about latency](#16-two-bugs-found-while-verifying-neither-about-latency)
+- [17. TWO LINKS WERE DEAD, AND NEITHER LOGGED ANYTHING](#17-two-links-were-dead-and-neither-logged-anything)
+- [18. `age_s` WAS AGE SINCE ARRIVAL, NOT AGE SINCE CAPTURE](#18-ages-was-age-since-arrival-not-age-since-capture)
+- [19. THE FRESHNESS CONSTANTS WERE PREDICTED WRONG AND MEASURE FINE](#19-the-freshness-constants-were-predicted-wrong-and-measure-fine)
+- [20. THE VEHICLE WAS RUNNING CODE FROM 18 COMMITS AGO](#20-the-vehicle-was-running-code-from-18-commits-ago)
+
+</details>
+
+<!-- /wiki-head -->
+
 > Every number here was measured on our Pi 5 with `tools/bench/v4l2_latency.py`,
 > against the **kernel's own capture timestamps**. Where a published source
 > disagrees, the disagreement is stated rather than smoothed over.
