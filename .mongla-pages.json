@@ -7,6 +7,7 @@
  "Ask-a-floor-below-the-mission-enforced-on-the": ".claude/context/upstream/pr-y-a-floor-below-the-mission.md",
  "Batighor-view-by-view": ".claude/context/platform/batighor-views.md",
  "Bench-everything-provable-without-water": ".claude/context/workbench/BENCH.md",
+ "Bottom-tracking": ".claude/context/perception/bottom-tracking.md",
  "Bug-register": ".claude/context/BUGS.md",
  "Bumblebee": ".claude/context/scouting/bumblebee-2025.md",
  "Camera-latency": ".claude/context/perception/camera-latency.md",

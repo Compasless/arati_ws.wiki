@@ -73,6 +73,7 @@ lives, whole, at the tag `last-with-pixhawk-and-sim`.
 24. [Never losing the target — the research arsenal](Never-losing-the-target)
 25. [The ladder register — everything built, and whether it actually runs](The-ladder-register)
 26. [Downward camera — the axis flip, explained once and for all](Downward-camera)
+26a. [Bottom tracking: the downward camera as Mongla's distance and path sensor](Bottom-tracking)
 27. [tau = scale ÷ expansion rate — the plan](tau-scale-expansion-rate)
 28. [Two cameras on one vehicle](Two-cameras-on-one-vehicle)
 29. [Four cameras on Kutum: the DECXIN manuals, the wiring and the load](Four-cameras-on-Kutum)
