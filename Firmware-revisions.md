@@ -1,7 +1,7 @@
 # Firmware revisions — what each Hengla behaviour revision changed for this host
 
 <!-- wiki-head: generated, not saved -->
-> 3 min read · 5 sections
+> 4 min read · 6 sections
 
 <details><summary><b>On this page</b></summary>
 
@@ -10,6 +10,7 @@
 - [Revision 16 (firmware 37a2da1, 2026-12-08)](#revision-16-firmware-37a2da1-2026-12-08)
 - [Revisions 17 to 20 (firmware 4ec820c, 2026-12-09 and 10)](#revisions-17-to-20-firmware-4ec820c-2026-12-09-and-10)
 - [Revision 21 (srot-control-board `model-aided-velocity`, 2026-12-20)](#revision-21-srot-control-board-model-aided-velocity-2026-12-20)
+- [Revision 22 (srot-control-board#221, 2026-12-20)](#revision-22-srot-control-board221-2026-12-20)
 
 </details>
 
@@ -175,6 +176,19 @@ The host reads `VM_V` (`SrotFC.board_velocity`), publishes `/mongla/board_veloci
 and the filter fuses it in a flow gap before its own demand model. A board below 21
 sends no `VM_V`; the host then reads silence and keeps its demand model, so the floor
 stays 20.
+
+## Revision 22 (srot-control-board#221, 2026-12-20)
+
+- **22**: an axis nothing pushes, with no learnt thrust model, is carried as `coast`
+  (source 4): drag can only slow the hull, so the board holds the velocity, and its
+  sigma grows by the disturbance level that axis measured while the camera saw it,
+  plus a drag doubt capped at its speed. On forward legs and turns, the shape of every
+  mission so far, sway is never pushed, so rev 21 carried no camera gap there.
+  `VM_STAT` packs `source_x + 8 * source_y + 64 * flags` (rev 21: 4 and 16).
+
+The host decodes rev 22's packing (`BOARD_VELOCITY_SOURCE_BASE`). A rev 21 board's
+`VM_STAT` would decode wrongly, so flash 22, which nothing earlier than 2026-12-20
+carried; the floor stays 20, and a board below 21 sends no `VM_V`.
 
 **The floor is 20 here.** This host models frame 4 and its mask, which exist from 20;
 gains tuned before 17 do not carry; 18 names the battery roles. The vehicle flies frame
