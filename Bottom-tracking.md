@@ -1,7 +1,7 @@
 # Bottom tracking: the downward camera as Mongla's distance and path sensor
 
 <!-- wiki-head: generated, not saved -->
-> 6 min read · 5 sections
+> 8 min read · 6 sections
 
 <details><summary><b>On this page</b></summary>
 
@@ -10,6 +10,7 @@
 - [3. Critique: what would have failed in water, and what this pass changed](#3-critique-what-would-have-failed-in-water-and-what-this-pass-changed)
 - [4. When the camera drops: dead reckoning on the board (4ch.9 to 4ch.17)](#4-when-the-camera-drops-dead-reckoning-on-the-board-4ch9-to-4ch17)
 - [5. The water test, written before the run (4ch.7)](#5-the-water-test-written-before-the-run-4ch7)
+- [6. Holding a point: POS_HOLD and the flow-held pause (rev 23)](#6-holding-a-point-poshold-and-the-flow-held-pause-rev-23)
 
 </details>
 
@@ -152,6 +153,32 @@ The run is the `bottom_track` mission; the scorer is
   10 % of each leg.
 - **Falsified by** a leg whose flow-path length and taped length differ by more
   than 5 % with the lever arm, the height source and the exposure all logged.
+
+## 6. Holding a point: POS_HOLD and the flow-held pause (rev 23)
+
+What a DVL gives a vehicle besides distance is position hold. Rev 23
+(srot-control-board#222) gives it from the camera:
+
+- **`POS_HOLD`** (custom_mode 16, the number ground stations show as position hold) is DEPTH_HOLD plus the
+  point over the floor (`control/pos_hold.h`). Sticks, or a vision verb's demand,
+  drive the hull; centred, it brakes and holds where it stopped. The integrals that
+  cancel a current are kept as an earth-frame pair across nudges, heading changes and
+  flow gaps; the usual autopilot design re-initialises them. A camera gap is carried by the velocity
+  model up to 3 s; past that the sticks are the pilot's, as in DEPTH_HOLD, until flow
+  returns. DO_SET_MODE is denied without fresh flow.
+- **Runs of verbs hold between them.** A move admitted from POS_HOLD hands back to
+  POS_HOLD, so a mission that enters it once after the dive (as `bottom_track` does)
+  never drifts between legs. `move_distance` is admitted from it.
+- **`pause` holds its point on flow** in any mode, where it held only depth and
+  heading.
+- **Stick verbs keep it.** `vision_align`, `vision_move`, `drive` and `go_to` stay in
+  POS_HOLD instead of switching to DEPTH_HOLD, so an alignment ends held still for a
+  shot. A demand under the board's 5 % deadband is a hold, not a correction: whether
+  that costs final-alignment precision is a water question.
+
+Simulated (`test_pos_hold.cpp`, 0.1 m/s^2 current, camera 50 Hz and 20 ms late):
+0.5 cm over 20 s, 1.4 cm of spring back after a push, 3.4 cm after a 90 degree yaw.
+Built, never flown.
 
 
 <!-- wiki:generated -->
