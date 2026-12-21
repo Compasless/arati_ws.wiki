@@ -1,5 +1,5 @@
 <!-- wiki-head: generated, not saved -->
-> 432 min read · 176 sections
+> 433 min read · 176 sections
 
 <details><summary><b>On this page</b></summary>
 
@@ -10736,6 +10736,18 @@ of their window, so they are not independent: a filter must not treat 30 Hz
 as four times the information of 7.5 Hz. Integrated for distance, each
 sample stands for its own step, so the integral is that of a 0.12 s moving
 average of the velocity, and the distance is unchanged.
+
+**And what the board does with them, so the host corrects it.** The board's
+velocity estimator (srot `velocity_estimator.h`, `correct()` and `update()`)
+runs one Kalman update per camera sample, with the variance clamped below at
+`sample_var_floor` 1e-4 (m/s)^2, and most bench samples sit at that floor. At
+25 Hz with a 0.12 s window it would take about four times the evidence the
+pixels hold. `srot_uplink.overlap_variance` floors the sample's variance at the
+board's value (`VEL_SAMPLE_VAR_FLOOR`, held to the header by
+`test_srot_protocol_drift`), then multiplies it by window over spacing (never
+below 1), so the board receives per second what non-overlapping windows gave
+it, at the lower latency. A zero, negative or non-finite variance is passed
+through unchanged and still refused by the sender.
 
 **Bench, real camera, still vehicle (2026-12-21, air, 0.178 m, Kutum and the
 board).** 60 s: the uplink sent 1259 samples at 21.0 Hz (median gap 38 ms:
