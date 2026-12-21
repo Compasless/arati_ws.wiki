@@ -184,7 +184,7 @@ died — which is §2.3 — not for it to never die.
   the mixer is written for eight T200s at 45°; the hull being built has five orthogonal units.
 - [`pr-f-esc-presence-on-the-wire.md`](PR-F-thruster-presence-is-computed-carried-and),
   [`pr-c-pico-esc-health.md`](PR-C-the-Pico-decodes-ESC-voltage-current-and) — the wire side of §2.3.
-- `src/mongla_control/config/hull_geometry.yaml` — where `k_n_per_rpm2` waits.
+- `src/arati_control/config/hull_geometry.yaml` — where `k_n_per_rpm2` waits.
 
 ---
 
@@ -422,4 +422,4 @@ produced **at the operating point**. The two asks are independent and can both b
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-m-thruster-requirements-from-control.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/pr-m-thruster-requirements-from-control.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-m-thruster-requirements-from-control.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/pr-m-thruster-requirements-from-control.md), where the doc tests check it.*

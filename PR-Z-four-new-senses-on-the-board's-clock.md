@@ -28,7 +28,7 @@ section stands alone and names what it needs from the others.
 
 ## Why
 
-Mongla has no DVL and no altimeter. Everything it knows about where it is comes
+Arati has no DVL and no altimeter. Everything it knows about where it is comes
 from the board's IMU and depth sensor and from two cameras. Three quantities
 are inferred today that could be measured:
 
@@ -164,7 +164,7 @@ pointing forward is the same part again and gives range to a wall.
   the only place that can run it. Not part of this ask.
 
 **Our half.** Decode `DISTANCE_SENSOR` in `SrotFC`, a `height_m` field in
-`MonglaState` (NaN when absent), and the filter takes it as the scale for the
+`AratiState` (NaN when absent), and the filter takes it as the scale for the
 downward camera in place of the prior.
 
 **A caution to test first:** thrusters and ESC switching are loud in the
@@ -288,4 +288,4 @@ localisation with open hardware at about 600 euros, 400 of it the hydrophone.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-z-four-new-senses.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/pr-z-four-new-senses.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-z-four-new-senses.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/pr-z-four-new-senses.md), where the doc tests check it.*

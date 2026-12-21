@@ -1,4 +1,4 @@
-# mongla_control — the verbs, and the line between us and the hardware
+# arati_control — the verbs, and the line between us and the hardware
 
 <!-- wiki-head: generated, not saved -->
 > 8 min read · 7 sections
@@ -17,14 +17,14 @@
 
 <!-- /wiki-head -->
 
-**no ROS nodes · [`src/mongla_control`](https://github.com/fh1m/mongla_ws/blob/main/src/mongla_control)**
+**no ROS nodes · [`src/arati_control`](https://github.com/Compasless/arati_ws/blob/main/src/arati_control)**
 
 This package answers two questions:
 
 1. **What does "move forward" actually mean?** Every verb's implementation lives here.
 2. **How do we talk to the board?** One driver, `SrotFC`, over one USB-C link.
 
-It is a plain Python library: it starts no nodes and subscribes to nothing — `mongla_manager`
+It is a plain Python library: it starts no nodes and subscribes to nothing — `arati_manager`
 imports it. That separation is what lets the tests exercise the real control logic with no ROS
 graph and no vehicle.
 
@@ -33,7 +33,7 @@ graph and no vehicle.
 ## The board boundary
 
 ```
-            Mongla facade  (one method per verb)
+            Arati facade  (one method per verb)
                    │
                 SrotFC   (arm, mode, manual, move, fire, read)
                    │
@@ -114,7 +114,7 @@ exception anywhere in a stage still stops the thrusters.
 | File | Role |
 |---|---|
 | `commands.py` | the registry: one row per verb, the single source of truth |
-| `mongla.py` | the facade: locking, dispatch, and the safety verbs |
+| `arati.py` | the facade: locking, dispatch, and the safety verbs |
 | `fc/srot_fc.py` | the board driver `SrotFC`: the link, arming, modes; one class assembled from the `srot_*` parts below |
 | `fc/srot_motion.py` | `move()`: one `SROT_MOVE` and its ACK relay; `manual()`, `demand()` |
 | `fc/srot_moves.py` | the move envelope, the ACK budget, the `SROT_MOVE` parameter builders |
@@ -130,7 +130,7 @@ exception anywhere in a stage still stops the thrusters.
 | `bearing.py` · `nav_filter.py` | pixel → bearing, and the small filters the loops share |
 | `errors.py` | the typed failures every verb raises |
 
-The heartbeat and the heading source live in `mongla_manager` (`_HeartbeatThread`,
+The heartbeat and the heading source live in `arati_manager` (`_HeartbeatThread`,
 `yaw_source.BoardYaw`), next to the link they serve.
 
 Parameter reads and writes establish their reply boundary while owning the transmit
@@ -156,7 +156,7 @@ own compiled allocator over 15 625 demands, to 1e-4.
 ## Testing
 
 ```bash
-python3 -m pytest -q src/mongla_control/test
+python3 -m pytest -q src/arati_control/test
 ```
 
 The style matters more than the count (that lives in [the packages page](The-packages)): the board is faked at the wire, so a test
@@ -165,7 +165,7 @@ earlier version of them passed while the vehicle was broken.
 
 ---
 
-Related: [`mongla_manager`](mongla_manager) (who calls this) ·
+Related: [`arati_manager`](arati_manager) (who calls this) ·
 [Capability Map](Capability-Map) · [The Shift](The-Shift)
 
 ## Every module
@@ -178,21 +178,21 @@ with no summary line shows as *(no summary)* until it gets one.
 |---|---|
 | `actuation_model.py` | What the board actually does with a demand, and how to undo it. |
 | `allocation.py` | What the board will deliver of a demand, computed before it is sent. |
+| `arati.py` | one method per verb. |
 | `bearing.py` | Pixels to bearings. The conversion that gives our vision gains units. |
 | `channel.py` | Exact integer identities at actuator boundaries; never round a channel. |
-| `commands.py` | Single source of truth for every /mongla/move command. |
+| `commands.py` | Single source of truth for every /arati/move command. |
 | `drive_verb.py` | `drive`: one leased compound leg on MANUAL_CONTROL (#614). |
 | `errors.py` | Verb-layer exceptions. |
 | `flow_path.py` | The track the downward camera alone says the hull drove: flow and heading. |
 | `geometric_allocation.py` | Allocate a wrench to thrusters using the hull's real geometry. |
 | `hold_score.py` | How well the hull is holding, scored from the board's CTRL_TRACE against the water bars. |
 | `hydrodynamics.py` | What the hull's SHAPE implies, before anybody weighs anything. |
-| `localization_verbs.py` | Localization verbs for the Mongla facade: `locate` and `go_to`. |
-| `mongla.py` | one method per verb. |
+| `localization_verbs.py` | Localization verbs for the Arati facade: `locate` and `go_to`. |
 | `motion_rates.py` | The vision loops' tick rate and log throttle. |
 | `motion_writers.py` | What the vision loops write to the board, and how they wait. |
 | `nav_filter.py` | Alpha-beta filters for navigation signals. One core, three wrappers. |
-| `vision_verbs.py` | Vision verbs for the Mongla facade -- exactly two, pixel-native. |
+| `vision_verbs.py` | Vision verbs for the Arati facade -- exactly two, pixel-native. |
 | `fc/_srot_base.py` | The few names every part of the SROT driver shares. |
 | `fc/base.py` | The result types every board call returns, and the vehicle snapshot. |
 | `fc/port_guard.py` | One process owns the srot serial port. Everything else is refused, loudly. |
@@ -218,4 +218,4 @@ with no summary line shows as *(no summary)* until it gets one.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/packages/mongla_control/README.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/packages/mongla_control/README.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/packages/arati_control/README.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/packages/arati_control/README.md), where the doc tests check it.*

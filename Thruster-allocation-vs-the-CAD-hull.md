@@ -152,4 +152,4 @@ On the host side, **`allocation.py` `VERTICAL_PRIORITY = ('roll', 'pitch', 'thro
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/review-2026-09-24/research/cad_review.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/review-2026-09-24/research/cad_review.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/review-2026-09-24/research/cad_review.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/review-2026-09-24/research/cad_review.md), where the doc tests check it.*

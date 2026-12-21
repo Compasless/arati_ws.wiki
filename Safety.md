@@ -1,6 +1,6 @@
 # Safety: output-path watchdog, IMU-loss demands, link-age race, armed-command refusals, arm-into-manoeuvre
 
-Five fixes, one commit each, on top of `f1d3ba9`. They come from the 2026-09-24 ecosystem review (tracking issue in fh1m/mongla_ws). Each one closes a path where the board keeps driving thrusters, or starts driving them, when it should not.
+Five fixes, one commit each, on top of `f1d3ba9`. They come from the 2026-09-24 ecosystem review (tracking issue in Compasless/arati_ws). Each one closes a path where the board keeps driving thrusters, or starts driving them, when it should not.
 
 | commit | what | why |
 |---|---|---|
@@ -11,7 +11,7 @@ Five fixes, one commit each, on top of `f1d3ba9`. They come from the 2026-09-24 
 | 5 `arming:` refuse to arm into a manoeuvre mode | `canArm` refuses STUNT, PATTERN, AUTOTUNE, MOTOR_TUNE, MOTOR_DETECT and a pending `autotune_active`, each with its own PreArm reason. `ATUNE=0` now clears a pending trigger while disarmed. | USER_1..5 queue these modes while disarmed, so a yaw spin fired at full rate the moment the vehicle armed. |
 
 ## Behaviour changes to check
-- **MOTOR_TUNE is now "arm, then select"**; the old flow was "select, then arm". The OLED hint says so. mongla_ws `autotune` and `motor_tune` already arm first. **Check Bondor's Setup flow**, which was not checked.
+- **MOTOR_TUNE is now "arm, then select"**; the old flow was "select, then arm". The OLED hint says so. arati_ws `autotune` and `motor_tune` already arm first. **Check Bondor's Setup flow**, which was not checked.
 - While the IMU is lost, a running STUNT, PATTERN or TURN cannot finish. It sits at zero attitude demand until its timeout or a mode change.
 
 ## Verification status: be honest about it
@@ -31,4 +31,4 @@ Related: #6 (the joystick arm path, deliberately untouched), #15, #25.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/review-2026-09-24/srot-control-board/PR_BODY.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/review-2026-09-24/srot-control-board/PR_BODY.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/review-2026-09-24/srot-control-board/PR_BODY.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/review-2026-09-24/srot-control-board/PR_BODY.md), where the doc tests check it.*

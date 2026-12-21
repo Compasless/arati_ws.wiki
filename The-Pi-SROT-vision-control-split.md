@@ -19,7 +19,7 @@
 
 > **Status (corrected 2026-09-03): step 2 of the migration below IS live; the
 > board's half is not.** The firmware spec is
-> [`Mongla_others/srot-control-board/VISION_API.md`](https://github.com/RakibulIslam1/srot-control-board/blob/main/VISION_API.md).
+> [`Arati_others/srot-control-board/VISION_API.md`](https://github.com/RakibulIslam1/srot-control-board/blob/main/VISION_API.md).
 >
 > Two corrections to what this header used to say, both of which had been false
 > for a round:
@@ -79,7 +79,7 @@ It is also what `LANDING_TARGET` already means, so we are using a standard messa
 rather than as a container. And unlike `ESC_STATUS` (291), msgid 149 **is** in every pymavlink
 dialect — verified — so it decodes on both sides.
 
-**FOV is our responsibility.** It will live in `mongla_vision/config/cameras.yaml` per camera;
+**FOV is our responsibility.** It will live in `arati_vision/config/cameras.yaml` per camera;
 the board never needs image dimensions.
 
 ### Why selection stays here
@@ -260,4 +260,4 @@ test is what tells us.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/platform/vision-control-split.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/platform/vision-control-split.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/platform/vision-control-split.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/platform/vision-control-split.md), where the doc tests check it.*

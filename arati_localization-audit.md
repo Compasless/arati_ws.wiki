@@ -1,11 +1,11 @@
-# mongla_localization audit — every file, and how a mission reaches it
+# arati_localization audit — every file, and how a mission reaches it
 
 <!-- wiki-head: generated, not saved -->
 > 14 min read · 9 sections
 
 <details><summary><b>On this page</b></summary>
 
-- [What localization gives Mongla, in one paragraph](#what-localization-gives-mongla-in-one-paragraph)
+- [What localization gives Arati, in one paragraph](#what-localization-gives-arati-in-one-paragraph)
 - [What moved, and why](#what-moved-and-why)
 - [Defects found](#defects-found)
 - [How a mission reaches it](#how-a-mission-reaches-it)
@@ -25,7 +25,7 @@ Batighor's views), every suite on the dev box, and a clean colcon build of the w
 States are the three this repository uses: **RUNS TODAY**, **BUILT, NEVER FLOWN**,
 **BLOCKED**. No part of this package has been in water on any platform.
 
-## What localization gives Mongla, in one paragraph
+## What localization gives Arati, in one paragraph
 
 An answer to "where am I, which way am I facing, and am I moving the way I was told", with
 no DVL and no GPS. A right-invariant EKF predicts on the board's 50 Hz IMU and corrects with
@@ -43,9 +43,9 @@ The package had become the place anything went that every other package could im
 
 | Moved | From | To | Why |
 |---|---|---|---|
-| `spin`, `orphan`, `params_file`, `launch_defaults`, `launch_respawn`, `realtime` | `mongla_localization` | new package `mongla_runtime` | node plumbing; vision, the manager and Batighor depended on the estimator to start a node |
-| `pnp_node`, `pose_fuse_node` | `mongla_localization` | `mongla_vision` | they solve a target's pose in the camera frame from the lock's evidence: vision's output |
-| `pool_lines`, `tile_grating` | `mongla_localization` | `mongla_vision/flow/` | they read a grey image; only `flow_floor` runs them |
+| `spin`, `orphan`, `params_file`, `launch_defaults`, `launch_respawn`, `realtime` | `arati_localization` | new package `arati_runtime` | node plumbing; vision, the manager and Batighor depended on the estimator to start a node |
+| `pnp_node`, `pose_fuse_node` | `arati_localization` | `arati_vision` | they solve a target's pose in the camera frame from the lock's evidence: vision's output |
+| `pool_lines`, `tile_grating` | `arati_localization` | `arati_vision/flow/` | they read a grey image; only `flow_floor` runs them |
 | `snap_to_grid` | `tile_grating` | `heading_anchor` | the one part the filter uses: an angle, not a pixel |
 
 `pose_cluster` stays: `heading_anchor` uses it. Localization no longer imports cv2, and its
@@ -58,7 +58,7 @@ so a new package cannot go without a module map.
 |---|---|---|
 | B-124 | a measurement the filter refused was counted as fused; rejected flow kept "NO VELOCITY AIDING" silent | fixed, guard fails on the old code |
 | B-125 | the fused target pose published 0.0 for every float it never fused; Batighor plotted a zero bearing | fixed, injection-verified |
-| B-126 | `pose()` returned the first odometry it cached for the rest of the run; `motion()` read a dead localiser's last latched verdict forever | fixed: both need `/mongla/odom` whose stamp moved within `ODOM_MAX_AGE_S`, the one bound the lock already used, now beside the timer it is five periods of |
+| B-126 | `pose()` returned the first odometry it cached for the rest of the run; `motion()` read a dead localiser's last latched verdict forever | fixed: both need `/arati/odom` whose stamp moved within `ODOM_MAX_AGE_S`, the one bound the lock already used, now beside the timer it is five periods of |
 | B-127 | a vision placement was written to the course as `measured: true`, so one drifted pose froze itself into the course and no later placement could correct it | fixed: placements are written unmeasured with their sigma; only the tape survey makes a prop measured |
 | B-128 | course and frames files dropped unknown keys (`bearing:` loaded as unset; `downwards_cam:` as not measured) and read a quoted `"false"` as measured | fixed: refused at load, naming the nearest key |
 | — | `survey_course` ignored a failed anchor and flew the route for nothing | fixed: it stops, says why, still surfaces |
@@ -71,13 +71,13 @@ so a new package cannot go without a module map.
 | — | `usable` trusted the observability gate, which reads aided on a cold filter: 20 s of "aided" while the position ran 9 m | fixed: usable also needs a flow or ZUPT fused within `AID_MAX_AGE_S` (2 s) |
 | — | `tile_decimate:=1` turned the grating off silently: it refused a blurred, noisy grid at every angle | fixed: refused at start-up while `tile_m` is set |
 | — | `Grating.second_period_px` (rows-only bins, no consumer) and a two-axis `phase` that held one number | deleted / made one number |
-| B-134 | the manager's uplink tick ran the 10 s vision preflight on `timer_group`, stalling `/mongla/state`, health and the board-link tick | fixed: the uplink builds without the preflight |
+| B-134 | the manager's uplink tick ran the 10 s vision preflight on `timer_group`, stalling `/arati/state`, health and the board-link tick | fixed: the uplink builds without the preflight |
 | B-135 | the accelerometer-bias prior (0.01) was 17 sigma off the measured 0.167 m/s^2; a still hull walked 15.5 cm in 90 s of the real bench recording | fixed: `ACCEL_BIAS_PRIOR` 0.2, 0.94 cm |
 | B-136 | one fix in, the filter was certain and wrong: flow's scale error grows with distance, its sigma did not, and the next correct fix was refused 3 times in 5 against exact truth | fixed: `FLOW_SCALE_SIGMA` floor, 15 of 15 accepted |
 | B-137 | a position fix the gate refused was silent; `fix_from_prop` had already said it worked | fixed: counted and warned |
 | B-138 | a zero quaternion was fused as a level hull at the board's 0.5 deg sigma | fixed: no attitude, sample skipped |
 | B-139 | the ZUPT's accelerometer veto read the magnitude, which a sideways push barely moves: a hull shoved along with the gyro quiet read as still | fixed: per-axis spread of the body's own acceleration; A/B on the real bench recording, no cost at rest |
-| — | flow's scale error stated twice, 0.036 in mongla_vision and a hand-rounded 0.035 here | one value, `test_one_scale_error.py`; the truth study re-run at 0.036, same verdicts |
+| — | flow's scale error stated twice, 0.036 in arati_vision and a hand-rounded 0.035 here | one value, `test_one_scale_error.py`; the truth study re-run at 0.036, same verdicts |
 | — | `_wrap180` in four modules, `resection._wrap360` never called, an `except` after the reject inflation that cannot run | one `_wrap180` in `heading_anchor.py`; the dead ones deleted |
 
 ## How a mission reaches it
@@ -86,7 +86,7 @@ Localization is used the way vision is: a state anyone can read, verbs that act 
 mission that checks it. Before 2026-11-20 only `survey_course` called it and nothing could
 ask whether it was working; that is what this section replaced.
 
-**The state.** `/mongla/localization/state` (`LocalizationState`), 10 Hz, published whether
+**The state.** `/arati/localization/state` (`LocalizationState`), 10 Hz, published whether
 or not anything feeds the filter. `usable` is the one answer and `reason` says why not, in
 the order an operator fixes them: no IMU, IMU silent, heading not anchored, position
 unaided. It also carries the pool position, depth, heading, the worse-axis horizontal sigma
@@ -96,10 +96,10 @@ aiding and motion.
 
 | Interface | What it does | State |
 |---|---|---|
-| `mongla locate` (CLI) · `locate` verb | the state on one line; `success` = usable; works disarmed | BUILT, NEVER FLOWN |
-| `mongla go_to --x_m X --y_m Y` · `go_to` verb | surge and sway to a pool point in STABILIZE; the board holds depth and heading. Refused before any thrust unless usable and sigma within `tolerance_m`; stops when the estimate goes bad or motion reads blocked | BUILT, NEVER FLOWN |
-| `mongla.localization()` | the state, from the topic; None once the localiser stops | BUILT, NEVER FLOWN |
-| `mongla.go_to(x, y)` · `mongla.go_to_prop(prop, standoff=)` | the verb; to a course prop's position, short of it | BUILT, NEVER FLOWN |
+| `arati locate` (CLI) · `locate` verb | the state on one line; `success` = usable; works disarmed | BUILT, NEVER FLOWN |
+| `arati go_to --x_m X --y_m Y` · `go_to` verb | surge and sway to a pool point in STABILIZE; the board holds depth and heading. Refused before any thrust unless usable and sigma within `tolerance_m`; stops when the estimate goes bad or motion reads blocked | BUILT, NEVER FLOWN |
+| `arati.localization()` | the state, from the topic; None once the localiser stops | BUILT, NEVER FLOWN |
+| `arati.go_to(x, y)` · `arati.go_to_prop(prop, standoff=)` | the verb; to a course prop's position, short of it | BUILT, NEVER FLOWN |
 | `use_course` · `anchor_on` · `fix_from_prop` · `fix_position` · `place_prop` | priors, heading, position fixes, placement | BUILT, NEVER FLOWN |
 | `pose()` · `motion()` | the bare tuple and the motion verdict | BUILT, NEVER FLOWN |
 | mission `localization_check` | the six-stage check below | BUILT, NEVER FLOWN |
@@ -126,8 +126,8 @@ fused without its lever arm and the frames health line says DEGRADED), and recor
 ## Every line, executed
 
 Read is not run. On 2026-11-20 the package's suite was measured with line coverage
-(`coverage run --source=mongla_localization -m pytest src/mongla_localization/test
-src/mongla_planner/test`): 91 % of 1603 statements. Every unexecuted line was then read
+(`coverage run --source=arati_localization -m pytest src/arati_localization/test
+src/arati_planner/test`): 91 % of 1603 statements. Every unexecuted line was then read
 again and given a test or deleted; three were defects (B-138, B-139, and the zero-sigma
 update that would have raised `LinAlgError` and killed the node, now refused).
 `test_the_unrun_branches.py` holds them, each injection-verified, and
@@ -149,7 +149,7 @@ Now **99 % of 1582**. What does not run under pytest, and where it does run:
 `frames.yaml`, the three course files, `courses/__init__.py`, `__init__.py`, `package.xml`
 (every declared dependency is imported), `setup.py`, `setup.cfg` and the package README.
 `inekf.py` was read a second time for the fix path, which found B-136. The two image readers
-moved to `mongla_vision/flow/` were read with B-133 (`tile_grating`, `pool_lines`).
+moved to `arati_vision/flow/` were read with B-133 (`tile_grating`, `pool_lines`).
 
 ## Is this the right design? Research, 2026-11-20
 
@@ -212,9 +212,9 @@ None of them can be settled at a desk; each needs the board moving, or the pool.
 | What | Issue | Bead | Decided by |
 |---|---|---|---|
 | flow scale in water | — | 5ag.1 | a taped floor target; pass at 2 % mean, 3 % worst |
-| a floor that slopes scales flow wrongly | [#35](https://github.com/fh1m/mongla_ws/issues/35), altimeter option [#50](https://github.com/fh1m/mongla_ws/issues/50) | es5.7 | the venue's floor surveyed into the course file, or a Ping2 fitted |
-| the board's attitude counted as independent of the gyro it came from | [#36](https://github.com/fh1m/mongla_ws/issues/36) | 5ag.5 | the board moving against an independent heading truth, scored by NEES. A still bench cannot size it: 10 min still, yaw Allan deviation at most 0.002 deg. The recovery half is fixed: the anchor is a yaw offset, not a gated update |
-| props as continuous landmark states | [#39](https://github.com/fh1m/mongla_ws/issues/39) | 5ag.6 | PnP yaw sigma on a prop at 2-4 m in the pool; built only if one-shot anchoring leaves more than 2 deg after a 10 m leg |
+| a floor that slopes scales flow wrongly | [#35](https://github.com/Compasless/arati_ws/issues/35), altimeter option [#50](https://github.com/Compasless/arati_ws/issues/50) | es5.7 | the venue's floor surveyed into the course file, or a Ping2 fitted |
+| the board's attitude counted as independent of the gyro it came from | [#36](https://github.com/Compasless/arati_ws/issues/36) | 5ag.5 | the board moving against an independent heading truth, scored by NEES. A still bench cannot size it: 10 min still, yaw Allan deviation at most 0.002 deg. The recovery half is fixed: the anchor is a yaw offset, not a gated update |
+| props as continuous landmark states | [#39](https://github.com/Compasless/arati_ws/issues/39) | 5ag.6 | PnP yaw sigma on a prop at 2-4 m in the pool; built only if one-shot anchoring leaves more than 2 deg after a 10 m leg |
 | `localization_check`, all six stages | — | 5ag.2 | the first pool session |
 | `go_to`'s speed ramp | — | 5ag.3 | the same session |
 | camera-to-IMU lag, de-rotation gains | — | 5ag.4 | **rig half done 2026-11-22**: on the Kutum rig, de-rotation fitted to 98.5 % of a taped slide (measured-bars 107) and td = -13.4 ms in the flight mode (measured-bars 108). Still open: the camera as mounted in the hull, and both numbers in water |
@@ -222,4 +222,4 @@ None of them can be settled at a desk; each needs the board moving, or the pool.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/packages/mongla_localization/audit.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/packages/mongla_localization/audit.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/packages/arati_localization/audit.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/packages/arati_localization/audit.md), where the doc tests check it.*

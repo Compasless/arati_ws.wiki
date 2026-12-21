@@ -1,4 +1,4 @@
-# Against the world — how Mongla compares to the best work there is
+# Against the world — how Arati compares to the best work there is
 
 <!-- wiki-head: generated, not saved -->
 > 3 min read · 5 sections
@@ -29,7 +29,7 @@ subsystem:
 | [`localization.md`](Localization-against-the-world) | the estimator, its sources, and what happens when it is lost |
 | [`planning.md`](Planning-the-DSL-and-the-mission-executive-against) | the DSL, the executive, and what "robust mission" means elsewhere |
 | [`SOTA-GAPS.md`](The-gap-ledger) | **the ledger** — every gap and every candidate move, ranked |
-| [`sources/`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/sota/sources/) | the raw research dossiers the sweeps produced, kept verbatim — every link that was actually fetched, every table, and every "claim I could not verify" |
+| [`sources/`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/sota/sources/) | the raw research dossiers the sweeps produced, kept verbatim — every link that was actually fetched, every table, and every "claim I could not verify" |
 
 ## The bar
 
@@ -53,7 +53,7 @@ and then with the software alternative it beat, stated.
 3. **Truth, not agreement.** Comparing a new method against the incumbent measures agreement and
    cannot rank them. Construct the case where truth is known.
 4. **Our constraints are part of the comparison.** A method needing a GPU, a DVL or 200 W is not
-   "better" for Mongla — it is a different vehicle.
+   "better" for Arati — it is a different vehicle.
 5. **Retractions stay.** Anything rejected here is recorded with the reason so it is never
    re-researched. Same rule as [`ROADMAP.md`](ROADMAP) §6.
 6. **Ask whether it can not exist** before ranking it. A wide interface means the abstraction is
@@ -94,4 +94,4 @@ behind it) · [`scouting/`](RoboSub-Team-Intelligence) (what specific competitor
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/sota/README.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/sota/README.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/sota/README.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/sota/README.md), where the doc tests check it.*

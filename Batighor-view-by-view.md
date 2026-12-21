@@ -7,7 +7,7 @@
 
 - [How to run it](#how-to-run-it)
 - [Two screens: Pilot above, Vitals below](#two-screens-pilot-above-vitals-below)
-- [The cockpit (`mongla_layout`)](#the-cockpit-monglalayout)
+- [The cockpit (`arati_layout`)](#the-cockpit-aratilayout)
 - [The plan beside the pool (`mission`)](#the-plan-beside-the-pool-mission)
 - [Vision (`vision`)](#vision-vision)
 - [Flow (`flow`)](#flow-flow)
@@ -42,7 +42,7 @@ decide about it is in [First pool day](First-pool-day).
 kutum/deploy.sh fh1m@kutum.local
 
 # 2. on Kutum, in a shell opened after that deploy: the stack with Batighor
-ros2 launch mongla_manager bringup.launch.py vision:=true batighor:=true
+ros2 launch arati_manager bringup.launch.py vision:=true batighor:=true
 
 # 3. on the operator's laptop, either
 #    a browser at http://kutum.local:8000/          (nothing to install)
@@ -75,7 +75,7 @@ app opens two windows by itself (`tools/pool/batighor_desktop.py`, `--one-screen
 Above, the **pilot** console: the tab bar is the index to every view, and its first tab,
 Pilot, gives the pictures the screen: both cameras side by side across the top, each with
 a one-line caption under it (state, rate, lateness, model), and under them what holds the
-target, the one 3D view (the pool from the course file with Mongla and its recent track in
+target, the one 3D view (the pool from the course file with Arati and its recent track in
 it, the pool drawn by its start until the filter is anchored) and the mission. Below,
 **Vitals**: the three keys, and the vehicle drawn to be read from the corner of an eye,
 depth, heading, thrust, ESCs, arming, mode, packs, position, attitude as a horizon, the
@@ -85,9 +85,9 @@ pilot console has no Cockpit tab, and its strip (Watch) keeps only the mission, 
 lock and the two links, each link as four bars that fall as its drops or its lag grow, the
 last bar breathing.
 
-## The cockpit (`mongla_layout`)
+## The cockpit (`arati_layout`)
 
-![The cockpit: the forward camera on the gate with its box and a track, the downward camera on the bins with the flow node's tracked points, the Control Center with STOP, SURFACE and DISARM, the Vehicle gauges, the hull in 3D, and the Vision panel with each camera's lock ladder and perception stages.](https://github.com/fh1m/mongla_ws/blob/main/docs/imgs/batighor/mongla_layout.webp?raw=true)
+![The cockpit: the forward camera on the gate with its box and a track, the downward camera on the bins with the flow node's tracked points, the Control Center with STOP, SURFACE and DISARM, the Vehicle gauges, the hull in 3D, and the Vision panel with each camera's lock ladder and perception stages.](https://github.com/Compasless/arati_ws/blob/main/docs/imgs/batighor/arati_layout.webp?raw=true)
 
 The console's first tab (`/` opens the console, `batighor`: the status strip over a tab per
 view), in three columns read left to right: the two cameras,
@@ -106,7 +106,7 @@ vehicle's numbers and attitude over the Vision panel and the lock authority it h
   **Detectors** panel, on the Vision and Downward views: together they needed
   1042 px and showed a third of it.
 - **Vehicle**: armed and mode, a compass, a depth gauge, the numbers, the mission
-  running (by its beat on `/mongla/mission_alive`) and who holds the helm, centred in its
+  running (by its beat on `/arati/mission_alive`) and who holds the helm, centred in its
   panel; under them the board's own lines from `/diagnostics` (link, leak, kill line,
   barometer, heading reference, safety latch), one word each (ok, warn, fail, stale) with
   the full sentence on hover.
@@ -123,16 +123,16 @@ vehicle's numbers and attitude over the Vision panel and the lock authority it h
 
 ## The plan beside the pool (`mission`)
 
-![The mission view during a bench run of demo_square: the pool map from the course file with its props and Mongla, the mission's text with line 37, the move_forward that is running, marked, and the Mission panel with the verb, its fields and the verbs before it.](https://github.com/fh1m/mongla_ws/blob/main/docs/imgs/batighor/mission.webp?raw=true)
+![The mission view during a bench run of demo_square: the pool map from the course file with its props and Arati, the mission's text with line 37, the move_forward that is running, marked, and the Mission panel with the verb, its fields and the verbs before it.](https://github.com/Compasless/arati_ws/blob/main/docs/imgs/batighor/mission.webp?raw=true)
 
 Read left to right: where, what the plan says, what the vehicle is doing about it.
 
 - **Map**: the pool from the course file, its floor soundings and props (measured
-  solid, nominal dashed amber, unplaced named below), and Mongla: solid once anchored
+  solid, nominal dashed amber, unplaced named below), and Arati: solid once anchored
   in the pool, a hollow hull "by its start" before.
 - **Mission text**: the running mission's file as its runner published it
-  (`/mongla/mission/source`), numbered, and the line that sent the verb running now
-  marked and scrolled to (`/mongla/mission/line`). A run that stopped stays on the
+  (`/arati/mission/source`), numbered, and the line that sent the verb running now
+  marked and scrolled to (`/arati/mission/line`). A run that stopped stays on the
   line it stopped at, marked "ended", for as long as the panel is open. A helper the
   mission calls in another file reads as the mission's line that called it.
 - **Mission**: the task and its clock, the verb with what it was asked, and every
@@ -145,7 +145,7 @@ later. An old message keeps its age.
 
 ## Vision (`vision`)
 
-![The vision view: both cameras with their boxes, the Vision panel with both cameras side by side, the lock ladder's history, and plots of authority, target range, bearing and yaw, the anchor and the alignment error.](https://github.com/fh1m/mongla_ws/blob/main/docs/imgs/batighor/vision.webp?raw=true)
+![The vision view: both cameras with their boxes, the Vision panel with both cameras side by side, the lock ladder's history, and plots of authority, target range, bearing and yaw, the anchor and the alignment error.](https://github.com/Compasless/arati_ws/blob/main/docs/imgs/batighor/vision.webp?raw=true)
 
 Detection and tracking in depth. The two pictures are drawn synchronised: each frame
 waits for its own annotations, so a box never sits on the wrong frame. While a
@@ -161,7 +161,7 @@ the frame, drawn together and never merged: where they disagree is the evidence.
 
 ## Flow (`flow`)
 
-![The flow view: the downward camera on the bin with more than a hundred tracked points, each a segment from where it was to where it is, beside plots of flow and filter velocity, distance travelled, the velocity calibration state, flow quality and heights, and the track count.](https://github.com/fh1m/mongla_ws/blob/main/docs/imgs/batighor/flow.webp?raw=true)
+![The flow view: the downward camera on the bin with more than a hundred tracked points, each a segment from where it was to where it is, beside plots of flow and filter velocity, distance travelled, the velocity calibration state, flow quality and heights, and the track count.](https://github.com/Compasless/arati_ws/blob/main/docs/imgs/batighor/flow.webp?raw=true)
 
 The downward camera as a speed sensor. Each tracked point is a segment from where it
 was on the anchor frame to where it is now; the plots are the flow's velocity beside
@@ -172,7 +172,7 @@ as rotation: a turn that leaks into the speed shows there first.
 
 ## Localization (`localization`)
 
-![The localization view: the hull in 3D, the Navigation plan view, the filter's aiding state, and plots of position, velocity, heading and height.](https://github.com/fh1m/mongla_ws/blob/main/docs/imgs/batighor/localization.webp?raw=true)
+![The localization view: the hull in 3D, the Navigation plan view, the filter's aiding state, and plots of position, velocity, heading and height.](https://github.com/Compasless/arati_ws/blob/main/docs/imgs/batighor/localization.webp?raw=true)
 
 Where the filter puts the vehicle, in 3D and as a north-up plan, and why: which
 sources aid it (`aided (flow uncalibrated)` here), its position, its velocity beside
@@ -188,16 +188,16 @@ picture points, and neither is measured yet (`frames.yaml`).
 
 ## Thrust (`thrust`)
 
-![The thrust view: the Thrust panel with the surge and sway demand as centred bars and a note that the board has not announced its ESCs, beside plots of the thruster pack, the demand and the body rates.](https://github.com/fh1m/mongla_ws/blob/main/docs/imgs/batighor/thrust.webp?raw=true)
+![The thrust view: the Thrust panel with the surge and sway demand as centred bars and a note that the board has not announced its ESCs, beside plots of the thruster pack, the demand and the body rates.](https://github.com/Compasless/arati_ws/blob/main/docs/imgs/batighor/thrust.webp?raw=true)
 
-The cost is the thruster pack (PM2, `/mongla/thruster_pack`, a `sensor_msgs/BatteryState`), not the
+The cost is the thruster pack (PM2, `/arati/thruster_pack`, a `sensor_msgs/BatteryState`), not the
 electronics rail the Health view plots beside it. The demand sent to the board, centred bars from -1 to 1, and one bar per ESC the
 board reports. The bench board announces no ESCs, so the panel says so instead of
 drawing zeros.
 
 ## Board health and link (`board_health`, `board_link`)
 
-![The board health view: depth and battery each on its own plot, the gyro, the manager's health board worst first, and Kutum's own rows: clock, disk, the Hailo chip, power and temperature.](https://github.com/fh1m/mongla_ws/blob/main/docs/imgs/batighor/board_health.webp?raw=true)
+![The board health view: depth and battery each on its own plot, the gyro, the manager's health board worst first, and Kutum's own rows: clock, disk, the Hailo chip, power and temperature.](https://github.com/Compasless/arati_ws/blob/main/docs/imgs/batighor/board_health.webp?raw=true)
 
 Every subsystem graded by the manager, worst first, each with its level in words (ok, warn,
 fail, unknown) and its evidence; Kutum's
@@ -207,17 +207,17 @@ second board, so the kill switch is unseen, and the panel says that.
 
 The link view's drops plot carries both directions: the board's receive side
 (`SYS_STATUS` drop rate and errors) and ours (`host lost %`, frames the board
-sent that never parsed here, and `host bad/s`). A gap in `/mongla/imu` with no
+sent that never parsed here, and `host bad/s`). A gap in `/arati/imu` with no
 host loss is the board not sending; with it, the line or this end lost them.
 
-![The board link view: bytes per second against the line's capacity, drops and errors, the share of the line in use, and tables of frames per second by message and the board's named channels.](https://github.com/fh1m/mongla_ws/blob/main/docs/imgs/batighor/board_link.webp?raw=true)
+![The board link view: bytes per second against the line's capacity, drops and errors, the share of the line in use, and tables of frames per second by message and the board's named channels.](https://github.com/Compasless/arati_ws/blob/main/docs/imgs/batighor/board_link.webp?raw=true)
 
 The one USB-C line: its use against capacity, the board's drops and errors, the
 frames per second of each message and the board's named channels with their age.
 
 ## The small views
 
-![The weak-link view: the two cameras' small previews with their boxes, the Vehicle panel and the Control Center.](https://github.com/fh1m/mongla_ws/blob/main/docs/imgs/batighor/weak_link.webp?raw=true)
+![The weak-link view: the two cameras' small previews with their boxes, the Vehicle panel and the Control Center.](https://github.com/Compasless/arati_ws/blob/main/docs/imgs/batighor/weak_link.webp?raw=true)
 
 `weak_link` is the one to open over a poor connection: the cameras' small previews,
 the Vehicle panel and the Control Center, and nothing heavy. Any view also slows its own
@@ -226,7 +226,7 @@ screen's lag behind the vehicle, measured from the state's own stamp, and the he
 the cameras' viewer stream while any screen lags. Detection is never slowed; the package
 page has the rule.
 
-![The downward view: the downward camera at full height with its boxes and lock, and beside it the Vision panel, the downward lock ladder, the alignment error, the heights and the anchor.](https://github.com/fh1m/mongla_ws/blob/main/docs/imgs/batighor/downward.webp?raw=true)
+![The downward view: the downward camera at full height with its boxes and lock, and beside it the Vision panel, the downward lock ladder, the alignment error, the heights and the anchor.](https://github.com/Compasless/arati_ws/blob/main/docs/imgs/batighor/downward.webp?raw=true)
 
 `downward` is everything under the hull, for the bins, the floor markers and any
 target below: the downward camera across the top at its 16:9 shape, synchronised with its boxes, the alignment error under it, and
@@ -234,7 +234,7 @@ beside it the Vision panel, the downward camera's ladder and which camera is liv
 vision verb's pixel error, the floor height against depth, the target's range and its
 bearing from both solvers, and the anchor's rotation and scale.
 
-![The calibrate view: two empty camera panels for the raw and undistorted calibration pictures, and the Calibrate panel saying no calibration is running, with the command that starts one.](https://github.com/fh1m/mongla_ws/blob/main/docs/imgs/batighor/calibrate.webp?raw=true)
+![The calibrate view: two empty camera panels for the raw and undistorted calibration pictures, and the Calibrate panel saying no calibration is running, with the command that starts one.](https://github.com/Compasless/arati_ws/blob/main/docs/imgs/batighor/calibrate.webp?raw=true)
 
 `calibrate` runs a camera calibration from the browser. With none running it says so
 and gives the command that starts one.
@@ -245,7 +245,7 @@ and gives the command that starts one.
 drawn stage by stage across the whole width (each box its rate and age; a silent stage
 red unless it has a reason, such as a detector paused until a mission asks; what the
 board does not send dashed, with its ask), and under it the source's topics with their
-rates beside the raw message on any topic, `/mongla/state` first. Lichtblick's topic
+rates beside the raw message on any topic, `/arati/state` first. Lichtblick's topic
 graph was here and put about 90 nodes and topics in one unreadable band.
 
 `log` is the whole record at full height: every node's `/rosout` at info and above, in
@@ -257,7 +257,7 @@ whose log keeps only the helm and the warnings.
 The missions and the deck as Kutum holds them, read only, beside the mission running now
 line by line: what a run will execute and start with, without a shell on the vehicle. The
 missions shelf is the directory the mission runner loads from (its own rule, asked of it),
-the deck is `~/mongla/deck`. Only text files are listed, newest first, nothing whose path
+the deck is `~/arati/deck`. Only text files are listed, newest first, nothing whose path
 has a name starting with `.`, nothing over 256 KB, and a path that resolves outside its
 shelf is refused with that reason (`shelves.py`). Nothing is ever written. Batighor has no
 login, so whatever a shelf holds is visible to the network Kutum is on.
@@ -273,10 +273,10 @@ login, so whatever a shelf holds is visible to the network Kutum is on.
 - **The bench board, not the hull.** Depth, heading, battery and rates are the fake
   board's; the ESC panel is empty because it announces none.
 
-Code: [`mongla_batighor`](mongla_batighor). Running it on a
+Code: [`arati_batighor`](arati_batighor). Running it on a
 pool day: [Operator tooling](Operator-tooling).
 
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/platform/batighor-views.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/platform/batighor-views.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/platform/batighor-views.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/platform/batighor-views.md), where the doc tests check it.*

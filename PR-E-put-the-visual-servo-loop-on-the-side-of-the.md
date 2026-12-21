@@ -35,7 +35,7 @@ separate bugs of one shape**, none of which raised anything:
 
 Every one is the same failure: **a constant expressed in TICKS or FRAMES stops
 being the physical quantity it was tuned as, the moment the rate underneath it
-moves.** All three are fixed on our side (`mongla_ws` @ `srot`), and all three
+moves.** All three are fixed on our side (`arati_ws` @ `srot`), and all three
 were reachable only because the servo loop runs on a companion whose rate is
 whatever the perception stack happens to do that day — 3-4 Hz on a `.pt`,
 20-30 Hz on the Jetson's TensorRT, **55-98 Hz** on the Hailo path, and
@@ -131,4 +131,4 @@ accidents**, and the pattern is a consequence of where the loop lives.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-e-vision-offload.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/pr-e-vision-offload.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-e-vision-offload.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/pr-e-vision-offload.md), where the doc tests check it.*

@@ -95,4 +95,4 @@ and we will land ours first so a firmware merge cannot break a running mission.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-s-a-timed-out-move-reports-accepted.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/pr-s-a-timed-out-move-reports-accepted.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-s-a-timed-out-move-reports-accepted.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/pr-s-a-timed-out-move-reports-accepted.md), where the doc tests check it.*

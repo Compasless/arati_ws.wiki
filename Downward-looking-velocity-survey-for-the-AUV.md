@@ -344,4 +344,4 @@
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/sota/downward-velocity-survey-2026-12-20.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/sota/downward-velocity-survey-2026-12-20.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/sota/downward-velocity-survey-2026-12-20.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/sota/downward-velocity-survey-2026-12-20.md), where the doc tests check it.*

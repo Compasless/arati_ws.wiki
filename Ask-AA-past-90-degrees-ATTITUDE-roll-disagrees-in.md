@@ -18,7 +18,7 @@
 
 ## What we measured
 
-The board on the bench, on USB, read through `/mongla/imu` (the manager builds its
+The board on the bench, on USB, read through `/arati/imu` (the manager builds its
 orientation from `ATTITUDE` without changing the angles; the round trip is exact).
 Accelerometer in body FRD, so at rest `f = (g sin p, -g sin r cos p, -g cos r cos p)`.
 
@@ -70,4 +70,4 @@ a full roll, and every loop that reads roll is wrong for that half of the turn.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-aa-roll-past-ninety.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/pr-aa-roll-past-ninety.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-aa-roll-past-ninety.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/pr-aa-roll-past-ninety.md), where the doc tests check it.*

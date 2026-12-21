@@ -1,4 +1,4 @@
-# mongla_vision — eyes, and everything that keeps them honest
+# arati_vision — eyes, and everything that keeps them honest
 
 <!-- wiki-head: generated, not saved -->
 > 15 min read · 6 sections
@@ -16,7 +16,7 @@
 
 <!-- /wiki-head -->
 
-**[`src/mongla_vision`](https://github.com/fh1m/mongla_ws/blob/main/src/mongla_vision)**
+**[`src/arati_vision`](https://github.com/Compasless/arati_ws/blob/main/src/arati_vision)**
 
 The largest package, because seeing underwater is the hard part. Water bends light, absorbs
 red first, moves particles through the frame and throws caustics across the floor. A detector
@@ -60,8 +60,8 @@ timestamp clock/event, and a fresh epoch identifier for each source open in
 shared SROT trigger number. The driver-reported SOE/EOF flag is not physical
 exposure verification.
 
-`/mongla/vision/<role>/capture_metadata` exposes this evidence as
-`std_msgs/String` JSON (`mongla.capture.v1`) only while a reader subscribes.
+`/arati/vision/<role>/capture_metadata` exposes this evidence as
+`std_msgs/String` JSON (`arati.capture.v1`) only while a reader subscribes.
 Its `stamp_ros_ns` and `frame_id` match the image header, including frames
 sent directly to a composed sink between topic publish slots. The payload
 includes the opened path and driver-reported mode, not a verified installed
@@ -70,8 +70,8 @@ driver clock/event/sequence. `trigger_sequence` remains null and
 `physical_exposure_verified` false. Record it with the image and calibration:
 
 ```bash
-ros2 bag record /mongla/vision/forward/image_raw \
-  /mongla/vision/forward/camera_info /mongla/vision/forward/capture_metadata
+ros2 bag record /arati/vision/forward/image_raw \
+  /arati/vision/forward/camera_info /arati/vision/forward/capture_metadata
 ```
 
 This best-effort diagnostic may drop records under load and observes consumed
@@ -90,10 +90,10 @@ the mode request proves its sustained delivered rate. GREY/Bayer formats are
 not decoded by the current mailbox.
 
 ```bash
-ros2 launch mongla_vision capture_three.launch.py \
-  left_device:=/dev/mongla_cam_forward_left \
-  right_device:=/dev/mongla_cam_forward_right \
-  down_device:=/dev/mongla_cam_downward \
+ros2 launch arati_vision capture_three.launch.py \
+  left_device:=/dev/arati_cam_forward_left \
+  right_device:=/dev/arati_cam_forward_right \
+  down_device:=/dev/arati_cam_downward \
   front_mode:="$FRONT_MODE" down_mode:="$DOWN_MODE"
 ```
 
@@ -173,7 +173,7 @@ flow keeps the existing survey-range fallback and its uncertainty.
 | `detector_node` | `detections`, `candidates`, `contours`, `image_debug` | inference, plus the always-on operator alignment line |
 | `tracker_node` | `tracks` | stable ids, and a predicted box across a short gap |
 | `lock_node` | `lock`, `correspondences`, `anchor_decomposition` | the continuity ladder and the feature anchor. `anchor_decomposition` is a second range estimate, fitted frame-to-reference rather than frame-to-frame; published for a consumer to fuse, acted on by nothing yet |
-| `flow_node` | `velocity`, `floor_height`, `floor_grid_deg`, `lane_heading_deg`, `distance_traveled`, `distance_debug`, `flow_calibration`, `flow_tracks`, `/mongla/flow/height_source` | everything the downward camera can tell us. `distance_debug` is `[distance m, height m, tracks, active]` for the display and Batighor's flow plots. `/mongla/flow/height_source` (latched) says where the height comes from: `tiles`, `survey`, `survey, no position`, `pool_depth` or `none`, and a mission refuses to start on `none` ([the course file](The-course-file)). `flow_tracks` is the point pairs each accepted interval measured, and `floor_read` (`FloorRead`, `flow/floor_read.py`) where on the picture the tile grating and the lane line were read: both only while someone watches, and Batighor draws them over the downward picture (every grout line, the lane centreline) beside velocity, distance and quality. A measured slide is `tools/bench/flow_launch_check.py` |
+| `flow_node` | `velocity`, `floor_height`, `floor_grid_deg`, `lane_heading_deg`, `distance_traveled`, `distance_debug`, `flow_calibration`, `flow_tracks`, `/arati/flow/height_source` | everything the downward camera can tell us. `distance_debug` is `[distance m, height m, tracks, active]` for the display and Batighor's flow plots. `/arati/flow/height_source` (latched) says where the height comes from: `tiles`, `survey`, `survey, no position`, `pool_depth` or `none`, and a mission refuses to start on `none` ([the course file](The-course-file)). `flow_tracks` is the point pairs each accepted interval measured, and `floor_read` (`FloorRead`, `flow/floor_read.py`) where on the picture the tile grating and the lane line were read: both only while someone watches, and Batighor draws them over the downward picture (every grout line, the lane centreline) beside velocity, distance and quality. A measured slide is `tools/bench/flow_launch_check.py` |
 
 `lock_node` is one class in seven files. `lock_node.py` holds the per-frame loop (detection
 in, rung chosen, anchor run) and the list of files. The other six are mixins of the same class,
@@ -223,9 +223,9 @@ and direct feed), `detector_publish.py` (topics and operator log lines) and
 ## Tools
 
 ```bash
-ros2 run mongla_vision vision_check          # grade the whole mission graph; exits 1 on a FAIL
-ros2 launch mongla_batighor calibrate.launch.py device_path:=<camera>   # measure it, air or water
-ros2 run mongla_vision vision_thrust_check   # detection → thrust, disarmed and safe
+ros2 run arati_vision vision_check          # grade the whole mission graph; exits 1 on a FAIL
+ros2 launch arati_batighor calibrate.launch.py device_path:=<camera>   # measure it, air or water
+ros2 run arati_vision vision_thrust_check   # detection → thrust, disarmed and safe
 ```
 
 ## What is deliberately *not* here
@@ -235,12 +235,12 @@ configurations across four props and three venues and was never positive — on 
 destroyed 95 % of detections. The preprocessor is deleted, and
 `tools/studies/recall_matrix.py --clahe` re-runs the measurement. The instinct is strong;
 the data says no. What else was removed, and whether any of it was helping, is in the
-[audit](mongla_vision-audit).
+[audit](arati_vision-audit).
 
 ## Testing
 
 ```bash
-python3 -m pytest -q src/mongla_vision/test
+python3 -m pytest -q src/arati_vision/test
 ```
 
 The tests include ones that run on real recorded footage rather than synthetic images, and
@@ -249,8 +249,8 @@ value.
 
 ---
 
-Related: [the audit, every file](mongla_vision-audit) ·
-[`mongla_localization`](mongla_localization) (what consumes the
+Related: [the audit, every file](arati_vision-audit) ·
+[`arati_localization`](arati_localization) (what consumes the
 velocity) · [Capability Map](Capability-Map) ·
 [`measured-bars.md`](Measured-bars)
 
@@ -374,4 +374,4 @@ with no summary line shows as *(no summary)* until it gets one.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/packages/mongla_vision/README.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/packages/mongla_vision/README.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/packages/arati_vision/README.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/packages/arati_vision/README.md), where the doc tests check it.*

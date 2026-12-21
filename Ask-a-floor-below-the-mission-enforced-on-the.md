@@ -17,7 +17,7 @@
 
 <!-- /wiki-head -->
 
-From: `mongla_ws` (companion, MAVLink compid 191)
+From: `arati_ws` (companion, MAVLink compid 191)
 Date: 2026-11-10
 Status: opened 2026-11-10 as [issue #77](https://github.com/RakibulIslam1/srot-control-board/issues/77).
 Part 1 (`FS_DEPTH_MAX`) landed in [srot #197](https://github.com/Compasless/srot-control-board/pull/197)
@@ -128,4 +128,4 @@ copy of the floor, compared against the board's at connect.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-y-a-floor-below-the-mission.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/pr-y-a-floor-below-the-mission.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-y-a-floor-below-the-mission.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/pr-y-a-floor-below-the-mission.md), where the doc tests check it.*

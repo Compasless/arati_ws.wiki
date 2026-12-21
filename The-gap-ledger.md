@@ -118,7 +118,7 @@ wrong and this row is withdrawn.
 
 **The gap.** No divergence detector, no covariance bound, no reset, no relocalization. The one
 signal is a 5 Hz **log line** written after a measured **635 m of drift in 95 s while publishing a
-healthy-looking pose** (`localization_node.py:569-601`). `mongla.pose()` can only see the frame
+healthy-looking pose** (`localization_node.py:569-601`). `arati.pose()` can only see the frame
 id, never the no-aiding condition.
 
 **The move.** Put the verdict on the wire: aiding state, NIS health, and a covariance bound, so a
@@ -339,7 +339,7 @@ AGX, 3.9 % relative position error through a full visual blackout**, 0.39 m RMSE
 88 trajectories, flown on a real BlueROV. Our own flow's drift floor is **3.4 %** — the same
 accuracy class, **with the camera off**.
 
-**The move.** Train the same shape on our data. We already have the input side (`/mongla/demand`,
+**The move.** Train the same shape on our data. We already have the input side (`/arati/demand`,
 IMU, battery) and a partial version of the idea in `command_velocity.py`'s RLS fit.
 
 **The falsifier.** It needs ~4 h of labelled velocity truth, which we do not have. If flow-derived
@@ -392,4 +392,4 @@ descriptors — stands and is not re-opened.)*
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/sota/SOTA-GAPS.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/sota/SOTA-GAPS.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/sota/SOTA-GAPS.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/sota/SOTA-GAPS.md), where the doc tests check it.*

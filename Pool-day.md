@@ -21,7 +21,7 @@ The order of operations for an in-water session, and the reasons behind it. Noth
 ritual: every step exists because skipping it cost a run.
 
 **The commands, first to last, with examples, are in the README:
-[Pool day: first command to last](https://github.com/fh1m/mongla_ws/blob/main/README.md#pool-day-first-command-to-last).** This page is
+[Pool day: first command to last](https://github.com/Compasless/arati_ws/blob/main/README.md#pool-day-first-command-to-last).** This page is
 the reasons, and the long form with the cameras.
 
 ---
@@ -30,7 +30,7 @@ the reasons, and the long form with the cameras.
 
 ```bash
 source tools/pool/pool_session.sh <label>     # SOURCE it in every terminal — one folder per run
-ros2 run mongla_manager bringup_check
+ros2 run arati_manager bringup_check
 ```
 
 `bringup_check` grades each subsystem and exits non-zero on a real fault. Read the three
@@ -49,8 +49,8 @@ lines that matter:
 Then record what the board is configured with, and compare it with the last session:
 
 ```bash
-ros2 run mongla_manager connect --params-out "$MONGLA_RUN_DIR/params.json"
-ros2 run mongla_manager connect --params-diff <last session>/params.json "$MONGLA_RUN_DIR/params.json"
+ros2 run arati_manager connect --params-out "$ARATI_RUN_DIR/params.json"
+ros2 run arati_manager connect --params-diff <last session>/params.json "$ARATI_RUN_DIR/params.json"
 ```
 
 The snapshot is read-only and exits non-zero when the board's stream left gaps, naming the
@@ -76,7 +76,7 @@ is the single most likely reason a session goes nowhere.
 ## Watch what the board is actually saying
 
 ```bash
-ros2 run mongla_manager connect --watch
+ros2 run arati_manager connect --watch
 ```
 
 Both battery packs, per-ESC RPM and temperature, the depth controller's own command, error and
@@ -91,13 +91,13 @@ says why: `encoder fault latched` (clear it at the second board) or `not an enco
 
 ## Bringing the stack up
 
-On Kutum, `mongla-up` (`kutum/stack.sh`) starts the manager in tmux without cameras or
+On Kutum, `arati-up` (`kutum/stack.sh`) starts the manager in tmux without cameras or
 localization, records every topic (zstd MCAP, raw images left out) and the board's raw stream into one folder, and reopens
-the same session after a dropped cable. `mongla-up vision:=true localization:=true` adds the rest.
+the same session after a dropped cable. `arati-up vision:=true localization:=true` adds the rest.
 By hand it is:
 
 ```bash
-ros2 launch mongla_manager bringup.launch.py vision:=true
+ros2 launch arati_manager bringup.launch.py vision:=true
 ```
 
 Bring it up **bare first** if anything is unfamiliar — control only, then vision, then
@@ -108,8 +108,8 @@ Check before trusting vision: the whole graph first (both cameras and detectors,
 lock ladders, flow, the board's IMU and state, odometry; exits 1 on a FAIL), then the target:
 
 ```bash
-ros2 run mongla_vision vision_check
-ros2 run mongla_vision vision_check --camera forward --require-class gate
+ros2 run arati_vision vision_check
+ros2 run arati_vision vision_check --camera forward --require-class gate
 ```
 
 Require the model stem, a non-empty class allowlist, **and** a live alignment line. A missing
@@ -120,7 +120,7 @@ looking healthy.
 
 1. **Propellers clear.** Hands, tether, tools, cable ties.
 2. **A human on the kill switch**, watching the vehicle, not the laptop.
-3. `ros2 run mongla_planner mongla arm` — and expect the interlocks to refuse if something is
+3. `ros2 run arati_planner arati arm` — and expect the interlocks to refuse if something is
    wrong. A refusal here is the system working.
 4. First motion is a small one, on the surface, with someone able to reach it.
 
@@ -139,7 +139,7 @@ tools/pool/pool_record.sh record <label>
 
 ## After each run
 
-- A scorecard lands in `MONGLA_RUN_DIR`: every verb, its outcome, the goal id, what the camera
+- A scorecard lands in `ARATI_RUN_DIR`: every verb, its outcome, the goal id, what the camera
   saw. Read it before deciding what the next run changes.
 - Replay the bag rather than re-flying the same experiment:
 
@@ -165,4 +165,4 @@ Related: [`first-swim.md`](The-first-swim) (the control-only route, step by step
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/platform/pool-day.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/platform/pool-day.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/platform/pool-day.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/platform/pool-day.md), where the doc tests check it.*

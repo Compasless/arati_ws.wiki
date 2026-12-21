@@ -167,4 +167,4 @@ actually runs.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-q-motor-detect-and-frame-reverse.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/pr-q-motor-detect-and-frame-reverse.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-q-motor-detect-and-frame-reverse.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/pr-q-motor-detect-and-frame-reverse.md), where the doc tests check it.*

@@ -1,11 +1,11 @@
-### [Mongla](Home) · [the book](The-Mongla-book)
+### [Arati](Home) · [the book](The-Arati-book)
 
 <details><summary><b>Part I — Why this exists</b></summary>
 
 - [The Shift](The-Shift)
 - [Capability Map](Capability-Map)
 - [What owning the whole chain lets us do that nobody else can](What-owning-the-whole-chain-lets-us-do-that-nobody)
-- [ROADMAP — the one place for where Mongla is headed and what is left](ROADMAP)
+- [ROADMAP — the one place for where Arati is headed and what is left](ROADMAP)
 
 </details>
 
@@ -13,10 +13,10 @@
 
 - [Vehicle spec — what is actually fitted](Vehicle-spec)
 - [The srot board / Hengla firmware — architecture, why it is built this way, and where we disagree](The-srot-board-Hengla-firmware)
-- [The SROT board, read end to end — and what it means for `mongla_ws`](The-SROT-board-read-end-to-end)
+- [The SROT board, read end to end — and what it means for `arati_ws`](The-SROT-board-read-end-to-end)
 - [SROT board integration — how the host drives Hengla](SROT-board-integration)
 - [Firmware revisions — what each Hengla behaviour revision changed for this host](Firmware-revisions)
-- [Cross-repo contract — mongla_ws ↔ SROT ↔ Bondor](Cross-repo-contract)
+- [Cross-repo contract — arati_ws ↔ SROT ↔ Bondor](Cross-repo-contract)
 - [The Pi↔SROT vision/control split](The-Pi-SROT-vision-control-split)
 - [System harmony — the four rules, the timing budget, and the settled negatives](System-harmony)
 - [Kutum — the compute module](Kutum-the-compute-module)
@@ -26,7 +26,7 @@
 
 <details><summary><b>Part III — Seeing</b></summary>
 
-- [Vision Architecture (`mongla_vision`)](Vision-Architecture-mongla_vision)
+- [Vision Architecture (`arati_vision`)](Vision-Architecture-arati_vision)
 - [The Hailo-8 pipeline, measured — the CUDA-equivalent reference we never wrote](The-Hailo-8-pipeline-measured)
 - [The Hailo-8 frontier — what is left in the chip, and what we owe the people who use it next](The-Hailo-8-frontier)
 - [The model pipeline, from footage to the chip](The-model-pipeline-from-footage-to-the-chip)
@@ -50,12 +50,12 @@
 
 <details><summary><b>Part IV — Deciding</b></summary>
 
-- [Command reference — every verb on `/mongla/move`](Command-reference)
+- [Command reference — every verb on `/arati/move`](Command-reference)
 - [Mission DSL and client API](Mission-DSL-and-client-API)
 - [Vision verb results, mid-hold fire & live feedback](Vision-verb-results-mid-hold-fire-&-live-feedback)
 - [Precision terminal alignment — hold steady & don't miss the hole](Precision-terminal-alignment)
-- [`mongla.detected()` paradigm — complete reference](mongla.detected-paradigm)
-- [Mongla Mission Cookbook](Mongla-Mission-Cookbook)
+- [`arati.detected()` paradigm — complete reference](arati.detected-paradigm)
+- [Arati Mission Cookbook](Arati-Mission-Cookbook)
 - [The course file — the venue in one place](The-course-file)
 - [The verbs the board could give us, and has not yet](The-verbs-the-board-could-give-us-and-has-not-yet)
 - [SAUVC controls ledger — each leg, its call, and what proves it](SAUVC-controls-ledger)
@@ -88,16 +88,16 @@
 <details><summary><b>Part VII — The record</b></summary>
 
 - [Measured bars — every number the stack ships, and what measured it](Measured-bars)
-- [Bug register — every defect in mongla_ws, open and fixed](Bug-register)
-- [Upstream asks — `mongla_ws` → `srot-control-board`](Upstream-asks)
+- [Bug register — every defect in arati_ws, open and fixed](Bug-register)
+- [Upstream asks — `arati_ws` → `srot-control-board`](Upstream-asks)
 - [Read coverage of the SROT / Hengla / Bondor repos](Read-coverage-of-the-SROT-Hengla-Bondor-repos)
 
 </details>
 
 <details><summary><b>Part VIII — Against the world</b></summary>
 
-- [The verdict — Mongla against the world, in one document](The-verdict)
-- [Against the world — how Mongla compares to the best work there is](Against-the-world)
+- [The verdict — Arati against the world, in one document](The-verdict)
+- [Against the world — how Arati compares to the best work there is](Against-the-world)
 - [Control, against the world](Control-against-the-world)
 - [Vision, against the world](Vision-against-the-world)
 - [Localization, against the world](Localization-against-the-world)
@@ -117,7 +117,7 @@
 
 <details><summary><b>Appendix — Elsewhere</b></summary>
 
-- [RoboSub Team Intelligence — Mongla Vision Roadmap](RoboSub-Team-Intelligence)
+- [RoboSub Team Intelligence — Arati Vision Roadmap](RoboSub-Team-Intelligence)
 - [Bumblebee — RoboSub 2025 (1st Place)](Bumblebee)
 - [Future TODO -- shrink `commands.py` registry](Future-TODO)
 

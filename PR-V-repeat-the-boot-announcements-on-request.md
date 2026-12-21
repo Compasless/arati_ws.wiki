@@ -29,7 +29,7 @@ today returns ACCEPTED and nothing.
   so there is no new concurrency. The heartbeat and `AUTOPILOT_VERSION` stay
   boot-only; `AUTOPILOT_VERSION` already has its own request.
 
-## What mongla_ws already does
+## What arati_ws already does
 
 `SrotFC.request_boot_announcements()` sends the request at preflight, and reads
 the answer off the burst **arriving** (its first line, `RST: ...`), never off the
@@ -42,4 +42,4 @@ preflight reads them.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-v-repeat-the-boot-announcements.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/pr-v-repeat-the-boot-announcements.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-v-repeat-the-boot-announcements.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/pr-v-repeat-the-boot-announcements.md), where the doc tests check it.*

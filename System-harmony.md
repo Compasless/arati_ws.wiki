@@ -75,7 +75,7 @@ has **no intra-process comms** — that is rclcpp only — so
 
 ## 3. HEALTH IS AN OUTPUT, AND **UNKNOWN IS NOT OK**
 
-`mongla_manager/health.py`: every subsystem reports
+`arati_manager/health.py`: every subsystem reports
 `(state, evidence, age)` — never a bare bool — in four states:
 
 ```
@@ -197,4 +197,4 @@ Every one of these was paid for with a wrong answer that looked right.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/platform/system-harmony.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/platform/system-harmony.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/platform/system-harmony.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/platform/system-harmony.md), where the doc tests check it.*

@@ -24,7 +24,7 @@
 
 Research pass 2026-09-22. Evidence-only; no implementation plan. Every claim carries a
 a titled markdown link to the source and a number or a concrete capability statement. Context for the reader: our
-system is a **Python method API (not a language)** — a mission is `run(mongla, log)` calling
+system is a **Python method API (not a language)** — a mission is `run(arati, log)` calling
 ~110 methods on one facade class (3 121 lines). It has a **run budget** with worst-case
 admission (`full`/`fallback`/`skip`), per-task **deadlines** that cancel in-flight goals
 (`TaskAbandoned`), **fallback chains over callables** (never verb names), vision verbs that
@@ -365,4 +365,4 @@ these three routes use.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/sota/sources/sota-planning.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/sota/sources/sota-planning.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/sota/sources/sota-planning.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/sota/sources/sota-planning.md), where the doc tests check it.*

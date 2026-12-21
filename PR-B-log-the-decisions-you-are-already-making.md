@@ -98,7 +98,7 @@ the ceiling on a 115200 line already carrying ~5.5 kB/s (measured).
 
 ## 4. What we do with it
 
-`mongla_ws` now records the **raw MAVLink stream both ways** to a `.tlog` and
+`arati_ws` now records the **raw MAVLink stream both ways** to a `.tlog` and
 replays it (`tools/pool/srot_replay.py`), reconstructing every console panel from the
 file alone. That log holds the host's decisions; yours holds the board's. With
 §1 and §2 the two together cover the whole loop.
@@ -148,4 +148,4 @@ together.)*
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-b-telemetry-budget.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/pr-b-telemetry-budget.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-b-telemetry-budget.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/pr-b-telemetry-budget.md), where the doc tests check it.*

@@ -32,7 +32,7 @@
 
 ## Why we want to shrink it
 
-Look at `src/mongla_control/mongla_control/commands.py` today:
+Look at `src/arati_control/arati_control/commands.py` today:
 
 * 24 verbs, ~190 lines.
 * Every vision verb repeats `'camera': 'laptop', 'target_class':
@@ -166,26 +166,26 @@ Before opening the PR:
 * [ ] `rg "'move_forward'"` (and one verb from every family)
       still returns exactly one hit in `commands.py`.
 * [ ] `rg "def move_forward"` still returns exactly one hit per
-      family in `mongla.py` / `vision_verbs.py`.
+      family in `arati.py` / `vision_verbs.py`.
 * [ ] `command-reference.md` is regenerated and the `impl path`
       column still resolves.
 * [ ] `colcon test` passes.
-* [ ] `mongla --help` for every verb still prints the right
+* [ ] `arati --help` for every verb still prints the right
       defaults.
 
 ---
 
 ## Cross-references
 
-* Today's registry: `src/mongla_control/mongla_control/commands.py`
+* Today's registry: `src/arati_control/arati_control/commands.py`
 * Field-resolution algorithm: `commands.fields_for()` (top of same
   file)
 * Per-verb impl pointers: [`command-reference.md`](Command-reference)
 * Why we keep verbs distinct in the first place:
-  [`mission-cookbook.md`](Mongla-Mission-Cookbook) "one verb, one
+  [`mission-cookbook.md`](Arati-Mission-Cookbook) "one verb, one
   closed loop" section.
 
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/future/future-registry-shrinkage.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/future/future-registry-shrinkage.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/future/future-registry-shrinkage.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/future/future-registry-shrinkage.md), where the doc tests check it.*

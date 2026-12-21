@@ -23,7 +23,7 @@
   by a distribution `python3-opencv` built for NumPy 2.
 
   **The stack no longer imports `cv_bridge`** (measured-bars 78):
-  `mongla_vision/image_msg.py` converts between an Image message and an array,
+  `arati_vision/image_msg.py` converts between an Image message and an array,
   byte-identical to it, and works under NumPy 2. What still holds the rule in
   place is the distribution's `cv2` alone.
 - **Fix:** `pip3 install "numpy==1.26.4"` (last 1.x; correct target for this stack).
@@ -132,4 +132,4 @@ whole launch; a `--nonblocking` run afterwards kept the chip (BUGS B-147).
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/kutum/pi-and-env-traps.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/kutum/pi-and-env-traps.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/kutum/pi-and-env-traps.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/kutum/pi-and-env-traps.md), where the doc tests check it.*

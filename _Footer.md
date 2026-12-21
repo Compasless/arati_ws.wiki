@@ -1,1 +1,1 @@
-[Home](Home) · [The book](The-Mongla-book) · [Code](https://github.com/fh1m/mongla_ws) · [Site](https://fh1m.github.io/mongla_ws/) · [Defects](Bug-register) · [Roadmap](ROADMAP) · Pages are edited here and committed to the repository.
+[Home](Home) · [The book](The-Arati-book) · [Code](https://github.com/Compasless/arati_ws) · [Site](https://compasless.github.io/arati_ws/) · [Defects](Bug-register) · [Roadmap](ROADMAP) · Pages are edited here and committed to the repository.

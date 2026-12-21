@@ -43,7 +43,7 @@ mechanisms that are physically distinct, and treating them as one
 | **forward scatter** | blurs edges without dimming | sharpness (Laplacian var) | nothing cheap; shorten the range |
 | **motion blur** | blurs edges, ∝ angular rate × exposure | sharpness | **exposure**, not preprocessing |
 
-`mongla_vision/underwater.py` measures all five quantities. The key one is
+`arati_vision/underwater.py` measures all five quantities. The key one is
 **saturation**, and it is the one most people leave out: it separated the two
 regimes where the same preprocessing helped by +42 points and hurt by −64,
 *more sharply than blur did*.
@@ -477,4 +477,4 @@ it. That is the largest single actionable gap the archive has surfaced.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/perception/underwater-vision.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/perception/underwater-vision.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/perception/underwater-vision.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/perception/underwater-vision.md), where the doc tests check it.*

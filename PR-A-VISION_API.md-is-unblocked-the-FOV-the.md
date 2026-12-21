@@ -24,7 +24,7 @@ FOV."* (`JETSON_FEEDBACK.md`) — **cleared**, below.
 
 ## 1. The FOV, measured
 
-`mongla_ws` @ `8049de9`. Blue Robotics low-light USB camera, the mission optic.
+`arati_ws` @ `8049de9`. Blue Robotics low-light USB camera, the mission optic.
 
 | | value |
 |---|---|
@@ -193,4 +193,4 @@ senders on our side need one answer.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-a-vision-api.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/pr-a-vision-api.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-a-vision-api.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/pr-a-vision-api.md), where the doc tests check it.*

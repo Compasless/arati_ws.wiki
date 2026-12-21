@@ -48,4 +48,4 @@ Related: [`../sota/SOTA-GAPS.md`](The-gap-ledger) (what is worth doing and why) 
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/workbench/README.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/workbench/README.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/workbench/README.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/workbench/README.md), where the doc tests check it.*

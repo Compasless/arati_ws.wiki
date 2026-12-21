@@ -7,8 +7,8 @@
 
 - [Their Vision Stack (confirmed from TDR)](#their-vision-stack-confirmed-from-tdr)
 - [Key Technical Details](#key-technical-details)
-- [What Mongla Does vs. What Bumblebee Does](#what-mongla-does-vs-what-bumblebee-does)
-- [Adoption Plan for Mongla](#adoption-plan-for-mongla)
+- [What Arati Does vs. What Bumblebee Does](#what-arati-does-vs-what-bumblebee-does)
+- [Adoption Plan for Arati](#adoption-plan-for-arati)
 - [Implementation Notes from Bumblebee Paper](#implementation-notes-from-bumblebee-paper)
 - [Open Questions](#open-questions)
 - [References](#references)
@@ -88,9 +88,9 @@ Final 6DOF pose estimate → motion planner
 
 ---
 
-## What Mongla Does vs. What Bumblebee Does
+## What Arati Does vs. What Bumblebee Does
 
-| Capability | Mongla (current) | Bumblebee (2025 winner) |
+| Capability | Arati (current) | Bumblebee (2025 winner) |
 |------------|-----------------|------------------------|
 | Detection | YOLO11 | YOLO11 |
 | Tracking | ByteTrack + KF | ByteTrack (implied) |
@@ -102,13 +102,13 @@ Final 6DOF pose estimate → motion planner
 
 ---
 
-## Adoption Plan for Mongla
+## Adoption Plan for Arati
 
 ### P0 — Pre-pool-day: XFeat + PnP Pose Estimator
 
 **Why P0**: Gate-pass with style requires knowing approach angle precisely. Torpedo requires exact board face orientation. XFeat+PnP gives this with ZERO new training data needed (just a dock-side photo).
 
-**What to build**: `mongla_vision/pose/xfeat_pose.py`
+**What to build**: `arati_vision/pose/xfeat_pose.py`
 
 ```python
 class XFeatPoseEstimator:
@@ -119,7 +119,7 @@ class XFeatPoseEstimator:
         # Returns None if < 8 inliers (fall back to bbox area proxy)
 ```
 
-**New ROS topic**: `/mongla/vision/<cam>/pose` (`geometry_msgs/PoseStamped`)
+**New ROS topic**: `/arati/vision/<cam>/pose` (`geometry_msgs/PoseStamped`)
 
 **Gate physical geometry** (for solvePnP object_points_3d):
 ```python
@@ -132,7 +132,7 @@ GATE_POINTS_3D = np.array([
 ], dtype=np.float32)
 ```
 
-**Templates**: Store in `mongla_vision/templates/gate_front.jpg` etc.
+**Templates**: Store in `arati_vision/templates/gate_front.jpg` etc.
 
 **Dock-side calibration checklist**:
 1. Place AUV 1m from gate, centered, camera level
@@ -143,7 +143,7 @@ GATE_POINTS_3D = np.array([
 
 **Why P1**: After Part 4 tracking improvements (track_buffer=150), ID stability is much better. Re-ID is the remaining failure mode: turbid water hides gate for >5s → new ID on reappear. XFeat re-ID bridges that gap.
 
-**What to build**: `mongla_vision/filters/reid.py`
+**What to build**: `arati_vision/filters/reid.py`
 
 ```python
 class XFeatReID:
@@ -165,7 +165,7 @@ class XFeatReID:
 **What to build**: `vision_depth_node.py`
 
 ```python
-# New ROS node: camera/image_raw → /mongla/vision/<cam>/depth_map (sensor_msgs/Image, 32FC1)
+# New ROS node: camera/image_raw → /arati/vision/<cam>/depth_map (sensor_msgs/Image, 32FC1)
 # Model: DepthAnything V2 Small (ONNX, TensorRT fp16)
 # Calibrate: measure bbox median depth at known distance → scale factor
 ```
@@ -211,7 +211,7 @@ from sklearn.cluster import HDBSCAN
 - Does RoboSub 2026 use the same gate geometry? Check official task manual each year.
 - Which YOLO model does Bumblebee use with XFeat? Paper says YOLO11 — same as us 
 - Their DVL model: unknown. We have never fitted a DVL —
-  `mongla_sensors/sources/nucleus_dvl.py`/`nucleus_parser.py` target a Nortek Nucleus1000
+  `arati_sensors/sources/nucleus_dvl.py`/`nucleus_parser.py` target a Nortek Nucleus1000
   protocol, but no Nucleus1000 (or any DVL) has ever been mounted or validated in water.
 - Their UKF implementation: custom or ROS2 robot_localization package?
 
@@ -228,4 +228,4 @@ from sklearn.cluster import HDBSCAN
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/scouting/bumblebee-2025.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/scouting/bumblebee-2025.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/scouting/bumblebee-2025.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/scouting/bumblebee-2025.md), where the doc tests check it.*

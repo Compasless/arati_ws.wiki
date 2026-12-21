@@ -1,4 +1,4 @@
-# The verdict — Mongla against the world, in one document
+# The verdict — Arati against the world, in one document
 
 <!-- wiki-head: generated, not saved -->
 > 8 min read · 5 sections
@@ -20,7 +20,7 @@
 > Every number here is carried from a dossier, and every dossier carries its source.
 
 **The research behind it:** six sweeps, ~95 fetched sources, **2 464 lines** of raw cited dossiers
-in [`sources/`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/sota/sources/), each with its own "claims I could not verify" section.
+in [`sources/`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/sota/sources/), each with its own "claims I could not verify" section.
 
 ---
 
@@ -28,7 +28,7 @@ in [`sources/`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/sota
 
 **We are not behind the field. We are behind ourselves.**
 
-The recurring finding across all four subsystems is not that Mongla uses inferior methods — in
+The recurring finding across all four subsystems is not that Arati uses inferior methods — in
 three places it independently arrived at what the 2025 world champion uses — but that **capability
 after capability is built, measured, correct, and switched off**, and that **constants nobody
 measured are load-bearing.** The nearest competitor's real advantage is not cleverness; it is that
@@ -129,7 +129,7 @@ For a team with a bench and a measurement habit, that is the opportunity, not th
 |---|---|
 | [`control.md`](Control-against-the-world) · [`vision.md`](Vision-against-the-world) · [`localization.md`](Localization-against-the-world) · [`planning.md`](Planning-the-DSL-and-the-mission-executive-against) | the full dive per subsystem: what we do at `file:line`, what the best work does with citations, the measured gap, candidate moves with falsifiers, and what was rejected and why |
 | [`SOTA-GAPS.md`](The-gap-ledger) | every move ranked by value ÷ (risk × effort), each with the experiment that would prove it wrong |
-| [`sources/`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/sota/sources/) | the raw research, verbatim, including every claim the sweeps could **not** verify |
+| [`sources/`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/sota/sources/) | the raw research, verbatim, including every claim the sweeps could **not** verify |
 | [`../workbench/`](The-workbench) | what is being measured next, and what it said |
 
 **The standing rule:** a row closes on a **measurement**, never on merged code. A result that kills
@@ -138,4 +138,4 @@ an idea is a good result and is written down the same way.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/sota/VERDICT.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/sota/VERDICT.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/sota/VERDICT.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/sota/VERDICT.md), where the doc tests check it.*

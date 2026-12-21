@@ -21,7 +21,7 @@ ones are trained close to the event and swapped on water days. So this pipeline 
 we run under time pressure, and every step has to be a command that can fail.
 
 The research behind the order (sources, rejected options, what would reverse it) is the report
-*YOLO on Hailo 8 model pipeline*, kept in `mongla_data/research/` beside the data. Its finding,
+*YOLO on Hailo 8 model pipeline*, kept in `arati_data/research/` beside the data. Its finding,
 in one line: speed is settled, and the open question is whether a model trained in other pools
 works in a pool it has never seen. Every step below is ordered by that question.
 
@@ -74,7 +74,7 @@ taken from the team's own name; a frame whose prop names no colour is left out),
 `tools/studies/colour_ab.py` scores a fine detector against the coarse one plus a learned hue
 reader on the same held-out pool, against a bar written before either trained.
 
-The datasets live in `mongla_data/datasets/`, outside git, each with a `SOURCE.md` naming its
+The datasets live in `arati_data/datasets/`, outside git, each with a `SOURCE.md` naming its
 author and licence.
 
 ## Levers, in the order to try them
@@ -100,7 +100,7 @@ enhancement before detection (measured in 17 configurations, never positive).
 ## Results
 
 The first held-out run (bead 5ew.2): yolov8n, 20 epochs, ten other sources in train, one team's
-own test split held out (237 images). The bar is in `mongla_data/holdout/<source>/BAR.md`,
+own test split held out (237 images). The bar is in `arati_data/holdout/<source>/BAR.md`,
 written before training.
 
 | test set | mAP50 | gate | flare | drum |
@@ -154,4 +154,4 @@ COCO start, 20 epochs, seed 0. measured-bars 102 has every in-pool source.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/perception/model-pipeline.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/perception/model-pipeline.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/perception/model-pipeline.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/perception/model-pipeline.md), where the doc tests check it.*

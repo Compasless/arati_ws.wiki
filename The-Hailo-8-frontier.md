@@ -28,7 +28,7 @@
 Most robots that see run on NVIDIA. That is a reasonable default and we are not against it. We
 are against defaults nobody can explain.
 
-Mongla is ours from the firmware to the thruster: the board (**Hengla**), the wire, the
+Arati is ours from the firmware to the thruster: the board (**Hengla**), the wire, the
 companion (**Kutum**), the models, the missions. The vision accelerator is the one part we did
 not design, so we picked the one we could understand end to end: a fixed-function dataflow chip
 that does nothing but multiply the numbers a network is made of, at about **2.5 W typical**
@@ -87,7 +87,7 @@ published.
    tags. The source tarballs for those tags belong in `kutum/backup.sh`'s pull, so a deleted
    GitHub release cannot strand the vehicle. *Bead filed.*
 2. **The compiler is the exposure.** The DFC is the one tool we cannot rebuild. The
-   [compile harness](https://github.com/fh1m/mongla_ws/blob/main/tools/bench/hailo_compile.sh) pins DFC 3.34 for HailoRT 4.24; the
+   [compile harness](https://github.com/Compasless/arati_ws/blob/main/tools/bench/hailo_compile.sh) pins DFC 3.34 for HailoRT 4.24; the
    wheel itself must be kept beside the backups, not re-downloaded on the day. The 5.x wheel
    produces a HEF the Pi refuses as an architecture mismatch (the harness's TRAP 2).
 3. **Nothing in `src/` may depend on a 5.x-only API.** The 4.x Python API is what we have
@@ -203,7 +203,7 @@ least 90 % of its solo rate and its p95 latency grows by less than 2 ms.
 ### 5. What the runtime offers that we were not using (read from its source, 2026-11-11)
 
 The v4.24.0 source is on Kutum, and its Python surface was read against what
-`mongla_vision/detection/` calls.
+`arati_vision/detection/` calls.
 
 | feature | state | what was measured or decided |
 |---|---|---|
@@ -289,4 +289,4 @@ Hailo's forum threads are cited by title; the site's search finds each one.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/perception/hailo-frontier.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/perception/hailo-frontier.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/perception/hailo-frontier.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/perception/hailo-frontier.md), where the doc tests check it.*

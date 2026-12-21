@@ -11,7 +11,7 @@
 - [3. `SROT_SERVO_FUNC_CAMERA` has no caller](#3-srotservofunccamera-has-no-caller)
 - [4. Or on the Pico](#4-or-on-the-pico)
 - [5. To the hardware team: the sensor](#5-to-the-hardware-team-the-sensor)
-- [What mongla_ws does now](#what-monglaws-does-now)
+- [What arati_ws does now](#what-aratiws-does-now)
 
 </details>
 
@@ -116,11 +116,11 @@ A forward camera that can be triggered:
 - Two wires to the SROT board: trigger and strobe, plus ground, routed away
   from the thruster power.
 
-## What mongla_ws does now
+## What arati_ws does now
 
 - `fwd_profile:=pi_forward_global_shutter` runs the Sonix global-shutter unit
   (measured MJPG 640×360 @ 210 fps) looking forward, with
-  `fwd_device_path:=/dev/mongla_cam_downward` (udev names it by model, in any port). That gives 14× the frames and no skew, but
+  `fwd_device_path:=/dev/arati_cam_downward` (udev names it by model, in any port). That gives 14× the frames and no skew, but
   it is still free-running and stamped on arrival.
 - When section 2 lands, the host side is: `SrotFC` decodes `CAMERA_TRIGGER`
   (`time_usec`, `seq`) in the reader thread, and `camera_node` takes each
@@ -130,7 +130,7 @@ A forward camera that can be triggered:
   that one call are not written, because a decoder for a message the board
   does not send would be a capability that nothing can reach.
 - The part that could be settled without the board is settled:
-  `mongla_vision/trigger_stamps.py` pairs each frame with the pulse that
+  `arati_vision/trigger_stamps.py` pairs each frame with the pulse that
   exposed it. A pulse is a frame's pulse when it lies in the camera's measured
   latency window before the arrival; a window narrower than the trigger
   period holds at most one, so the pairing is exact and learns nothing. On
@@ -148,4 +148,4 @@ A forward camera that can be triggered:
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-w-the-board-triggers-the-eyes.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/pr-w-the-board-triggers-the-eyes.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-w-the-board-triggers-the-eyes.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/pr-w-the-board-triggers-the-eyes.md), where the doc tests check it.*

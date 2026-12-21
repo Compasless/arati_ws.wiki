@@ -152,7 +152,7 @@ There is no OBB model and no optical-flow model in the Hailo-8 Zoo. CLIP and Sig
 
 **Current state.**
 - `resilience.retry/never_fails/selector` (`resilience.py:41,75,99`) is the same vocabulary as Bumblebee's `Retry`, `FailureIsSuccess` and `Selector`. Doctrine reflex 6 applies: behaviour trees add nothing here.
-- `run_plan` (`mongla_dsl.py:1129`) orders by `points / worst_case_s` (`run_budget.py:141-153`).
+- `run_plan` (`arati_dsl.py:1129`) orders by `points / worst_case_s` (`run_budget.py:141-153`).
 - `Task` carries **no success probability** (`run_budget.py:34-44`). The "expected-value ordering" in `planning.md` is really *points density*.
 
 **Proposal 5a. Put a real expectation into `Task`** (software, half a day).
@@ -258,4 +258,4 @@ Their control architecture is ArduSub behind one MAVROS setpoint. Their acoustic
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/review-2026-09-24/research/perception_sota.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/review-2026-09-24/research/perception_sota.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/review-2026-09-24/research/perception_sota.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/review-2026-09-24/research/perception_sota.md), where the doc tests check it.*

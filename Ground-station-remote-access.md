@@ -27,7 +27,7 @@ mosh fh1m@kutum.local              # from the laptop
 tmux new -s run                     # or, after a drop: tmux attach -t run
 # inside tmux -- pin the run folder, then launch as usual
 source tools/pool/pool_session.sh gate_am
-ros2 launch mongla_manager bringup.launch.py vision:=true batighor:=true
+ros2 launch arati_manager bringup.launch.py vision:=true batighor:=true
 ```
 
 Drop the tether and `mosh` reconnects. If the whole link died, `mosh` again and
@@ -44,7 +44,7 @@ Lichtblick, connected and on our layout, with the helm. Setup, the FPS check and
 [`foxglove-and-bags.md`](Operator-tooling).
 
 > **The viewer must not cost frames.** Confirm
-> `ros2 topic hz /mongla/vision/forward/detections` is unchanged with a viewer attached, and
+> `ros2 topic hz /arati/vision/forward/detections` is unchanged with a viewer attached, and
 > view **one** camera at a time over the tether. [`foxglove-and-bags.md`](Operator-tooling) §1.
 
 A cv2 window over SSH has no display to draw on: [`pi-and-env-traps.md`](Environment-traps) E4.
@@ -52,4 +52,4 @@ A cv2 window over SSH has no display to draw on: [`pi-and-env-traps.md`](Environ
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/kutum/remote-access.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/kutum/remote-access.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/kutum/remote-access.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/kutum/remote-access.md), where the doc tests check it.*

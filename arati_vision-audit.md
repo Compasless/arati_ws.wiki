@@ -1,11 +1,11 @@
-# mongla_vision audit — every file, and what it gives the vehicle
+# arati_vision audit — every file, and what it gives the vehicle
 
 <!-- wiki-head: generated, not saved -->
 > 28 min read · 9 sections
 
 <details><summary><b>On this page</b></summary>
 
-- [What vision gives Mongla, in one paragraph](#what-vision-gives-mongla-in-one-paragraph)
+- [What vision gives Arati, in one paragraph](#what-vision-gives-arati-in-one-paragraph)
 - [What was deleted, and whether it was helping](#what-was-deleted-and-whether-it-was-helping)
 - [Defects this read found](#defects-this-read-found)
 - [Second pass, 2026-11-19](#second-pass-2026-11-19)
@@ -25,7 +25,7 @@ the read found, every suite on the dev box, and the bench rig on Kutum. Each sta
 one of the three this repository uses: **RUNS TODAY**, **BUILT, NEVER FLOWN**, **BLOCKED**.
 No part of this package has been in water on the current platform.
 
-## What vision gives Mongla, in one paragraph
+## What vision gives Arati, in one paragraph
 
 Two cameras, two detectors on the Hailo-8, and one lock ladder per camera that keeps a
 target position through the detector's gaps (detection, then a weak box where the lock
@@ -50,7 +50,7 @@ bench and the studies.
 | `approach` | back off when too close | bands from a retired model, and nothing acted on BACK_OFF | no, but the problem it named is real: close range is carried today by the follow and anchor rungs, and B-118 below was in exactly that path. `tools/studies/approach_band.py` stays for re-deriving it |
 | `depth/depth_estimation_node.py` | a relative depth map (Depth Anything V2) | off by default, launched only by the generic launch, and its one consumer field in the manager was never read; the site stills showed an invented 0.42 | no; the model is in `~/attic/2026-11-18/depth_models/` |
 | `vision_node.py` | a third camera-and-detector pipeline | CLI only, stamped its debug image with `now()`; `vision_check` and `vision.launch.py` cover it | no |
-| `ladder_config.py`, `~/.mongla/ladder.yaml`, `~/.mongla/loop_closure.yaml` | deck-editable ladder bars | neither file existed on the vehicle or the dev box; "equal to the default means unset" made a deliberate default unreachable | the bars are kept, as node parameters under `nodes:` in `bringup.yaml` |
+| `ladder_config.py`, `~/.arati/ladder.yaml`, `~/.arati/loop_closure.yaml` | deck-editable ladder bars | neither file existed on the vehicle or the dev box; "equal to the default means unset" made a deliberate default unreachable | the bars are kept, as node parameters under `nodes:` in `bringup.yaml` |
 
 **Key point:** nothing removed was on the path the vehicle steers by. Every item either
 measured as no help, was never wired, or duplicated something that runs.
@@ -170,7 +170,7 @@ caused. The dead-code sweep finds one module with no live importer,
 `pr-w`) and says so where the guard lists it.
 
 **Re-measured 2026-11-20**, release `a3b883ef`, one subscriber process for every
-`/mongla` topic (best effort, 15 s) instead of 22 checkers, no board:
+`/arati` topic (best effort, 15 s) instead of 22 checkers, no board:
 
 | `paused:=false` | camera | detections | tracks | lock |
 |---|---|---|---|---|
@@ -369,10 +369,10 @@ The read column says whether the file was read line by line in this audit. All 1
 
 ---
 
-Related: [the package page](mongla_vision) · [Bug register](Bug-register) ·
+Related: [the package page](arati_vision) · [Bug register](Bug-register) ·
 [Measured bars](Measured-bars)
 
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/packages/mongla_vision/audit.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/packages/mongla_vision/audit.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/packages/arati_vision/audit.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/packages/arati_vision/audit.md), where the doc tests check it.*

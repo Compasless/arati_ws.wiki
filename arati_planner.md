@@ -1,4 +1,4 @@
-# mongla_planner — how you tell the vehicle what to do
+# arati_planner — how you tell the vehicle what to do
 
 <!-- wiki-head: generated, not saved -->
 > 6 min read · 6 sections
@@ -16,7 +16,7 @@
 
 <!-- /wiki-head -->
 
-**[`src/mongla_planner`](https://github.com/fh1m/mongla_ws/blob/main/src/mongla_planner)**
+**[`src/arati_planner`](https://github.com/Compasless/arati_ws/blob/main/src/arati_planner)**
 
 Three ways in, one road out: a command line for a single verb, a Python mission language for a
 run, and state machines for missions that want explicit states. All of them send the same goal
@@ -27,33 +27,33 @@ to the same action.
 ## The command line
 
 ```bash
-ros2 run mongla_planner mongla arm
-ros2 run mongla_planner mongla set_depth --target -0.5
-ros2 run mongla_planner mongla move_forward --duration 5 --gain 40
-ros2 run mongla_planner mongla disarm
+ros2 run arati_planner arati arm
+ros2 run arati_planner arati set_depth --target -0.5
+ros2 run arati_planner arati move_forward --duration 5 --gain 40
+ros2 run arati_planner arati disarm
 ```
 
-The CLI is *generated* from the command registry in `mongla_control`. Add a verb there and it
+The CLI is *generated* from the command registry in `arati_control`. Add a verb there and it
 appears here, with its arguments, automatically — there is no command list to keep in sync,
 because there is no second list.
 
 ## The mission language
 
-A mission is a Python file with a `run(mongla)` function. The object it is handed is the whole
+A mission is a Python file with a `run(arati)` function. The object it is handed is the whole
 vehicle:
 
 ```python
-def run(mongla, log=None):
-    mongla.mission_reset()
-    mongla.arm()
-    mongla.set_depth(-0.8)
+def run(arati, log=None):
+    arati.mission_reset()
+    arati.arm()
+    arati.set_depth(-0.8)
 
-    if mongla.detected('gate'):
-        mongla.vision.align('gate', yaw=0, lat=0, gain=30)
-        mongla.vision.move('gate', fwd=None)      # drive through it
+    if arati.detected('gate'):
+        arati.vision.align('gate', yaw=0, lat=0, gain=30)
+        arati.vision.move('gate', fwd=None)      # drive through it
 
-    mongla.surface()
-    mongla.disarm()
+    arati.surface()
+    arati.disarm()
 ```
 
 Grouped by what you are doing:
@@ -78,11 +78,11 @@ arm, and `worth_attempting()` then answers, per task, whether there is time for 
 attempt, only a fallback, or neither — recording the verdict either way.
 
 ```python
-v = mongla.worth_attempting('torpedo', points=300, worst_case_s=120,
+v = arati.worth_attempting('torpedo', points=300, worst_case_s=120,
                             fallback_s=25, fallback_points=100)
 ```
 
-**A task can be abandoned cleanly.** `with mongla.task('gate', deadline_s=90):` cancels the
+**A task can be abandoned cleanly.** `with arati.task('gate', deadline_s=90):` cancels the
 goal in flight when the deadline passes and raises, so the mission takes its fallback instead
 of overrunning into the next task.
 
@@ -90,15 +90,15 @@ of overrunning into the next task.
 
 | File | Role |
 |---|---|
-| `mongla_dsl.py` | the mission language: the verbs, the session, the run report |
+| `arati_dsl.py` | the mission language: the verbs, the session, the run report |
 | `dsl_detections.py` | what the cameras see: `detected()`, `wait_for()`, `where()`, `outline()` |
 | `dsl_position.py` | where the vehicle is: bearings, ranges, position fixes, the fused pose, the anchored heading |
 | `dsl_cameras.py` | which camera is live (`use_camera`, `camera_usable`), and `calc_distance` |
 | `dsl_detector.py` | tuning the detectors mid-mission: `set_model`, `set_classes`, `set_conf`, `lock_class`, pause/resume |
 | `dsl_support.py` | parsing detections; the helpers the parts share |
-| `vision_dsl.py` | `mongla.vision.align` and `.move`, and their results |
+| `vision_dsl.py` | `arati.vision.align` and `.move`, and their results |
 | `client.py` | the blocking action client: deadlines, cancellation, goal ids |
-| `cli.py` | the `mongla` command, generated from the registry |
+| `cli.py` | the `arati` command, generated from the registry |
 | `mission.py` | the `mission` runner and its catalogue |
 | `run_budget.py` | the budget and its verdicts |
 | `resilience.py` | retries and fallbacks shared between missions |
@@ -108,12 +108,12 @@ of overrunning into the next task.
 ## Missions
 
 ```bash
-ros2 run mongla_planner mission --list
-ros2 run mongla_planner mission sauvc_full
+ros2 run arati_planner mission --list
+ros2 run arati_planner mission sauvc_full
 ```
 
-While a mission runs, the runner publishes its file on `/mongla/mission/source` and, for
-every verb, the line of that file that sent it on `/mongla/mission/line` (both latched JSON,
+While a mission runs, the runner publishes its file on `/arati/mission/source` and, for
+every verb, the line of that file that sent it on `/arati/mission/line` (both latched JSON,
 `mission.MissionText`); Batighor's mission view shows the text with that line marked.
 
 `sauvc_full` is the current shape of a full run: the gate, then the drum, then — optionally —
@@ -129,7 +129,7 @@ depths, budgets, and which verbs a backend will accept.
 ## Testing
 
 ```bash
-python3 -m pytest -q src/mongla_planner/test
+python3 -m pytest -q src/arati_planner/test
 ```
 
 Mission guards read a mission's own *call arguments* out of its syntax tree rather
@@ -138,8 +138,8 @@ import line.
 
 ---
 
-Related: [`mongla_control`](mongla_control) (the verbs) ·
-[`mongla_manager`](mongla_manager) (what serves them) ·
+Related: [`arati_control`](arati_control) (the verbs) ·
+[`arati_manager`](arati_manager) (what serves them) ·
 [Capability Map](Capability-Map)
 
 ## Every module
@@ -150,9 +150,10 @@ with no summary line shows as *(no summary)* until it gets one.
 
 | module | what it is |
 |---|---|
+| `arati_dsl.py` | the mission DSL. |
 | `blackbox.py` | The blackbox: one mission, its own bag and a verdict, so a failed run can be read later. |
-| `cli.py` | mongla CLI -- argparse wrapper auto-built from `COMMANDS`. |
-| `client.py` | blocking Python API over the /mongla/move ActionServer. |
+| `cli.py` | arati CLI -- argparse wrapper auto-built from `COMMANDS`. |
+| `client.py` | blocking Python API over the /arati/move ActionServer. |
 | `dry_run.py` | Run a mission's code with no vehicle: print every command it would send, in order. |
 | `dsl_cameras.py` | Which camera is live: one detector at a time, because the Hailo holds one model. |
 | `dsl_detections.py` | What the cameras see: detected(), wait_for(), where(), outline(). |
@@ -164,12 +165,11 @@ with no summary line shows as *(no summary)* until it gets one.
 | `dsl_support.py` | What the mission DSL's parts share: parsing detection messages, and small helpers. |
 | `mission.py` | argparse runner that dispatches into missions/<name>.run. |
 | `model_context.py` | typed model/class handles for the mission DSL. |
-| `mongla_dsl.py` | the mission DSL. |
 | `preflight.py` | Before a mission moves: does the velocity sensor have a floor, and is there a depth floor? |
 | `resilience.py` | Make a task survive its own failures. The idiom, without the tree library. |
 | `run_budget.py` | What is still worth attempting, given the clock. Effort is not points. |
 | `timed_mission.py` | Validated control-only mission files shared with the Bondor operator workflow. |
-| `vision_dsl.py` | mongla.vision.* closed-loop sub-namespace (two verbs). |
+| `vision_dsl.py` | arati.vision.* closed-loop sub-namespace (two verbs). |
 | `missions/bottom_track.py` | the downward camera measures every leg; score it against the tape. |
 | `missions/competition_config.py` | Competition pool-day constants for RoboSub 2026. |
 | `missions/demo_dual_camera.py` | gate → bin → torpedo across TWO cameras, ONE detector at a time. |
@@ -201,4 +201,4 @@ with no summary line shows as *(no summary)* until it gets one.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/packages/mongla_planner/README.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/packages/mongla_planner/README.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/packages/arati_planner/README.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/packages/arati_planner/README.md), where the doc tests check it.*

@@ -86,7 +86,7 @@ signed thruster RPM, per-thruster presence, the boot-burst warnings and the
 in-session gain path, none of which needed a firmware change.
 
 Keeping the coverage explicit is what stops that from being rediscovered. When
-their repos move, `git fetch` on `Mongla_others` is step 0 of every srot round,
+their repos move, `git fetch` on `Arati_others` is step 0 of every srot round,
 and this table says what a diff has to be read against.
 
 
@@ -111,7 +111,7 @@ missing NAT rule at the near one. `tools/pool/pi_share_internet.sh` adds the
 masquerade plus the two FORWARD rules and is idempotent.
 
 **The drift suite skipped all 25 of its tests there.** It walks up looking for
-`Mongla_others/srot-control-board`, which did not exist on the Pi, so on the one
+`Arati_others/srot-control-board`, which did not exist on the Pi, so on the one
 machine that flies the vehicle the cross-repo referee was silent. All three of
 their repos are cloned beside the workspace now.
 
@@ -132,4 +132,4 @@ source while `ros2 run` serves the previous version. Rebuild after any sync.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/COVERAGE.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/COVERAGE.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/COVERAGE.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/COVERAGE.md), where the doc tests check it.*

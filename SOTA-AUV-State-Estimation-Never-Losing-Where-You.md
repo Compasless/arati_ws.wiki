@@ -308,4 +308,4 @@ proxy search tool would close most of the gaps listed above.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/sota/sources/sota-localization.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/sota/sources/sota-localization.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/sota/sources/sota-localization.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/sota/sources/sota-localization.md), where the doc tests check it.*

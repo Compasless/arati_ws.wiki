@@ -479,4 +479,4 @@ Until the hull is read the same way, the map is unconfirmed on both sides.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/workbench/BENCH.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/workbench/BENCH.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/workbench/BENCH.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/workbench/BENCH.md), where the doc tests check it.*

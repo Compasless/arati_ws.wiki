@@ -23,7 +23,7 @@
 
 ## 1. What we do today
 
-`src/mongla_vision` — ~22.4 k lines across 60 modules, 824 tests.
+`src/arati_vision` — ~22.4 k lines across 60 modules, 824 tests.
 
 ### 1.1 The pipeline, stage by stage
 
@@ -453,4 +453,4 @@ Ranked in [`SOTA-GAPS.md`](The-gap-ledger). The shape of dive 2's answer:
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/sota/vision.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/sota/vision.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/sota/vision.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/sota/vision.md), where the doc tests check it.*

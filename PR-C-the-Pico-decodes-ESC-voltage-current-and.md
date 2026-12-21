@@ -51,7 +51,7 @@ away one line before they could be stored.
 
 Downstream, `mav_stream.cpp:188` packs those exact fields as literal zeros into
 `ESC_TELEMETRY_1_TO_4` / `_5_TO_8`. Those are **real MAVLink fields that
-`mongla_ws` already decodes today** — we read the message, we read the zeros,
+`arati_ws` already decodes today** — we read the message, we read the zeros,
 and we cannot tell "this ESC reports 0 A" from "nobody filled this in".
 
 ## Why it matters more than a telemetry nicety
@@ -128,4 +128,4 @@ for us in rev 3, which we only adopted this round.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-c-pico-esc-health.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/pr-c-pico-esc-health.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-c-pico-esc-health.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/pr-c-pico-esc-health.md), where the doc tests check it.*

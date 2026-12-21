@@ -1,4 +1,4 @@
-# mongla_interfaces — the whole cross-package surface
+# arati_interfaces — the whole cross-package surface
 
 <!-- wiki-head: generated, not saved -->
 > 2 min read · 5 sections
@@ -6,16 +6,16 @@
 <details><summary><b>On this page</b></summary>
 
 - [`Move.action` — one action, thirty-one verbs](#moveaction--one-action-thirty-one-verbs)
-- [`MonglaState.msg` — what the vehicle is doing](#monglastatemsg--what-the-vehicle-is-doing)
-- [`MonglaSafety.msg`: leak, kill and the barometer, on `/mongla/safety`](#monglasafetymsg-leak-kill-and-the-barometer-on-monglasafety)
-- [`MoveReport.msg`: the board's running move, on `/mongla/move_report`](#movereportmsg-the-boards-running-move-on-monglamovereport)
+- [`AratiState.msg` — what the vehicle is doing](#aratistatemsg--what-the-vehicle-is-doing)
+- [`AratiSafety.msg`: leak, kill and the barometer, on `/arati/safety`](#aratisafetymsg-leak-kill-and-the-barometer-on-aratisafety)
+- [`MoveReport.msg`: the board's running move, on `/arati/move_report`](#movereportmsg-the-boards-running-move-on-aratimovereport)
 - [The rest](#the-rest)
 
 </details>
 
 <!-- /wiki-head -->
 
-**Messages, and one service for the operators · [`src/mongla_interfaces`](https://github.com/fh1m/mongla_ws/blob/main/src/mongla_interfaces)**
+**Messages, and one service for the operators · [`src/arati_interfaces`](https://github.com/Compasless/arati_ws/blob/main/src/arati_interfaces)**
 
 One action and one state topic. That is the entire contract between the mission layer and the
 vehicle; everything else in this codebase is an implementation detail behind it.
@@ -54,7 +54,7 @@ loop is free to use less, and usually does.
 lost, timed out, no camera, aborted — because "I could not see it" is a normal outcome for a
 mission to branch on, not an exception to crash into.
 
-## `MonglaState.msg` — what the vehicle is doing
+## `AratiState.msg` — what the vehicle is doing
 
 ```
 std_msgs/Header header
@@ -67,17 +67,17 @@ float32 battery_voltage
 
 Published when something changes, plus a slow heartbeat.
 
-## `MonglaSafety.msg`: leak, kill and the barometer, on `/mongla/safety`
+## `AratiSafety.msg`: leak, kill and the barometer, on `/arati/safety`
 
 ```
-std_msgs/Header header    # the same header as the /mongla/state it was published with
+std_msgs/Header header    # the same header as the /arati/state it was published with
 int8    leak              # SAFETY_UNKNOWN 0 / SAFETY_CLEAR 1 / SAFETY_TRIPPED 2
 int8    kill_switch       # UNKNOWN with no second-board link (the firmware sends 0 then)
 int8    baro              # CLEAR = fault code 0; TRIPPED = any other code
 string  baro_text         # the fault code as words, '' when unknown
 ```
 
-## `MoveReport.msg`: the board's running move, on `/mongla/move_report`
+## `MoveReport.msg`: the board's running move, on `/arati/move_report`
 
 ```
 std_msgs/Header header
@@ -92,7 +92,7 @@ every 300 ms while a move runs and goes quiet between moves, so a report older t
 heard. A hint for the operator (the Batighor deck shows it) and the recorder; the terminal
 ACK alone decides completion (#615).
 
-Their own messages, not fields on `MonglaState`: a bag replays against today's definition, so a
+Their own messages, not fields on `AratiState`: a bag replays against today's definition, so a
 field added to a recorded message leaves every earlier bag undecodable (0 of 39534 state
 messages, 2026-11-22). Both messages are frozen by `test_recorded_messages_keep_their_shape.py`.
 A tri-state's default is UNKNOWN (0), never clear.
@@ -109,15 +109,15 @@ suppresses values it cannot stand behind rather than sending a plausible number.
 | `msg/TargetPose.msg` | the pose of a recognised prop |
 | `msg/TargetContours.msg` | outlines from segmentation |
 | `msg/TargetCorrespondences.msg` | image points matched to model points, for pose solving |
-| `srv/Helm.srv` | an operator's browser to Batighor's helm: take, give or release the pilot token, send a verb, start or abort a mission. Not on the mission path: it ends in a `Move` goal like any other ([`mongla_batighor`](mongla_batighor)) |
+| `srv/Helm.srv` | an operator's browser to Batighor's helm: take, give or release the pilot token, send a verb, start or abort a mission. Not on the mission path: it ends in a `Move` goal like any other ([`arati_batighor`](arati_batighor)) |
 | `msg/FloorHeading.msg` | a heading read off the pool floor (tile grid or lane line), stamped with its camera frame so localization can replay it there (BUGS B-91) |
 
 ---
 
-Related: [`mongla_manager`](mongla_manager) (serves the action) ·
-[`mongla_planner`](mongla_planner) (sends the goals)
+Related: [`arati_manager`](arati_manager) (serves the action) ·
+[`arati_planner`](arati_planner) (sends the goals)
 
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/packages/mongla_interfaces/README.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/packages/mongla_interfaces/README.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/packages/arati_interfaces/README.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/packages/arati_interfaces/README.md), where the doc tests check it.*

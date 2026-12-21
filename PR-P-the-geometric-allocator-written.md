@@ -21,7 +21,7 @@
 patch had left stale: its native tests passed, but the ESP32 build failed because
 `mixer.cpp` still passed the `avail` argument the second commit removed. The fifth
 replaces glyph markers in comments with plain labels.
-[`patches/srot-geometric-allocator.patch`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/patches/srot-geometric-allocator.patch)
+[`patches/srot-geometric-allocator.patch`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/patches/srot-geometric-allocator.patch)
 is the PR, exported with `git format-patch`.
 
     git -C srot-control-board checkout -b duburi-ws/geometric-allocator main
@@ -44,7 +44,7 @@ states the matrix in a frame where `Fy = heave`, `Fz = surge`, `My = yaw`,
 Both need correcting before anybody implements from it.
 
 **The separations are 350.00 mm and 519.00 mm, exactly.** PR K measured them off
-`docs/assets/cad/hull.mgla`, which is vertex-clustered and int16-quantised *for a
+`docs/assets/cad/hull.arti`, which is vertex-clustered and int16-quantised *for a
 web viewer*. `hull_geometry.yaml` retracted those figures the following day in
 favour of the CAD's own values, but PR K had already been sent and still says
 346.6 / 520.4. The errors are 3.4 mm and 1.4 mm — which is 1 % of the yaw moment
@@ -68,7 +68,7 @@ trust the rest.
 UNKNOWN. It is not absent** — it is at +330.60 with its duct ring at +351.00, and
 its **8.06 mm offset from the Z centreline is a real pitch moment**. See §3.
 
-> **Warning: RETRACTED 2026-10-02 (mongla_ws issue #9).** The 8.06 mm is the A2212's
+> **Warning: RETRACTED 2026-10-02 (arati_ws issue #9).** The 8.06 mm is the A2212's
 > *bounding box*, pulled sideways by its mount bracket. The prop hub in the same
 > export sits at **+0.12 mm** and the duct ring at 0.00, so the thrust line is on
 > the axis and pure surge does not pitch the hull. Use z = 0.00012 m. The
@@ -95,7 +95,7 @@ no test can reach it.
 
 ```
 FRAME_CLASS = 0   the existing ±1 vectored-8 matrix in mixer.cpp, bit for bit.  DEFAULT.
-FRAME_CLASS = 1   mongla-5, allocated from the measured geometry above.
+FRAME_CLASS = 1   arati-5, allocated from the measured geometry above.
 FRAME_CLASS = 2   vectored-8 as geometry (placeholder arms; measure before use).
 ALLOC_PRIO  = 0   uniform scale-down — what mix() does today.  DEFAULT.
 ALLOC_PRIO  = 1   attitude met in full, translation takes the headroom left.
@@ -240,4 +240,4 @@ Also swept: **6250 hostile demands across both priority modes, worst output
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-p-the-allocator-they-asked-for.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/pr-p-the-allocator-they-asked-for.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-p-the-allocator-they-asked-for.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/pr-p-the-allocator-they-asked-for.md), where the doc tests check it.*

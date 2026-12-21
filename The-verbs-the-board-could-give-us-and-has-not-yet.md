@@ -93,4 +93,4 @@ return what the board did, not what we asked it to do.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/missions/verbs-srot-unlocks.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/missions/verbs-srot-unlocks.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/missions/verbs-srot-unlocks.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/missions/verbs-srot-unlocks.md), where the doc tests check it.*

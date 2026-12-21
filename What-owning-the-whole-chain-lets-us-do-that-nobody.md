@@ -18,7 +18,7 @@
 <!-- /wiki-head -->
 
 > Hardware (SROT board) → firmware (Hengla) → **ESC firmware (Bluejay)** → thruster
-> (custom) → companion stack (`mongla_ws`). Every layer is ours to change.
+> (custom) → companion stack (`arati_ws`). Every layer is ours to change.
 >
 > Almost every other team buys T200s, Blue Robotics ESCs, a Pixhawk and ArduSub.
 > They can tune gains. That is the whole of their control authority.
@@ -155,4 +155,4 @@ allocation path are.**
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/the-whole-chain.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/the-whole-chain.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/the-whole-chain.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/the-whole-chain.md), where the doc tests check it.*

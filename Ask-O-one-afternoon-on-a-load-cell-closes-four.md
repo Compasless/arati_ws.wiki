@@ -124,7 +124,7 @@ our model is wrong and we would very much like to know.
 
 ## 5. What we do with it — the analysis is written down, not negotiable
 
-`tools/bench/fit_thruster_response.py` in `mongla_ws`. Send the CSV; the fit is:
+`tools/bench/fit_thruster_response.py` in `arati_ws`. Send the CSV; the fit is:
 
 ```
 thrust(t) = 0                                      t <  t_dead
@@ -178,4 +178,4 @@ as a target to match.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-o-thruster-step-response.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/pr-o-thruster-step-response.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-o-thruster-step-response.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/pr-o-thruster-step-response.md), where the doc tests check it.*

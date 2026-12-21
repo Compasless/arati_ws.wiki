@@ -24,7 +24,7 @@
 <!-- /wiki-head -->
 
 > Written 2026-09-23 from three SOTA dossiers (2313 lines, in
-> [`sota/sources/vision-*.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/sota/sources/)) **plus** measurements taken the
+> [`sota/sources/vision-*.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/sota/sources/)) **plus** measurements taken the
 > same day on the vehicle with the Hailo live and the global-shutter camera
 > connected.
 >
@@ -411,4 +411,4 @@ almost nothing we could use; the tree returned four answers in an afternoon.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/perception/vision-what-to-do-next.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/perception/vision-what-to-do-next.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/perception/vision-what-to-do-next.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/perception/vision-what-to-do-next.md), where the doc tests check it.*

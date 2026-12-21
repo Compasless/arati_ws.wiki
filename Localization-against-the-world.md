@@ -25,7 +25,7 @@
 
 ### 1.1 The filter
 
-`src/mongla_localization/mongla_localization/inekf.py`, 443 lines, pure numpy.
+`src/arati_localization/arati_localization/inekf.py`, 443 lines, pure numpy.
 
 - **Right-invariant EKF on SE₂(3)**, `DIM = 15`, error order `[θ | v | p | b_g | b_a]`
   (`:158-166`). World is **NED**; the change from z-up is recorded with its evidence — 583 m →
@@ -83,7 +83,7 @@ What exists instead: a 5 Hz `_diagnose` (`localization_node.py:569-601`) that lo
 *"NO VELOCITY AIDING … do not act on it"* when the flow and ZUPT counters have not moved — a
 **log line only**, nothing on a topic — written after a measured **635 m of drift in 95 s while
 publishing a healthy-looking pose**. The `frame_id` flips `odom` ↔ `pool` on anchoring, and
-`mongla.pose()` returns `None` outside `pool` — but that is frame validity, not estimate
+`arati.pose()` returns `None` outside `pool` — but that is frame validity, not estimate
 validity, and the consumer **cannot see the no-aiding condition at all**.
 
 ### 1.5 What is not present
@@ -208,4 +208,4 @@ re-run, not re-derived.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/sota/localization.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/sota/localization.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/sota/localization.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/sota/localization.md), where the doc tests check it.*

@@ -119,4 +119,4 @@ all**; and the board is the only place that can refuse to arm on its own.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-h-kill-is-ambiguous.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/pr-h-kill-is-ambiguous.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-h-kill-is-ambiguous.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/pr-h-kill-is-ambiguous.md), where the doc tests check it.*

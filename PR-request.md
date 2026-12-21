@@ -15,7 +15,7 @@
 
 <!-- /wiki-head -->
 
-From: `mongla_ws` (companion, MAVLink compid 191; then named duburi_ws)
+From: `arati_ws` (companion, MAVLink compid 191; then named duburi_ws)
 Date: 2026-09-11
 Status: opened 2026-11-10 as [issue #76](https://github.com/RakibulIslam1/srot-control-board/issues/76), after two months unsent.
 Firmware read: behaviour rev 14 (`config.h:805`), `src/comms/mav_stream.cpp`
@@ -148,4 +148,4 @@ about what it *reports* as rev 3 already made it about what it *believes*.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-x-sensor-health-and-time.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/upstream/pr-x-sensor-health-and-time.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/upstream/pr-x-sensor-health-and-time.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/pr-x-sensor-health-and-time.md), where the doc tests check it.*

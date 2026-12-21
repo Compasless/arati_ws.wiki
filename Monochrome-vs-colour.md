@@ -177,4 +177,4 @@ a question for the real footage, which is listed in the session memory.
 
 <!-- wiki:generated -->
 ---
-*Edit this page here in the wiki: the edit is committed to [`.claude/context/perception/camera-colour-decision.md`](https://github.com/fh1m/mongla_ws/blob/main/.claude/context/perception/camera-colour-decision.md), where the doc tests check it.*
+*Edit this page here in the wiki: the edit is committed to [`.claude/context/perception/camera-colour-decision.md`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/perception/camera-colour-decision.md), where the doc tests check it.*
