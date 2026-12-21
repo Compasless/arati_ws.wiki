@@ -17,6 +17,7 @@
  "Control-against-the-world": ".claude/context/sota/control.md",
  "Cross-repo-contract": ".claude/context/platform/cross-repo-contract.md",
  "Downward-camera": ".claude/context/perception/downward-camera.md",
+ "Downward-looking-velocity-survey-for-the-AUV": ".claude/context/sota/downward-velocity-survey-2026-12-20.md",
  "Ecosystem-review-2026-09-24": ".claude/context/upstream/review-2026-09-24/README.md",
  "Environment-traps": ".claude/context/kutum/pi-and-env-traps.md",
  "Firmware-revisions": ".claude/context/platform/firmware-revisions.md",
