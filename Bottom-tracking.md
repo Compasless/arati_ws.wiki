@@ -1,7 +1,7 @@
 # Bottom tracking: the downward camera as Mongla's distance and path sensor
 
 <!-- wiki-head: generated, not saved -->
-> 10 min read · 6 sections
+> 11 min read · 6 sections
 
 <details><summary><b>On this page</b></summary>
 
@@ -131,6 +131,13 @@ carried by it through a gap of up to 3 s.
 own demand model (`localization_inputs._board_aid`, variance doubled because the
 board re-anchored on the camera samples the filter already took). The host's
 `CommandVelocityModel` stays only for boards below rev 21.
+
+**Tracked through frames, not in one jump.** The control flow's anchor points are
+tracked through every processed frame to the end of the 0.12 s baseline
+(`ChainedTracks`). One jump of 33-55 px at 0.3-0.5 m/s gave coherent wrong matches
+that every gate accepted, up to 95 % of pairs on a fine floor; chained, none, on a
+rendered floor with exact velocity (`tools/studies/synthetic_floor.py`,
+measured-bars §133). Not yet checked on real footage or timed on Kutum.
 
 **Does the board take the flow?** Sent is not accepted, and accepted is not
 delivered. The board's receiver counts `VEL_OK` and `VEL_REJ` (accepted, refused),
