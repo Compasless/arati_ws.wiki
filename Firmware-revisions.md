@@ -1,7 +1,7 @@
 # Firmware revisions — what each Hengla behaviour revision changed for this host
 
 <!-- wiki-head: generated, not saved -->
-> 6 min read · 9 sections
+> 6 min read · 10 sections
 
 <details><summary><b>On this page</b></summary>
 
@@ -14,6 +14,7 @@
 - [Revision 23 (srot-control-board#222, 2026-12-20)](#revision-23-srot-control-board222-2026-12-20)
 - [Revision 24 (srot-control-board#246, 2026-12-23)](#revision-24-srot-control-board246-2026-12-23)
 - [Revision 25 (srot-control-board#248, 2026-12-23)](#revision-25-srot-control-board248-2026-12-23)
+- [Revision 26 (srot-control-board#256, 2026-12-23)](#revision-26-srot-control-board256-2026-12-23)
 
 </details>
 
@@ -239,6 +240,16 @@ This host works out which of the two a board does from the gravity it sees at re
 (`_accel_in_vehicle_frame`), so nothing has to be set. For a board below 25 it takes gravity from
 the attitude and leaves the motion unturned (BUGS B-172, measured-bars 141). The floor stays 20.
 Checked in host tests on both sides; not run on a board.
+
+## Revision 26 (srot-control-board#256, 2026-12-23)
+
+- **26**: `SROT_MOVE` DIST on surge takes the degrees turned over the leg in p7: a measured curve, held on
+  the camera. Before, p7 was ignored and the leg was straight.
+- **26**: the timed legs (FWD, BACK, LEFT, RIGHT, ARC) add the effort learnt against the current in the last
+  60 s, while the camera's velocity is fresh. Before, they rode the current.
+
+`move_distance(turn_deg=...)` is refused below 26 (`CURVE_MIN_BEHAVIOUR_REV`). The floor stays 20.
+Checked in host tests on both sides (measured-bars 157); not run on a board.
 
 
 <!-- wiki:generated -->
