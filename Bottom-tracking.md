@@ -1,7 +1,7 @@
 # Bottom tracking: the downward camera as Arati's distance and path sensor
 
 <!-- wiki-head: generated, not saved -->
-> 13 min read · 7 sections
+> 14 min read · 7 sections
 
 <details><summary><b>On this page</b></summary>
 
@@ -182,6 +182,12 @@ On the bench board (2026-12-21, srot main `e72436e`, props off): 150 fresh sampl
 accepted and delivered; 75 stamped 0.6 s old all refused; 46 of 46 delivered while
 three parameter downloads ran back to back; one of each refusal cause counted under
 its own cause.
+
+**Reading it.** `arati travel --phase mark`, then `arati travel`, gives metres forward and
+right of the mark, the blind time, and both speeds (the camera's and the board model's). A
+mission does the same with `arati.travel()` and `.since(earlier)`. Every move's result also
+ends with what the camera measured while it ran, so a 1 m command that drove 0.8 m says so.
+All of it is the flow path's number: right only as far as the floor height is right.
 
 **Measured so far** (native truth test against a plant that is not the model:
 thruster lag, inflow and cross-flow thrust loss, pack sag, a current; camera 10 Hz,
