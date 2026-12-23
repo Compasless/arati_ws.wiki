@@ -1,7 +1,7 @@
 # Bug register — every defect in arati_ws, open and fixed
 
 <!-- wiki-head: generated, not saved -->
-> 85 min read · 4 sections
+> 86 min read · 4 sections
 
 <details><summary><b>On this page</b></summary>
 
@@ -1756,6 +1756,21 @@ board stayed armed and did not reset when the port came back.
 `test/test_router_waits_for_an_armed_board.py` runs the real script. **Not covered:** a board armed
 from Bondor with no manager running, because the manager is what writes the armed state. Not
 yet installed on Kutum: it needs `sudo kutum/setup.sh --system`.
+
+### B-172: every acceleration of the hull reached the filter on the wrong axes `MEASURED 2026-12-23` **FIXED**
+
+The board's `SCALED_IMU2` is gravity plus motion. From firmware `423d3b8` (2026-12-10) the motion
+was in the hull's axes and gravity still in the BNO's. Our host turned the sum, which put gravity
+right and the motion wrong: a surge read as sway, a sway as surge, and a dive as a climb. At rest,
+where the frame was proven, there is no motion and nothing shows.
+
+Seven water runs of 2026-12-15 and 2026-12-18 have it (measured-bars 141). The localization filter
+predicts on this acceleration, so every position it gave in motion was wrong because of it, and
+its replays of those bags need the repaired axes first. Depth, heading, the board's own
+estimator and its distance moves use other data and were not affected.
+
+Fixed on the board in rev 25, and in the host for boards below it.
+`test_srot_accel_frame.py` moves the hull on each axis for both.
 
 ### B-156: a process started while `eth0` is down does not find the running stack `MEASURED 2026-12-14` **OPEN**
 
