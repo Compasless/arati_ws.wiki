@@ -1,7 +1,7 @@
 # The SROT board, read end to end — and what it means for `arati_ws`
 
 <!-- wiki-head: generated, not saved -->
-> 14 min read · 14 sections
+> 15 min read · 14 sections
 
 <details><summary><b>On this page</b></summary>
 
@@ -90,6 +90,13 @@ GAIN before 0.5 -> "Gain 60%" ... "Gain 100%" -> GAIN after 1.0
 
 Five presses, no firmware change, board announcing each step. `BTN7_FUNCTION`
 defaults to 0 so it is free to borrow; restore it afterwards.
+
+**The pool logs say what flew** (70 logs, every `GAIN` frame, read 2026-12-23): live
+`GAIN` was 1.0 through the first six hours of 14 December and in every log of the 15th. From about
+20:12 on the 14th it was turned down by hand, to 0.1 to 0.7 and mostly 0.1 and 0.2, with
+`JS_GAIN_DEFAULT` still stored at 1.0. So a change that makes the stored value take
+effect at once would put a pilot's sticks back to full at every manager start. Read
+`GAIN` before the first stick input; do not infer it from the parameter.
 
 ## 3. What the board will and will not answer — measured, not read
 
