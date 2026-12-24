@@ -1,7 +1,7 @@
 # Bug register — every defect in arati_ws, open and fixed
 
 <!-- wiki-head: generated, not saved -->
-> 99 min read · 4 sections
+> 100 min read · 4 sections
 
 <details><summary><b>On this page</b></summary>
 
@@ -1909,6 +1909,13 @@ vision verb with a `fallback`. `test_vision_dsl.py`.
 The SAUVC gate is passed at 1.0 m and the README's example `shield_max_depth_m` is 1.0 m, so a hull bobbing for a second
 would have been surfaced in the gate. Preflight refuses a floor closer than 0.12 m to a mission's `DIVES_TO_M`, the
 worst dive overshoot of 2026-12-15 (measured-bars 124). `test_sauvc_requires_depth_guard.py`.
+
+### B-209: `POS_HOLD` drifted half a metre whenever the forward detector worked `REPRODUCED 2026-12-24` **FIXED IN SIMULATION, NOT ON THE VEHICLE**
+
+The bottom camera's pictures waited in a queue that stood full beside a working detector, so every speed was 0.42 s old and the manager,
+which sends none older than 0.3 s, sent the board one in ten seconds. The hold went over to `DEPTH_HOLD` and measured legs were refused.
+Pictures are now taken in before a speed is computed, and the bottom camera has a process of its own while it does not detect
+(`split:=auto`); measured-bars 165. `test_a_computer_that_is_too_slow_reads_less_often_and_not_later` fails on the old order.
 
 ### B-208: a measured leg was refused or lost for one late camera speed `REPRODUCED 2026-12-24` **FIXED IN SIMULATION, NOT ON THE VEHICLE**
 
