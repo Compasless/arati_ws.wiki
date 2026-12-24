@@ -88,6 +88,7 @@
  "The-Shift": "docs/the-shift.md",
  "The-control-only-swim": ".claude/context/upstream/control-only-swim.md",
  "The-course-file": ".claude/context/missions/course-file.md",
+ "The-data-library": ".claude/context/perception/data-library.md",
  "The-first-swim": ".claude/context/platform/first-swim.md",
  "The-gap-ledger": ".claude/context/sota/SOTA-GAPS.md",
  "The-ladder-register": ".claude/context/perception/ladder-register.md",

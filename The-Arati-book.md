@@ -68,6 +68,7 @@ engineers who began again.
 16. [The Hailo-8 pipeline, measured — the CUDA-equivalent reference we never wrote](The-Hailo-8-pipeline-measured)
 17. [The Hailo-8 frontier — what is left in the chip, and what we owe the people who use it next](The-Hailo-8-frontier)
 18. [The model pipeline, from footage to the chip](The-model-pipeline-from-footage-to-the-chip)
+18a. [The data library: every pool since 2023, and how to reach it](The-data-library)
 19. [Underwater computer vision, from 55 GB of our own data](Underwater-computer-vision-from-55-GB-of-our-own)
 20. [Cameras and calibration — what the field knows, and what we measured](Cameras-and-calibration)
 21. [Monochrome vs colour — the camera decision, settled on pixels](Monochrome-vs-colour)
