@@ -1,5 +1,5 @@
 <!-- wiki-head: generated, not saved -->
-> 529 min read · 219 sections
+> 530 min read · 219 sections
 
 <details><summary><b>On this page</b></summary>
 
@@ -12448,6 +12448,18 @@ not, and without the gate nothing else counts. Found more to the side than ahead
 **The hard waters again, after #902 to #905** (2026-12-26): arena 8 in deep blue 62, then 104.8, now 127.6 points, all three flares met but red before blue. Arena 6 in the dim murky pool met all three in order and scored nothing: the gate came
 into sight too late. Arena 9 in green water swam past in front of its gate. A gate that was measured onto the map is swum to by it now; a flare glimpsed from 12 m and let go of is where "last seen" goes first, in place of "never seen on this run".
 In the arena's own water, never flown before: 13, 14 and 15 at 187.1, 109.2 and 189.5 (14: the lane line). Arena 2 with the pool surveyed: **208.4, every line of the scoresheet**, in 309 s.
+
+**With the pool surveyed as a team does it** (props measured onto the map, 2026-12-26), one flight each, 16, 17 and 18 never flown before:
+
+| arena | points | s | what was lost |
+|---|---|---|---|
+| 2 | 208.4 | 309 | |
+| 17 | 207.2 | 351 | |
+| 18 | 207.0 | 359 | |
+| 4 | 187.8 | 333 | the square: the newest heading was over 0.05 s old as the board was to be told of it, and it was left out unsaid. It waits half a second now |
+| 16 | 175.6 | 402 | the ball, held 5 cm off the middle: centred means drop now |
+
+208 is every line: gate 15, three flares 60, in the shore's order 60, the ball in the blue drum 30, up 5 and inside the square 20, and 0.03 a second.
 
 
 
