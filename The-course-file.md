@@ -1,7 +1,7 @@
 # The course file — the venue in one place
 
 <!-- wiki-head: generated, not saved -->
-> 7 min read · 6 sections
+> 8 min read · 7 sections
 
 <details><summary><b>On this page</b></summary>
 
@@ -11,6 +11,7 @@
 - [What stops a faulty start](#what-stops-a-faulty-start)
 - [Localization on the day, in order](#localization-on-the-day-in-order)
 - [Prop widths, and the older override file](#prop-widths-and-the-older-override-file)
+- [By hand, on the map](#by-hand-on-the-map)
 
 </details>
 
@@ -66,6 +67,7 @@ there shadows the packaged template. A survey on the day needs no rebuild.
 | `props: <name>: bearing_deg` | the compass direction its face points | `anchor_on`, `go_to_prop` | no heading anchor from it |
 | `props: <name>: width_m` | the width of what the detector BOXES, measured on the real prop | the pose path's range (`target_geometry`) | the shipped table's nominal |
 | `props: <name>: measured` | true: taped at the venue; false: a nominal or a vision placement | `place_prop` never overwrites a measured prop | false |
+| `path` | the way somebody drew on the map, `[[x, y], ...]` from the start | Batighor's map | not drawn |
 | `zones: <name>: area` / `line` | where the rulebook says a prop MAY be: two opposite corners, or a line's two ends, `[x, y]` in the pool frame; `source: rulebook` (a distance its text states) or `figure` (read off its not-to-scale drawing) | Batighor's map and 3D pool, nothing else (a test holds that) | not drawn |
 
 A zone is never a position. The rulebook places the gate "anywhere along a line" and the
@@ -182,6 +184,20 @@ names; a measured prop belongs in the course.
 
 Related: [`arati_localization`](arati_localization) ·
 [mission cookbook](Arati-Mission-Cookbook) · [launch combinations](The-operator-runbook)
+
+## By hand, on the map
+
+Batighor's Map (its own tab, and the second tab on the touchscreen under the main screen) writes this file with a finger:
+
+1. **Move props**: drag a prop. One with no place yet: touch its name, then the map. It is saved as `measured: false`, "placed by hand".
+2. **Draw the way**: one stroke from the start. It is kept as the few points that say the same, each leg with its metres, and written out as
+   moves (`arati.yaw_right(10)  arati.move_distance(11.0)`) to copy into a mission. Nothing swims it by itself.
+
+Type your name first; the log says who moved what. A **measured** prop cannot be dragged: `course_survey` changes it.
+
+The manager reads the file again within a second. A prop no camera has found yet then has a place that is **told, not seen**: 1.5 m of doubt (0.3 when
+measured), on the axes the hull was armed on, bow towards the gate, or as `start_at` said. `arati.where(name).told` says so, `arati.search(name, how='last_seen')`
+turns and swims to it, and the board is given it for a flight to that thing. The first sighting takes its place.
 
 
 <!-- wiki:generated -->

@@ -1,7 +1,7 @@
 # Firmware revisions — what each Hengla behaviour revision changed for this host
 
 <!-- wiki-head: generated, not saved -->
-> 9 min read · 13 sections
+> 9 min read · 14 sections
 
 <details><summary><b>On this page</b></summary>
 
@@ -18,6 +18,7 @@
 - [Revision 27 (srot-control-board, 2026-12-25)](#revision-27-srot-control-board-2026-12-25)
 - [Revision 28 (srot-control-board, 2026-12-25)](#revision-28-srot-control-board-2026-12-25)
 - [Revision 29 (srot-control-board, 2026-12-25)](#revision-29-srot-control-board-2026-12-25)
+- [Revision 30 (srot-control-board, 2026-12-25)](#revision-30-srot-control-board-2026-12-25)
 
 </details>
 
@@ -289,6 +290,13 @@ The wire did not change. Flown in the simulator; not run on a board.
 
 Below 29 the host refuses such a move, and `through`, `touch` and `over` steer on the picture. `bringup_check` warns below it. The floor stays 20.
 Flown in the simulator; not run on a board.
+
+## Revision 30 (srot-control-board, 2026-12-25)
+
+- **30**: `SROT_MOVE` type 11 with a standoff under 1 m stops above the thing and ends there REACHED, on what is remembered of its place: right above it no direction
+  to it is asked for, and it gives up on the way only past 1 m of doubt. The camera below goes on from there. On 29 such a move with the bow on the thing ended "lost".
+
+`vision.over` needs it. `bringup_check` warns below it. The floor stays 20. Flown in the simulator; not run on a board.
 
 
 <!-- wiki:generated -->
