@@ -1,7 +1,7 @@
 # Firmware revisions — what each Hengla behaviour revision changed for this host
 
 <!-- wiki-head: generated, not saved -->
-> 7 min read · 11 sections
+> 7 min read · 12 sections
 
 <details><summary><b>On this page</b></summary>
 
@@ -16,6 +16,7 @@
 - [Revision 25 (srot-control-board#248, 2026-12-23)](#revision-25-srot-control-board248-2026-12-23)
 - [Revision 26 (srot-control-board#256, 2026-12-23)](#revision-26-srot-control-board256-2026-12-23)
 - [Revision 27 (srot-control-board, 2026-12-25)](#revision-27-srot-control-board-2026-12-25)
+- [Revision 28 (srot-control-board, 2026-12-25)](#revision-28-srot-control-board-2026-12-25)
 
 </details>
 
@@ -263,6 +264,17 @@ Checked in host tests on both sides (measured-bars 157); not run on a board.
   bow happens to point.
 
 `go_to_seen` is refused below 27. The floor stays 20. Flown in the simulator, on Hengla itself compiled for this PC; not run on a board.
+
+## Revision 28 (srot-control-board, 2026-12-25)
+
+- **28**: a measured leg gathers speed ahead at 0.25 m/s2, as it already did sideways, so the floor reader keeps up with it. Before, the hull
+  set off at full push and some legs ended in their first second, "distance unsure".
+- **28**: once the hull has been at its goal, what is asked of the stop eases by the second, so a leg ends in moving water. Before, it could stand
+  there until its time ran out.
+
+**Warning: a board that says 27 may fly either kind of leg.** The change was merged first without a new number (srot #270). Only 28 or later says it for certain, and
+`bringup_check` warns below it, because missions swim these legs at 0.4 m/s, a speed chosen with the new ones (measured-bars 170). Nothing is refused. The floor stays 20.
+The wire did not change. Flown in the simulator; not run on a board.
 
 
 <!-- wiki:generated -->
