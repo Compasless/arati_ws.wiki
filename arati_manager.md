@@ -1,7 +1,7 @@
 # arati_manager — the node that owns the vehicle
 
 <!-- wiki-head: generated, not saved -->
-> 10 min read · 8 sections
+> 11 min read · 8 sections
 
 <details><summary><b>On this page</b></summary>
 
@@ -50,6 +50,14 @@ The node answers three questions for every goal:
    and brakes the motion itself at 500 Hz and reports when it is done.
 3. **Otherwise, run it here.** Vision alignment is the important case: a loop on this node
    streams axis demands while the board stabilises underneath.
+
+### What the cameras see goes to one map and to the board
+
+`node_seen.py` takes every new picture's boxes from every camera and does two things with them. It puts them on the map of
+the run (`arati_control/around.py`, `/arati/around`): several things of one name, those out of sight, how sure each is.
+And it tells the board (`LANDING_TARGET`, read since firmware revision 27) the bearing in this picture and the range by every look so far, stamped
+with the board's own time of the picture. The board keeps one place for each name and flies to it with `go_to_seen`.
+The log says when it stops telling and why (`[SEEN ] not telling the board what forward sees: ...`).
 
 ### One verb at a time, and only its owner can free the gate
 
@@ -264,6 +272,7 @@ with no summary line shows as *(no summary)* until it gets one.
 | `localization_state.py` | the manager's view of `/arati/localization/state`. |
 | `node_action.py` | The /arati/move action server: which goals run, how they stop, what they report. |
 | `node_health.py` | Is the node alive, and is the mission: the health report and the three watchdogs (executor, mission, kill switch). |
+| `node_seen.py` | What the cameras see, told to the board and put on the map of the run: every thing found, as a place. |
 | `node_setup.py` | Bringing the node up: parameters, the board link, the recorder, the preflight reads. |
 | `node_support.py` | The manager node's shared constants: one home, read by every part of the node. |
 | `node_telemetry.py` | What the node publishes about the vehicle: state, IMU, demand, and the console blocks. |
