@@ -90,14 +90,14 @@ File one issue per file in [`srot-control-board/issues/`](https://github.com/Com
 
 ## 3. `srot-ground-station`: issues
 
-File each file in [`srot-ground-station/issues/`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/review-2026-09-24/srot-ground-station/issues/) the same way; evidence is at `1adc14c`. The top three are **High**:
+File each file in [`srot-ground-station/issues/`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/review-2026-09-24/srot-ground-station/issues/) the same way; evidence is at `49cb041`. The top three are **High**:
 - the LoRa uplink queue has no expiry or priority, so a stale ARM or MOVE is sent on reconnect and DISARM is silently dropped;
 - Bondor accepts any sender's HEARTBEAT, so the Arm/Disarm toggle can send ARM;
 - after a window reload, Disarm is disabled while "Link OK" is shown.
 
 ## 4. `srot-esc-flasher`: issues
 
-[`srot-esc-flasher/issues/`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/review-2026-09-24/srot-esc-flasher/issues/), with evidence at `c30b843`:
+[`srot-esc-flasher/issues/`](https://github.com/Compasless/arati_ws/blob/main/.claude/context/upstream/review-2026-09-24/srot-esc-flasher/issues/), with evidence at `dbd270c`:
 - 01: InterfaceTestAlive always ACKs OK.
 - 02: Bluejay PWM 24/48 kHz sits in the pinger band.
 - 03: `ESC_FLASHING.md` claims a false "open-loop" safety property.
