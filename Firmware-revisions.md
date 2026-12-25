@@ -1,7 +1,7 @@
 # Firmware revisions — what each Hengla behaviour revision changed for this host
 
 <!-- wiki-head: generated, not saved -->
-> 7 min read · 12 sections
+> 9 min read · 13 sections
 
 <details><summary><b>On this page</b></summary>
 
@@ -17,6 +17,7 @@
 - [Revision 26 (srot-control-board#256, 2026-12-23)](#revision-26-srot-control-board256-2026-12-23)
 - [Revision 27 (srot-control-board, 2026-12-25)](#revision-27-srot-control-board-2026-12-25)
 - [Revision 28 (srot-control-board, 2026-12-25)](#revision-28-srot-control-board-2026-12-25)
+- [Revision 29 (srot-control-board, 2026-12-25)](#revision-29-srot-control-board-2026-12-25)
 
 </details>
 
@@ -275,6 +276,19 @@ Checked in host tests on both sides (measured-bars 157); not run on a board.
 **Warning: a board that says 27 may fly either kind of leg.** The change was merged first without a new number (srot #270). Only 28 or later says it for certain, and
 `bringup_check` warns below it, because missions swim these legs at 0.4 m/s, a speed chosen with the new ones (measured-bars 170). Nothing is refused. The floor stays 20.
 The wire did not change. Flown in the simulator; not run on a board.
+
+## Revision 29 (srot-control-board, 2026-12-25)
+
+- **29**: `SROT_MOVE` type 11 with a stop below zero goes PAST the thing: through a gate, or the bow into a pole. The line is kept from 0.9 m on, where the
+  camera no longer sees it whole. It ends past it, or when the hull has been stopped by it for 0.8 s.
+- **29**: to a seen thing the hull goes one straight way, bow first, each gain along its own axis. Before, a thing far off the heading it started on was left for at 45 degrees and slid past.
+- **29**: `TOUCHED` (detail 6): the hull lost 0.1 m/s within 0.2 s while it was at the thing. A stiff pole is felt, one on a light foot is not, so silence proves nothing.
+- **29**: a thing told under `target_num` 200 or higher is never touched: a flight ahead curves round it, 0.65 m from middle to middle.
+- **29**: a thing seen once from far away is flown to on what is remembered of it, and the hull can stop over a drum the camera ahead can no longer see.
+- **29**: `MOT_KEEP_TURN` (0.04 on this vehicle, 0 elsewhere): the lateral and vertical motors do not stop and start again round zero.
+
+Below 29 the host refuses such a move, and `through`, `touch` and `over` steer on the picture. `bringup_check` warns below it. The floor stays 20.
+Flown in the simulator; not run on a board.
 
 
 <!-- wiki:generated -->
