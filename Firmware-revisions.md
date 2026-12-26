@@ -1,7 +1,7 @@
 # Firmware revisions — what each Hengla behaviour revision changed for this host
 
 <!-- wiki-head: generated, not saved -->
-> 9 min read · 14 sections
+> 10 min read · 15 sections
 
 <details><summary><b>On this page</b></summary>
 
@@ -19,6 +19,7 @@
 - [Revision 28 (srot-control-board, 2026-12-25)](#revision-28-srot-control-board-2026-12-25)
 - [Revision 29 (srot-control-board, 2026-12-25)](#revision-29-srot-control-board-2026-12-25)
 - [Revision 30 (srot-control-board, 2026-12-25)](#revision-30-srot-control-board-2026-12-25)
+- [Revision 31 (srot-control-board, 2026-12-26)](#revision-31-srot-control-board-2026-12-26)
 
 </details>
 
@@ -297,6 +298,14 @@ Flown in the simulator; not run on a board.
   to it is asked for, and it gives up on the way only past 1 m of doubt. The camera below goes on from there. On 29 such a move with the bow on the thing ended "lost".
 
 `vision.over` needs it. `bringup_check` warns below it. The floor stays 20. Flown in the simulator; not run on a board.
+
+## Revision 31 (srot-control-board, 2026-12-26)
+
+- **31**: the board uses the velocity model it learns (`control/velocity_model.h`, since 21): thrust from the motors' speeds, drag and the current. It was trusted in none of 18 simulated runs at the moment the camera went,
+  because a motor let go for a moment, standing still or on its way round counted as unknown, and because its doubt followed what the camera claims. After two minutes of swimming, 10 s without the camera are 0.20 m off in the
+  median where they were 2.70, and 0.39 m in 95 of 100 (arati_sim `tools/fly_blind.py`, current 3 cm/s; the bar is 0.10). A leg still ends after 3 s without the camera.
+
+**Flash the ESP32 and the Pico together: one of the three causes is in the Pico.** Nothing on the wire changed and no mission leans on it yet, so nothing is refused below it. The floor stays 20. Simulated; not run on a board.
 
 
 <!-- wiki:generated -->
