@@ -1,7 +1,7 @@
 # The course file — the venue in one place
 
 <!-- wiki-head: generated, not saved -->
-> 8 min read · 7 sections
+> 9 min read · 7 sections
 
 <details><summary><b>On this page</b></summary>
 
@@ -190,8 +190,9 @@ Related: [`arati_localization`](arati_localization) ·
 Batighor's Map (its own tab, and the second tab on the touchscreen under the main screen) writes this file with a finger:
 
 1. **Move props**: drag a prop. One with no place yet: touch its name, then the map. It is saved as `measured: false`, "placed by hand".
-2. **Draw the way**: one stroke from the start. It is kept as the few points that say the same, each leg with its metres, and written out as
-   moves (`arati.yaw_right(10)  arati.move_distance(11.0)`) to copy into a mission. Nothing swims it by itself.
+2. **Draw the way**: one stroke from the start. It is kept as the few points that say the same, and drawn as the curve the board will swim.
+   `arati.follow('drawn')` swims it. **Keep it as** gives it a name (`ways:` in the file): `arati.follow('warmup')`. **Swim it**, pressed twice, does the same
+   from the map. From somewhere else than its first point the hull swims there first.
 
 Type your name first; the log says who moved what. A **measured** prop cannot be dragged: `course_survey` changes it.
 
