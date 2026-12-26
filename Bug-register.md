@@ -1,7 +1,7 @@
 # Bug register — every defect in arati_ws, open and fixed
 
 <!-- wiki-head: generated, not saved -->
-> 104 min read · 4 sections
+> 105 min read · 4 sections
 
 <details><summary><b>On this page</b></summary>
 
@@ -2003,6 +2003,13 @@ growth the depth sensor saw and the turn the gyro saw (measured-bars 163). Speed
 Over 25 mm mosaic 9 to 23 % of the speeds were 20 to 80 cm/s wrong. `bottom-tracking.md` had called it no risk at our speeds.
 Checked on two close pictures first (measured-bars 162); now by comparing pairs of many ages, which a wrong tile cannot all fit
 (`flow/still_floor.py`, 164). `test_still_floor.py`.
+
+### B-220: `motor_test` said "tested" of a thruster that never turned `REPRODUCED 2026-12-26` **FIXED**
+
+It reported that the board had taken the command, and nothing of the motor: a dead ESC, a loose plug and a good thruster read the same. It says the speed the
+board read meanwhile now, and fails with DID NOT TURN when the ESC answers and the motor stood; with no speed read (an ESC without Bluejay) it says that only your eyes know.
+Which way it turned is still yours to see: signed speeds (`ESC_STATUS`) are sent only while all motors of a bank have a direction, which one motor alone never gives; the first version read those, and
+the firmware's own code in the simulator answered nothing. On that code: motor 1 at 20 % 2796 rpm, motor 3 at -20 % 2753 rpm. Not on the vehicle yet.
 
 ### B-219: a model that got its `.hef` lost its detector wherever there is no Hailo `REPRODUCED 2026-12-26` **FIXED**
 
